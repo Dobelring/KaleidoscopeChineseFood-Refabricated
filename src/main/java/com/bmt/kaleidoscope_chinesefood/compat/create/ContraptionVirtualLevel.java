@@ -93,6 +93,12 @@ public class ContraptionVirtualLevel extends ContraptionWorld {
     }
 
     @Override
+    public void blockEntityChanged(BlockPos pos) {
+        BlockState state = this.getBlockState(pos);
+        this.sendBlockUpdated(pos, state, state, 3);
+    }
+
+    @Override
     public void updateNeighbourForOutputSignal(BlockPos pos, Block block) {
     }
 

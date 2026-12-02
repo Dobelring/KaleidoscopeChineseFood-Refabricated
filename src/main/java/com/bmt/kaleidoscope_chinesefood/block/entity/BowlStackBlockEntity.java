@@ -4,7 +4,13 @@ import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.block.BowlStackBlock;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import com.bmt.kaleidoscope_chinesefood.util.SimpleItemHandler;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
@@ -40,22 +46,31 @@ public class BowlStackBlockEntity extends BlockEntity implements Container {
 
         @Override
         protected void onContentsChanged(int slot) {
-            super.onContentsChanged(slot);
             BowlStackBlockEntity.this.setChanged();
-            if (BowlStackBlockEntity.this.level != null && !BowlStackBlockEntity.this.level.isClientSide()) {
-                BlockState currentState = BowlStackBlockEntity.this.getBlockState();
-                int newCount = this.getStackInSlot(0).getCount();
-                int currentCount = currentState.getValue(BowlStackBlock.BOWL_COUNT);
-                if (newCount != currentCount) {
-                    BowlStackBlockEntity.this.level
-                            .setBlock(BowlStackBlockEntity.this.worldPosition, currentState.setValue(BowlStackBlock.BOWL_COUNT, newCount), 3);
-                }
-            }
         }
     };
 
+    private final Storage<ItemVariant> itemStorage = this.itemHandler.createStorage();
+
+    public Storage<ItemVariant> getItemStorage() {
+        return this.itemStorage;
+    }
+
     public BowlStackBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BOWL_STACK, pos, state);
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        BlockState state = this.getBlockState();
+        if (this.level == null || this.level.isClientSide() || !state.hasProperty(BowlStackBlock.BOWL_COUNT)) {
+            return;
+        }
+        int visibleCount = Math.min(this.getBowlCount(), MAX_BOWL_COUNT);
+        if (state.getValue(BowlStackBlock.BOWL_COUNT) != visibleCount) {
+            this.level.setBlock(this.worldPosition, state.setValue(BowlStackBlock.BOWL_COUNT, visibleCount), 3);
+        }
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, BowlStackBlockEntity be) {
@@ -65,11 +80,7 @@ public class BowlStackBlockEntity extends BlockEntity implements Container {
                     be.pullCooldown--;
                 } else {
                     be.pullCooldown = AUTO_PULL_INTERVAL;
-                    if (!be.hasContainerBelow()) {
-                        be.shouldCheckBelow = false;
-                    } else {
-                        be.tryPullBowlFromBelow();
-                    }
+                    be.tryPullBowlFromBelow();
                 }
             }
         }
@@ -80,32 +91,29 @@ public class BowlStackBlockEntity extends BlockEntity implements Container {
         this.pullCooldown = 0;
     }
 
-    private boolean hasContainerBelow() {
-        BlockPos belowPos = this.worldPosition.below();
-        // 1.2.0: hopper exclusion replaced with configurable block tag
-        if (this.level.getBlockState(belowPos).is(PULL_BLACKLIST)) {
-            return false;
-        }
-        BlockEntity belowBE = this.level.getBlockEntity(belowPos);
-        return belowBE != null && belowBE instanceof Container;
-    }
-
     private void tryPullBowlFromBelow() {
-        if (this.getBowlCount() < MAX_BOWL_COUNT) {
-            BlockPos belowPos = this.worldPosition.below();
-            BlockEntity belowBE = this.level.getBlockEntity(belowPos);
-            if (belowBE instanceof Container belowContainer && !this.level.getBlockState(belowPos).is(PULL_BLACKLIST)) {
-                for (int i = 0; i < belowContainer.getContainerSize(); i++) {
-                    ItemStack stackInSlot = belowContainer.getItem(i);
-                    if (stackInSlot.is(Items.BOWL)) {
-                        if (this.itemHandler.insertItem(0, new ItemStack(Items.BOWL), true).isEmpty()) {
-                            ItemStack extracted = belowContainer.removeItem(i, 1);
-                            if (!extracted.isEmpty()) {
-                                this.itemHandler.insertItem(0, extracted, false);
-                                break;
-                            }
-                        }
-                    }
+        BlockPos below = this.worldPosition.below();
+        if (this.level.getBlockState(below).is(PULL_BLACKLIST)) {
+            this.shouldCheckBelow = false;
+            return;
+        }
+        Storage<ItemVariant> source = ItemStorage.SIDED.find(this.level, below, Direction.UP);
+        if (source == null) {
+            this.shouldCheckBelow = false;
+            return;
+        }
+        if (this.getBowlCount() >= MAX_BOWL_COUNT) {
+            return;
+        }
+        for (StorageView<ItemVariant> view : source) {
+            ItemVariant variant = view.getResource();
+            if (!variant.isOf(Items.BOWL)) {
+                continue;
+            }
+            try (Transaction transaction = Transaction.openOuter()) {
+                if (view.extract(variant, 1, transaction) == 1 && this.itemStorage.insert(variant, 1, transaction) == 1) {
+                    transaction.commit();
+                    return;
                 }
             }
         }
@@ -166,6 +174,17 @@ public class BowlStackBlockEntity extends BlockEntity implements Container {
     @Override
     public @NotNull ItemStack removeItemNoUpdate(int slot) {
         return this.itemHandler.removeItemNoUpdate(slot);
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return MAX_BOWL_COUNT;
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return this.itemHandler.isItemValid(slot, stack)
+                && stack.getCount() <= this.getMaxStackSize(stack) - this.getItem(slot).getCount();
     }
 
     @Override

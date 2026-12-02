@@ -11,6 +11,8 @@ import com.bmt.kaleidoscope_chinesefood.util.SimpleItemHandler;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import java.util.Optional;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +31,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -46,6 +49,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     public static final TagKey<Item> PICKLE_JAR_BLACKLIST =
             TagKey.create(Registries.ITEM, KaleidoscopeChineseFood.id("pickle_jar_blacklist"));
     private boolean hasValidRecipe = false;
+    private boolean pendingRecipeCheck;
 
     public final SimpleItemHandler inventory = new SimpleItemHandler(4) {
         @Override
@@ -64,6 +68,8 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
                         player.connection.send(packet);
                     }
                 }
+            }
+            if (PickleJarBlockEntity.this.level != null && !PickleJarBlockEntity.this.level.isClientSide()) {
                 PickleJarBlockEntity.this.checkForValidRecipeAndTryStartFermenting();
             }
         }
@@ -170,13 +176,19 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     private int progress = 0;
     private int maxProgress = 0;
 
+    private final Storage<ItemVariant> itemStorage = this.inventory.createStorage();
+
+    public Storage<ItemVariant> getItemStorage() {
+        return this.itemStorage;
+    }
+
     public PickleJarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PICKLE_JAR, pos, state);
     }
 
     /** 1.2.0：统一刷新入口（对齐官方 refresh）。 */
     public void refresh() {
-        this.setChanged();
+        super.setChanged();
         if (this.level != null && !this.level.isClientSide()) {
             BlockState state = this.getBlockState();
             this.level.sendBlockUpdated(this.worldPosition, state, state, 3);
@@ -195,9 +207,20 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         }
     }
 
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        this.pendingRecipeCheck = true;
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, PickleJarBlockEntity be) {
         if (level.isClientSide()) {
             return;
+        }
+        if (be.pendingRecipeCheck) {
+            be.pendingRecipeCheck = false;
+            be.checkForValidRecipeAndTryStartFermenting();
+            state = be.getBlockState();
         }
         if (!state.getValue(PickleJarBlock.OPEN) && state.getValue(PickleJarBlock.FERMENTING)) {
             be.progress++;
@@ -251,7 +274,9 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
             container.setItem(i, this.inventory.getStackInSlot(i));
         }
         PickleJarInput input = new PickleJarInput(container);
-        return ((ServerLevel) this.level).recipeAccess().getRecipeFor(ModRecipes.PICKLE_JAR_TYPE, input, this.level).map(RecipeHolder::value);
+        return this.level.recipeAccess() instanceof RecipeManager recipes
+                ? recipes.getRecipeFor(ModRecipes.PICKLE_JAR_TYPE, input, this.level).map(RecipeHolder::value)
+                : Optional.empty();
     }
 
     @Override
@@ -496,15 +521,8 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
-        // 容器内容掉落迁移到 BlockEntity.preRemoveSideEffects
-        if (this.level != null && !this.level.isClientSide()) {
-            for (int i = 0; i < 4; i++) {
-                ItemStack stack = this.inventory.getStackInSlot(i);
-                if (!stack.isEmpty()) {
-                    net.minecraft.world.Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), stack);
-                }
-            }
-            this.level.updateNeighbourForOutputSignal(pos, state.getBlock());
+        if (this.level instanceof ServerLevel serverLevel) {
+            serverLevel.updateNeighbourForOutputSignal(pos, state.getBlock());
         }
     }
 
@@ -537,9 +555,8 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
     @Override
     public @NotNull ItemStack removeItem(int slot, int amount) {
-        // 1.2.0：容器剩余物不是玻璃瓶的产物不允许漏斗抽走
         ItemStack current = this.getItem(slot);
-        if (!current.isEmpty() && ItemUtils.getContainerItem(current) != Items.AIR) {
+        if (!this.canExtract(current)) {
             return ItemStack.EMPTY;
         }
         return this.inventory.removeItem(slot, amount);
@@ -556,11 +573,25 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     }
 
     @Override
-    public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
-        BlockState state = this.getBlockState();
-        return !state.getValue(PickleJarBlock.FERMENTING)
-                && !stack.is(PICKLE_JAR_BLACKLIST)
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return this.inventory.isItemValid(slot, stack)
+                && stack.getCount() <= this.getMaxStackSize(stack) - this.getItem(slot).getCount();
+    }
+
+    private boolean canExtract(ItemStack stack) {
+        return !stack.isEmpty()
+                && !this.getBlockState().getValue(PickleJarBlock.FERMENTING)
                 && ItemUtils.getContainerItem(stack) == Items.AIR;
+    }
+
+    @Override
+    public boolean canTakeItem(Container target, int slot, ItemStack stack) {
+        return this.canExtract(stack);
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return SLOT_LIMIT;
     }
 
     @Override
