@@ -67,8 +67,8 @@ public class ModBlockEntities {
 
         // Fabric：没有 Forge 能力系统，改用传输 API 暴露这两个方块实体的 ItemStackHandler，
         // 使漏斗/物流模组仍能像 Forge 版一样与它们交互
-        ItemStorage.SIDED.registerForBlockEntity((be, side) -> new ItemHandlerStorage(be.getItemHandler()), PICKLE_JAR);
-        ItemStorage.SIDED.registerForBlockEntity((be, side) -> new ItemHandlerStorage(be.getItemHandler()), BOWL_STACK);
+        ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), PICKLE_JAR);
+        ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), BOWL_STACK);
     }
 
     /**
@@ -76,6 +76,10 @@ public class ModBlockEntities {
      * 每个槽位是一个 {@link SingleStackStorage}（自带事务快照与回滚），容器层把
      * insert/extract 依次转发给各槽位。
      */
+    public static Storage<ItemVariant> createItemStorage(ItemStackHandler handler) {
+        return new ItemHandlerStorage(handler);
+    }
+
     private static class ItemHandlerStorage implements Storage<ItemVariant> {
         private final List<HandlerSlotStorage> slots = new ArrayList<>();
 
@@ -131,12 +135,17 @@ public class ModBlockEntities {
 
         @Override
         protected void setStack(ItemStack stack) {
-            this.handler.setStackInSlot(this.slot, stack);
+            this.handler.getStacks().set(this.slot, stack);
+        }
+
+        @Override
+        protected void onFinalCommit() {
+            this.handler.onStorageCommitted(this.slot);
         }
 
         @Override
         protected int getCapacity(ItemVariant variant) {
-            return this.handler.getSlotLimit(this.slot);
+            return Math.min(this.handler.getSlotLimit(this.slot), variant.toStack().getMaxStackSize());
         }
 
         @Override
@@ -146,7 +155,7 @@ public class ModBlockEntities {
 
         @Override
         protected boolean canExtract(ItemVariant variant) {
-            return true;
+            return !this.handler.extractItem(this.slot, 1, true).isEmpty();
         }
     }
 }

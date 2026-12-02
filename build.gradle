@@ -84,6 +84,8 @@ dependencies {
 	// Kaleidoscope Doll (soft integration: contributor dolls)
 	modImplementation "maven.modrinth:kaleidoscope-doll:${project.kaleidoscope_doll_version}"
 
+	modCompileOnly("maven.modrinth:kubejs:Pu0Ygbq6") { transitive = false }
+
 	// Optional compat integrations (compileOnly - guarded at runtime by isModLoaded)
 	modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") {
 		exclude(group: "net.fabricmc.fabric-api")

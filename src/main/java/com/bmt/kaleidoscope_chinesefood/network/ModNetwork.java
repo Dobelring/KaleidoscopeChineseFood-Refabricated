@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.network;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +29,7 @@ public class ModNetwork {
      * 只有 C2S 包需要注册服务端接收器。
      */
     public static void init() {
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> TextEditSessions.clear(handler.player));
         ServerPlayNetworking.registerGlobalReceiver(TextEditUpdateC2SPacket.TYPE, new TextEditUpdateC2SPacket());
     }
 
@@ -36,7 +38,9 @@ public class ModNetwork {
      * 供 {@code block/CoupletBlock} 与 {@code block/HorizontalScrollBlock} 调用。
      */
     public static void sendToPlayer(TextEditOpenS2CPacket msg, ServerPlayer player) {
-        ServerPlayNetworking.send(player, msg);
+        if (TextEditSessions.open(player, msg.getPos())) {
+           ServerPlayNetworking.send(player, msg);
+        }
     }
 
     /** 1.2.0：Create 机械方块数据同步（官方 registerContraptionPacket）。 */

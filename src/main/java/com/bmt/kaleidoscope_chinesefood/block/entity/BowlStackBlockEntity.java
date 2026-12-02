@@ -3,7 +3,6 @@ package com.bmt.kaleidoscope_chinesefood.block.entity;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.block.BowlStackBlock;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
-import com.bmt.kaleidoscope_chinesefood.util.forge.IItemHandler;
 import com.bmt.kaleidoscope_chinesefood.util.forge.ItemStackHandler;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
@@ -20,10 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -59,6 +54,12 @@ public class BowlStackBlockEntity extends BlockEntity {
         }
     };
 
+    private final Storage<ItemVariant> itemStorage = ModBlockEntities.createItemStorage(this.itemHandler);
+
+    public Storage<ItemVariant> getItemStorage() {
+        return this.itemStorage;
+    }
+
     public BowlStackBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.BOWL_STACK, pos, state);
     }
@@ -86,48 +87,15 @@ public class BowlStackBlockEntity extends BlockEntity {
     }
 
     private boolean hasContainerBelow() {
-        BlockPos belowPos = this.worldPosition.below();
-        // 1.2.0：漏斗硬编码排除改为可配置的方块标签
-        if (this.level.getBlockState(belowPos).is(PULL_BLACKLIST)) {
-            return false;
-        }
-        BlockEntity belowBE = this.level.getBlockEntity(belowPos);
-        if (belowBE == null) {
-            return false;
-        } else {
-            return belowBE instanceof PickleJarBlockEntity || ItemStorage.SIDED.find(this.level, belowPos, Direction.UP) != null;
-        }
+        BlockPos below = this.worldPosition.below();
+        return !this.level.getBlockState(below).is(PULL_BLACKLIST)
+                && ItemStorage.SIDED.find(this.level, below, Direction.UP) != null;
     }
 
     private void tryPullBowlFromBelow() {
-        if (this.getBowlCount() < MAX_BOWL_COUNT) {
-            BlockPos belowPos = this.worldPosition.below();
-            if (!this.level.getBlockState(belowPos).is(PULL_BLACKLIST)) {
-                BlockEntity belowBE = this.level.getBlockEntity(belowPos);
-                if (belowBE != null) {
-                    // Fabric：无 Forge 能力系统。本模组方块实体直接读取暴露的 ItemStackHandler，
-                    // 其余（原版容器与已注册 storage 的模组方块）改用 Fabric 传输 API 查找
-                    if (belowBE instanceof PickleJarBlockEntity pickleJar) {
-                        this.pullBowlFromHandler(pickleJar.getItemHandler());
-                    } else {
-                        this.pullBowlFromStorage(ItemStorage.SIDED.find(this.level, belowPos, Direction.UP));
-                    }
-                }
-            }
-        }
-    }
-
-    private void pullBowlFromHandler(IItemHandler handler) {
-        for (int i = 0; i < handler.getSlots(); i++) {
-            ItemStack stackInSlot = handler.getStackInSlot(i);
-            if (stackInSlot.is(Items.BOWL) && handler.extractItem(i, 1, true).is(Items.BOWL)) {
-                ItemStack remaining = this.itemHandler.insertItem(0, new ItemStack(Items.BOWL), false);
-                if (remaining.isEmpty()) {
-                    handler.extractItem(i, 1, false);
-                    this.setChanged();
-                    break;
-                }
-            }
+        BlockPos below = this.worldPosition.below();
+        if (this.getBowlCount() < MAX_BOWL_COUNT && !this.level.getBlockState(below).is(PULL_BLACKLIST)) {
+            this.pullBowlFromStorage(ItemStorage.SIDED.find(this.level, below, Direction.UP));
         }
     }
 
@@ -142,15 +110,10 @@ public class BowlStackBlockEntity extends BlockEntity {
                 continue;
             }
 
-            if (!this.itemHandler.insertItem(0, new ItemStack(Items.BOWL), true).isEmpty()) {
-                continue;
-            }
 
             try (Transaction transaction = Transaction.openOuter()) {
-                if (storage.extract(resource, 1, transaction) == 1) {
+                if (view.extract(resource, 1, transaction) == 1 && this.itemStorage.insert(resource, 1, transaction) == 1) {
                     transaction.commit();
-                    this.itemHandler.insertItem(0, new ItemStack(Items.BOWL), false);
-                    this.setChanged();
                     break;
                 }
             }

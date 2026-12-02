@@ -210,6 +210,11 @@ public class ItemStackHandler implements IItemHandler
             return stacks;
         }
 
+        public void onStorageCommitted(int slot)
+        {
+            onContentsChanged(slot);
+        }
+
         protected void onContentsChanged(int slot)
         {
 

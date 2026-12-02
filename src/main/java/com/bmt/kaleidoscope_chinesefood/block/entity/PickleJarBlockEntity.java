@@ -10,6 +10,8 @@ import com.bmt.kaleidoscope_chinesefood.util.forge.ItemStackHandler;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.tag.TagMod;
 import com.github.ysbbbbbb.kaleidoscopecookery.util.ItemUtils;
 import java.util.Optional;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -145,6 +147,12 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar {
     };
     private int progress = 0;
     private int maxProgress = 0;
+
+    private final Storage<ItemVariant> itemStorage = ModBlockEntities.createItemStorage(this.inventory);
+
+    public Storage<ItemVariant> getItemStorage() {
+        return this.itemStorage;
+    }
 
     public PickleJarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.PICKLE_JAR, pos, state);

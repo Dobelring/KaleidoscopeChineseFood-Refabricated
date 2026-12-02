@@ -36,11 +36,12 @@ import org.jetbrains.annotations.Nullable;
 public class FreezerBlockEntity extends RandomizableContainerBlockEntity implements MenuProvider, ExtendedScreenHandlerFactory {
     private NonNullList<ItemStack> items;
     private int[] progress;
+    private NonNullList<ItemStack> processingInputs;
     private int[] totalTime;
     private boolean initialized = false;
     private final Set<FreezerMenu> openMenus = Collections.newSetFromMap(new ConcurrentHashMap<>());
     private int syncCounter = 0;
-    private int tickCount = 0;
+    private final SimpleContainer recipeInput = new SimpleContainer(1);
 
     public FreezerBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FREEZER, pos, state);
@@ -64,6 +65,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         int size = this.isTop() ? 36 : 54;
         this.items = NonNullList.withSize(size, ItemStack.EMPTY);
         this.progress = new int[size];
+        this.processingInputs = NonNullList.withSize(size, ItemStack.EMPTY);
         this.totalTime = new int[size];
     }
 
@@ -132,6 +134,10 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         int[] t = tag.getIntArray("TotalTime");
         System.arraycopy(p, 0, this.progress, 0, Math.min(p.length, this.getContainerSize()));
         System.arraycopy(t, 0, this.totalTime, 0, Math.min(t.length, this.getContainerSize()));
+        // 已保存的进度属于同时加载的库存。
+        for (int slot = 0; slot < this.processingInputs.size(); slot++) {
+           this.processingInputs.set(slot, this.getItems().get(slot).copy());
+        }
     }
 
     protected void saveAdditional(@NotNull CompoundTag tag) {
@@ -140,6 +146,9 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
             ContainerHelper.saveAllItems(tag, this.items);
         }
 
+        for (int slot = 0; slot < this.processingInputs.size(); slot++) {
+           this.resetProgressIfInputChanged(slot, this.getItems().get(slot));
+        }
         tag.putIntArray("Progress", this.progress);
         tag.putIntArray("TotalTime", this.totalTime);
     }
@@ -156,12 +165,12 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FreezerBlockEntity be) {
         if (!level.isClientSide) {
-            be.tickCount++;
             boolean dirty = false;
             boolean isTop = be.isTop();
 
             for (int i = 0; i < be.getItems().size(); i++) {
-                ItemStack stack = (ItemStack)be.getItems().get(i);
+                ItemStack stack = be.getItems().get(i);
+                dirty |= be.resetProgressIfInputChanged(i, stack);
                 if (stack.isEmpty()) {
                     if (be.progress[i] != 0 || be.totalTime[i] != 0) {
                         be.progress[i] = 0;
@@ -188,6 +197,17 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         }
     }
 
+    private boolean resetProgressIfInputChanged(int slot, ItemStack stack) {
+       ItemStack previous = this.processingInputs.get(slot);
+       if (ItemStack.matches(previous, stack)) {
+          return false;
+       }
+       this.processingInputs.set(slot, stack.copy());
+       this.progress[slot] = 0;
+       this.totalTime[slot] = 0;
+       return true;
+    }
+
     private void syncProgressToMenus() {
         if (!this.openMenus.isEmpty()) {
             for (FreezerMenu menu : this.openMenus) {
@@ -200,7 +220,8 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
     }
 
     private FreezerBlockEntity.ProcessingResult processSlot(ItemStack stack, int slot, boolean isTop) {
-        SimpleContainer inv = new SimpleContainer(new ItemStack[]{stack});
+        SimpleContainer inv = this.recipeInput;
+        inv.setItem(0, stack);
         boolean hasRecipe = false;
         int recipeTime = 100;
         if (isTop) {
