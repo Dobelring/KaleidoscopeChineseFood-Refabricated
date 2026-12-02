@@ -16,6 +16,7 @@
     "LavaFluidMixin",
     "LivingEntityMixin",
     "PlateBlockMixin",
+    "RecipeManagerMixin",
     "PlayerSetSpawnMixin",
     "TrapDoorBlockMixin",
     "accessor.LootPoolAccessor",
