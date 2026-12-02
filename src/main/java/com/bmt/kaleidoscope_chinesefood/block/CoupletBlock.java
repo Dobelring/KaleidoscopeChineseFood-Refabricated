@@ -5,7 +5,7 @@ import com.bmt.kaleidoscope_chinesefood.network.TextEditOpenS2CPayload;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
 import java.util.List;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import com.bmt.kaleidoscope_chinesefood.network.ModNetwork;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -294,9 +294,7 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
             // 1.2.0:墨水条件不满足时改为打开编辑界面而非无效
             if (stack.is(Items.GLOW_INK_SAC) || stack.is(Items.INK_SAC)) {
                if (player instanceof ServerPlayer serverPlayer) {
-                  ServerPlayNetworking.send(
-                     serverPlayer, new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), true)
-                  );
+                  ModNetwork.sendToPlayer(new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), true), serverPlayer);
                }
 
                return ItemInteractionResult.SUCCESS;
@@ -311,9 +309,7 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
       if (!level.isClientSide && level.getBlockEntity(pos) instanceof CoupletBlockEntity be && player instanceof ServerPlayer serverPlayer) {
          BlockPos owner = be.getOwnerPos();
          if (level.getBlockEntity(owner) instanceof CoupletBlockEntity master) {
-            ServerPlayNetworking.send(
-               serverPlayer, new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), true)
-            );
+            ModNetwork.sendToPlayer(new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), true), serverPlayer);
          }
       }
 

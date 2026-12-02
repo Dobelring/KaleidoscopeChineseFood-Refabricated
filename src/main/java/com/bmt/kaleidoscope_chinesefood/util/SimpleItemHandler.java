@@ -1,5 +1,11 @@
 package com.bmt.kaleidoscope_chinesefood.util;
 
+import java.util.ArrayList;
+import java.util.List;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -159,6 +165,52 @@ public class SimpleItemHandler implements Container {
     }
 
     protected void onContentsChanged(int slot) {
+    }
+
+    public Storage<ItemVariant> createStorage() {
+        List<SingleStackStorage> slots = new ArrayList<>(this.size);
+        for (int slot = 0; slot < this.size; slot++) {
+            slots.add(new TransferSlot(slot));
+        }
+        return new CombinedSlottedStorage<>(slots);
+    }
+
+    private final class TransferSlot extends SingleStackStorage {
+        private final int slot;
+
+        TransferSlot(int slot) {
+            this.slot = slot;
+        }
+
+        @Override
+        protected ItemStack getStack() {
+            return SimpleItemHandler.this.getItem(this.slot);
+        }
+
+        @Override
+        protected void setStack(ItemStack stack) {
+            SimpleItemHandler.this.stacks.set(this.slot, stack);
+        }
+
+        @Override
+        protected void onFinalCommit() {
+            SimpleItemHandler.this.onContentsChanged(this.slot);
+        }
+
+        @Override
+        protected int getCapacity(ItemVariant variant) {
+            return Math.min(SimpleItemHandler.this.getSlotLimit(this.slot), variant.toStack().getMaxStackSize());
+        }
+
+        @Override
+        protected boolean canInsert(ItemVariant variant) {
+            return SimpleItemHandler.this.isItemValid(this.slot, variant.toStack());
+        }
+
+        @Override
+        protected boolean canExtract(ItemVariant variant) {
+            return !SimpleItemHandler.this.extractItem(this.slot, 1, true).isEmpty();
+        }
     }
 
     // ----- NBT -----

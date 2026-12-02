@@ -9,6 +9,7 @@ import com.bmt.kaleidoscope_chinesefood.block.entity.FirecrackerBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.FreezerBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.PickleJarBlockEntity;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
@@ -43,6 +44,8 @@ public class ModBlockEntities {
         );
         PICKLE_JAR = register("pickle_jar", Builder.of(PickleJarBlockEntity::new, new Block[]{ModBlocks.PICKLE_JAR}).build(null));
         BOWL_STACK = register("bowl_stack", Builder.of(BowlStackBlockEntity::new, new Block[]{ModBlocks.BOWL_STACK}).build(null));
+        ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), PICKLE_JAR);
+        ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), BOWL_STACK);
         FIRECRACKER = register("firecracker", Builder.of(FirecrackerBlockEntity::new, new Block[]{ModBlocks.FIRECRACKER}).build(null));
         // 1.21.1 官方 1.2.0 改 id:couplet_block_entity→couplet
         COUPLET = register("couplet", Builder.of(CoupletBlockEntity::new, new Block[]{ModBlocks.COUPLET}).build(null));

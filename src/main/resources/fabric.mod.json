@@ -46,8 +46,8 @@
     "fabric-api": ">=0.102.0",
     "minecraft": "1.21.1",
     "java": ">=21",
-    "kaleidoscope_cookery": "*",
-    "forgeconfigapiport": "*"
+    "kaleidoscope_cookery": ">=1.6.0.7-fabric",
+    "forgeconfigapiport": ">=21.1.6"
   },
   "recommends": {
     "kaleidoscope_tavern": "*"
