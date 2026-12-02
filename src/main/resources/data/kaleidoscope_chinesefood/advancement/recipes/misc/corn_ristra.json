@@ -29,5 +29,12 @@
       "kaleidoscope_chinesefood:corn_ristra"
     ]
   },
-  "sends_telemetry_event": false
+  "sends_telemetry_event": false,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": ["c:crops/corn"]
+    }
+  ]
 }

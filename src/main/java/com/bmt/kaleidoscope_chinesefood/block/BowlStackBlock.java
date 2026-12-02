@@ -3,7 +3,6 @@ package com.bmt.kaleidoscope_chinesefood.block;
 import com.bmt.kaleidoscope_chinesefood.block.entity.BowlStackBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import com.mojang.serialization.MapCodec;
-import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,7 +10,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -85,7 +83,7 @@ public class BowlStackBlock extends BaseEntityBlock implements SimpleWaterlogged
 
    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
       super.onPlace(state, level, pos, oldState, isMoving);
-      if (!level.isClientSide()) {
+      if (!level.isClientSide() && !oldState.is(this)) {
          this.getBlockEntity(level, pos).ifPresent(be -> be.initializeFromBlockState(state));
       }
    }
@@ -141,12 +139,11 @@ public class BowlStackBlock extends BaseEntityBlock implements SimpleWaterlogged
             level.setBlock(pos, (BlockState)state.setValue(IS_WOODEN, !(Boolean)state.getValue(IS_WOODEN)), 3);
             level.playSound(null, pos, SWITCH_SOUND, SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.CONSUME;
-         } else if (heldItem.is(Items.BOWL) && bowlCount < 3) {
+         } else if (heldItem.is(Items.BOWL) && bowlCount < 3 && be.addBowl()) {
             if (!player.getAbilities().instabuild) {
                heldItem.shrink(1);
             }
 
-            be.addBowl();
             level.playSound(null, pos, PLACE_BOWL_SOUND, SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.CONSUME;
          } else if (heldItem.isEmpty() && bowlCount > 0) {
@@ -161,27 +158,6 @@ public class BowlStackBlock extends BaseEntityBlock implements SimpleWaterlogged
             return InteractionResult.PASS;
          }
       }).orElse(InteractionResult.PASS);
-   }
-
-   public List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder paramsBuilder) {
-      List<ItemStack> drops = super.getDrops(state, paramsBuilder);
-      int bowlCount = (Integer)state.getValue(BOWL_COUNT);
-      if (bowlCount > 0) {
-         drops.add(new ItemStack(Items.BOWL, bowlCount));
-      }
-
-      return drops;
-   }
-
-   public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
-      if (player.isCreative() && !level.isClientSide()) {
-         int bowlCount = (Integer)state.getValue(BOWL_COUNT);
-         if (bowlCount > 0) {
-            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), new ItemStack(Items.BOWL, bowlCount));
-         }
-      }
-
-      super.playerDestroy(level, player, pos, state, blockEntity, tool);
    }
 
    private Optional<BowlStackBlockEntity> getBlockEntity(Level level, BlockPos pos) {

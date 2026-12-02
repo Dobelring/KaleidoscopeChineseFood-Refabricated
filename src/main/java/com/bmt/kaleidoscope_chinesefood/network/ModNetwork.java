@@ -2,6 +2,7 @@ package com.bmt.kaleidoscope_chinesefood.network;
 
 import com.bmt.kaleidoscope_chinesefood.compat.create.ContraptionBlockDataPayload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -18,6 +19,7 @@ public class ModNetwork {
         // 1.2.0：Create 机械方块数据同步（官方 registerContraptionPacket）
         PayloadTypeRegistry.clientboundPlay().register(ContraptionBlockDataPayload.TYPE, ContraptionBlockDataPayload.STREAM_CODEC);
 
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> TextEditSessions.clear(handler.player));
         ServerPlayNetworking.registerGlobalReceiver(
                 TextEditUpdateC2SPayload.TYPE,
                 (payload, context) -> context.server().execute(() -> TextEditUpdateC2SPayload.handle(payload, context.player()))
@@ -26,7 +28,9 @@ public class ModNetwork {
 
     /** 供 block/CoupletBlock 与 block/HorizontalScrollBlock 调用。 */
     public static void sendToPlayer(TextEditOpenS2CPayload msg, ServerPlayer player) {
-        ServerPlayNetworking.send(player, msg);
+        if (TextEditSessions.open(player, msg.pos())) {
+           ServerPlayNetworking.send(player, msg);
+        }
     }
 
     /** 1.2.0：Create 机械方块数据同步（官方 registerContraptionPacket）。 */
