@@ -57,8 +57,16 @@ repositories {
 		name = "Ladysnake Libs"
 		url = 'https://maven.ladysnake.org/releases'
 	}
-	maven {
-		url = "https://mvn.devos.one/releases/" // Porting Lib
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Porting Lib"
+				url = "https://mvn.devos.one/releases/"
+			}
+		}
+		filter {
+			includeGroup "io.github.fabricators_of_create.Porting-Lib"
+		}
 	}
 	maven {
 		// Porting Lib 依赖的 Reach Entity Attributes
@@ -88,7 +96,7 @@ dependencies {
 
 	// Optional compat integrations (compileOnly - guarded at runtime by isModLoaded)
 	modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") {
-		exclude(group: "net.fabricmc.fabric-api")
+		transitive = false // The Fabric jar already contains the JEI API classes.
 	}
 	modCompileOnly("maven.modrinth:jade:${project.jade_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
