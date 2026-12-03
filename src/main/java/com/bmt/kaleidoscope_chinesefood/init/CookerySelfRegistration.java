@@ -90,7 +90,7 @@ public final class CookerySelfRegistration {
                         || BuiltInRegistries.BLOCK.getOptional(id).isPresent()) {
                     return;
                 }
-                PlateBlock block = new PlateBlock(data.getMaxCount(), data.getServingItems());
+                PlateBlock block = new PlateBlock(data.getMaxCount(), data.getServingItems(), data.soundType());
                 VoxelShape aabb = data.getAABB();
                 if (aabb != null) {
                     block.setAABB(aabb);

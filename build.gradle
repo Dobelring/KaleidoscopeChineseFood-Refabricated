@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version '1.19-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
     id 'maven-publish'
 }
 
@@ -61,7 +61,9 @@ dependencies {
     modImplementation files("libs/kaleidoscopedoll-1.21.1-fabric-1.0.9.jar")
 
     // Optional compat integrations (compileOnly - not bundled)
-    modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
+    modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") {
+        transitive = false // The Fabric jar already contains the JEI API classes.
+    }
     modCompileOnly("maven.modrinth:jade:${project.jade_version}") {
         exclude(group: "net.fabricmc.fabric-api")
     }
