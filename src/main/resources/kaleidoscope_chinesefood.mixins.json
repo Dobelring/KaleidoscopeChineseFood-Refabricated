@@ -18,7 +18,6 @@
     "LivingEntityMixin",
     "PlateBlockMixin",
     "RecipeManagerMixin",
-    "accessor.RecipeMapInvoker",
     "TrapDoorBlockMixin",
     "accessor.LootPoolAccessor",
     "accessor.LootTableAccessor",

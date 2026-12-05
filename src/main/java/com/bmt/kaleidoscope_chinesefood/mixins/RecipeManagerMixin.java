@@ -1,24 +1,21 @@
 package com.bmt.kaleidoscope_chinesefood.mixins;
 
 import com.bmt.kaleidoscope_chinesefood.crafting.CornRistraRecipes;
-import com.bmt.kaleidoscope_chinesefood.mixins.accessor.RecipeMapInvoker;
-import com.google.common.collect.ImmutableMultimap;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mutable;
+import com.mojang.serialization.Lifecycle;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeMap;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -36,15 +33,13 @@ public abstract class RecipeManagerMixin {
         if (additions.isEmpty()) {
             return;
         }
-        List<RecipeHolder<?>> combined = new ArrayList<>(this.recipes.values());
-        combined.addAll(additions);
-        Map<ResourceKey<Recipe<?>>, RecipeHolder<?>> byKey = new LinkedHashMap<>();
-        combined.forEach(recipe -> byKey.putIfAbsent(recipe.id(), recipe));
-        var byType = ImmutableMultimap.<RecipeType<?>, RecipeHolder<?>>builder();
-        byKey.values().forEach(recipe -> byType.put(recipe.value().getType(), recipe));
-        this.recipes = RecipeMapInvoker.kaleidoscope_chinesefood$create(byType.build(), Collections.unmodifiableMap(byKey));
+        // RecipeMap.create initializes Fabric's recipe synchronization index.
+        var combined = new MappedRegistry<Recipe<?>>(Registries.RECIPE, Lifecycle.stable());
+        this.recipes.values().forEach(recipe -> Registry.register(combined, recipe.id(), recipe.value()));
+        additions.forEach(recipe -> Registry.register(combined, recipe.id(), recipe.value()));
+        this.recipes = RecipeMap.create(combined.freeze());
         List<RecipeHolder<?>> learnable = new ArrayList<>(this.learnableRecipes);
-        learnable.addAll(additions);
+        additions.forEach(recipe -> learnable.add(this.recipes.byKey(recipe.id())));
         this.learnableRecipes = List.copyOf(learnable);
     }
 }
