@@ -8,7 +8,6 @@ import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
 import net.neoforged.neoforge.common.ModConfigSpec.Builder;
 
 /**
- * 1.2.0：删除 enableCustomPacks（内置资源包改为始终注册，对齐官方）；
  * 新增 instantSmeltingOnlyOres（瞬间熔炼仅对矿石生效，默认关）。
  */
 public class ModConfig {

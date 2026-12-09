@@ -82,9 +82,9 @@
   "tooltip.kaleidoscope_chinesefood.yellow_croaker_tofu_soup.maxim": "鱼鲜醇厚，豆腐吸汤，汤色奶白鲜香",
   "block.kaleidoscope_chinesefood.stuffed_eggplant": "茄子酿肉",
   "tooltip.kaleidoscope_chinesefood.stuffed_eggplant.maxim": "茄软馅鲜，卤汁浓郁，咸香入味",
-  "block.kaleidoscope_chinesefood.golden_apple_platter": "金苹果拼盘",
+  "block.kaleidoscope_chinesefood.golden_apple_platter": "§b金苹果拼盘",
   "tooltip.kaleidoscope_cookery.golden_apple_platter": "一盘金灿灿的苹果",
-  "block.kaleidoscope_chinesefood.enchanted_golden_apple_platter": "附魔金苹果拼盘",
+  "block.kaleidoscope_chinesefood.enchanted_golden_apple_platter": "§d附魔金苹果拼盘",
   "tooltip.kaleidoscope_cookery.enchanted_golden_apple_platter": "一盘幻彩流光的苹果",
   "block.kaleidoscope_chinesefood.bamboo_steamed_egg": "竹筒蒸蛋",
   "item.kaleidoscope_chinesefood.bamboo_steamed_egg.tooltip": "竹香沁入蛋羹，软嫩鲜醇，带着淡淡草木清香",
@@ -156,7 +156,6 @@
   "jei.kaleidoscope_chinesefood.yellow_croaker.info": "鲜美的黄花鱼，很受猫咪的喜欢",
   "jei.kaleidoscope_chinesefood.mooncake_mold": "月饼模具",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "旧冰箱材质包",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "模糊烹饪配方数据包",
   "jade.kaleidoscope_chinesefood.pickle_jar.remaining_time": "发酵中: %s",
   "config.jade.plugin_kaleidoscope_chinesefood.pickle_jar": "腌菜罐",
   "kaleidoscope_chinesefood.ponder.pickle_jar.header": "腌菜罐",
@@ -184,5 +183,10 @@
   "item.kaleidoscope_chinesefood.kongming_lantern.tooltip": "放置后用打火石点燃即可升空",
   "item.kaleidoscope_chinesefood.mooncake": "月饼",
   "item.kaleidoscope_chinesefood.steamed_rice_rolls": "肠粉",
-  "subtitle.kaleidoscope_chinesefood.duck_toy": "玩偶：嘎"
+  "subtitle.kaleidoscope_chinesefood.duck_toy": "玩偶：嘎",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "§b金苹果串",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "§b裹糖金苹果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "§b裹糖金苹果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "§b裹糖金苹果串",
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "裹着晶莹糖衣的金苹果串，可以吸引友好生物"
 }
