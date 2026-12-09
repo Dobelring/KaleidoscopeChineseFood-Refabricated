@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.CandiedSkewerBlock;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.block.BowlStackBlock;
 import com.bmt.kaleidoscope_chinesefood.block.CoupletBlock;
@@ -39,6 +40,8 @@ public class ModBlocks {
     public static FuCharacterBlock FU_CHARACTER;
     public static CoupletBlock COUPLET;
     public static HorizontalScrollBlock HORIZONTAL_SCROLL;
+    public static Block CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT;
+    public static Block CANDIED_GOLDEN_APPLE_SKEWER_SIDE;
     public static MooncakeBlock MOONCAKE_BLOCK;
     public static KongmingLanternBlock KONGMING_LANTERN;
     public static Block BAMBOO_STEAMED_EGG;
@@ -76,6 +79,14 @@ public class ModBlocks {
         HORIZONTAL_SCROLL = register(
                 // 1.21.1 官方 1.2.0 改 id:horizontal_banner→horizontal_scroll(物品 id 同步改名)
                 "horizontal_scroll", () -> new HorizontalScrollBlock(Properties.of().mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(SoundType.WOOL))
+        );
+        CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT = register(
+                "candied_golden_apple_skewer_upright",
+                () -> new CandiedSkewerBlock(5, () -> ModItems.CANDIED_GOLDEN_APPLE_SKEWER, 0, true)
+        );
+        CANDIED_GOLDEN_APPLE_SKEWER_SIDE = register(
+                "candied_golden_apple_skewer_side",
+                () -> new CandiedSkewerBlock(4, () -> ModItems.CANDIED_GOLDEN_APPLE_SKEWER, 0, false)
         );
         MOONCAKE_BLOCK = register(
                 // 1.21.1 官方 1.2.0 改 id:mooncake_block→mooncake(物品 id "mooncake" 不变)

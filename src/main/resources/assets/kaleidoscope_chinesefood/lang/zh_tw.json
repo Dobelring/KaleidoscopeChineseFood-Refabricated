@@ -143,7 +143,6 @@
   "message.kaleidoscope_chinesefood.mid_autumn_gift": "中秋節快樂！祝你花好月圓，闔家團圓～",
   "message.kaleidoscope_chinesefood.pickle_jar.need_container": "§f需要%s來取出",
   "message.kaleidoscope_chinesefood.start_fermenting": "§f開始發酵...",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "模糊烹飪配方資料包",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "舊冰箱材質包",
   "stat.kaleidoscope_chinesefood.open_freezer": "冰箱開啟次數",
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "在稻草床上醒來的次數",
@@ -243,5 +242,10 @@
   "tooltip.kaleidoscope_doll.doll.contributor_2": "作者：茶枣子",
   "tooltip.kaleidoscope_doll.doll.contributor_3": "作者：1335",
   "tooltip.kaleidoscope_doll.doll.contributor_4": "作者：辰",
-  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要聽話哦"
+  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要聽話哦",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "金蘋果串",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "裹糖金蘋果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "裹糖金蘋果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "裹糖金蘋果串",
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "裹著晶瑩糖衣的金蘋果串，可以吸引有友好生物"
 }

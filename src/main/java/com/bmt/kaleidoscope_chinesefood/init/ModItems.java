@@ -1,5 +1,7 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.item.BambooSteamedEggBlockItem;
 import com.bmt.kaleidoscope_chinesefood.item.FirecrackerItem;
@@ -61,6 +63,8 @@ public class ModItems {
     public static Item YELLOW_CROAKER;
     public static Item YELLOW_CROAKER_BUCKET;
     public static Item YELLOW_CROAKER_SPAWN_EGG;
+    public static Item GOLDEN_APPLE_SKEWER;
+    public static Item CANDIED_GOLDEN_APPLE_SKEWER;
     public static Item MOONCAKE;
     public static Item RAW_BAMBOO_STEAMED_EGG;
     public static Item BAMBOO_STEAMED_EGG;
@@ -115,6 +119,13 @@ public class ModItems {
         YELLOW_CROAKER_SPAWN_EGG = register(
                 // 1.21.1 官方 1.2.0:刷怪蛋颜色 15181583/9274720 → 15651692/11511423
                 "yellow_croaker_spawn_egg", () -> new SpawnEggItem(ModEntities.YELLOW_CROAKER, 15651692, 11511423, new Item.Properties())
+        );
+        GOLDEN_APPLE_SKEWER = register("golden_apple_skewer", () -> new FruitSkewerItem(ModFoods.GOLDEN_APPLE_SKEWER));
+        CANDIED_GOLDEN_APPLE_SKEWER = register(
+                "candied_golden_apple_skewer", () -> new CandiedSkewerItem(
+                        "candied_golden_apple_skewer",
+                        ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT, ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_SIDE,
+                        ModFoods.CANDIED_GOLDEN_APPLE_SKEWER)
         );
         MOONCAKE = register("mooncake", () -> new MooncakeItem(ModBlocks.MOONCAKE_BLOCK, new Item.Properties().food(ModFoods.MOONCAKE)));
         RAW_BAMBOO_STEAMED_EGG = register("raw_bamboo_steamed_egg", () -> new Item(new Item.Properties()));

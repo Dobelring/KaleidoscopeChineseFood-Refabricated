@@ -57,6 +57,8 @@ public class ClientSetup {
     private static void registerBlockRenderLayers() {
         BlockRenderLayerMap.INSTANCE.putBlocks(
                 RenderType.cutout(),
+                ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT,
+                ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_SIDE,
                 ModBlocks.EGGPLANT_CROP,
                 ModBlocks.CORN_RISTRA,
                 ModBlocks.BOWL_STACK,

@@ -10,7 +10,6 @@ import net.neoforged.neoforge.common.ModConfigSpec.Builder;
  * 配置类。Forge Config API Port 在 Fabric 1.21.1 上提供
  * {@link ModConfigSpec}，所以配置写法保持不变。
  * <p>
- * 1.2.0:删除 enableCustomPacks(内置资源包改为始终注册,对齐官方);
  * 新增 instantSmeltingOnlyOres(瞬间熔炼仅对矿石生效,默认关)。
  */
 public class ModConfig {

@@ -143,7 +143,6 @@
   "ponder.kaleidoscope_chinesefood.pickle_jar.text_3": "Sneak and right‑click to close lid and start the fermentation process",
   "ponder.kaleidoscope_chinesefood.pickle_jar.text_4": "Wait for it...",
   "ponder.kaleidoscope_chinesefood.pickle_jar.text_5": "Open lid to retrieve products",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "Flex Cooking Recipes Datapack",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "Use Old Refrigerator Texture",
   "stat.kaleidoscope_chinesefood.open_freezer": "Times a freezer was opened",
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "Times woken up on a straw bed",
@@ -240,5 +239,10 @@
   "tooltip.kaleidoscope_doll.doll.contributor_2": "Author: Chazaozi",
   "tooltip.kaleidoscope_doll.doll.contributor_3": "Author: 1335",
   "tooltip.kaleidoscope_doll.doll.contributor_4": "Author: Chen",
-  "tooltip.kaleidoscope_doll.doll.contributor_5": "Author: LittleRabbitBeGood"
+  "tooltip.kaleidoscope_doll.doll.contributor_5": "Author: LittleRabbitBeGood",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "Golden Apple Skewer",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "Candied Golden Apple Skewer",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "Candied Golden Apple Skewer",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "Candied Golden Apple Skewer",
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "A golden apple skewer coated in crystal-clear candy. Attracts all friendly mobs."
 }

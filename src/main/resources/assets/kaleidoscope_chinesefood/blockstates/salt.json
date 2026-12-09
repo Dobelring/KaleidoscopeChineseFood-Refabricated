@@ -1,66 +1,62 @@
 {
   "variants": {
-    "stack_count=0,facing=north": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_0",
-      "y": 0
-    },
-    "stack_count=0,facing=east": {
+    "facing=east,stack_count=0": {
       "model": "kaleidoscope_chinesefood:block/salt/salt_0",
       "y": 90
     },
-    "stack_count=0,facing=south": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_0",
-      "y": 180
-    },
-    "stack_count=0,facing=west": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_0",
-      "y": 270
-    },
-    "stack_count=1,facing=north": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_1",
-      "y": 0
-    },
-    "stack_count=1,facing=east": {
+    "facing=east,stack_count=1": {
       "model": "kaleidoscope_chinesefood:block/salt/salt_1",
       "y": 90
     },
-    "stack_count=1,facing=south": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_1",
-      "y": 180
-    },
-    "stack_count=1,facing=west": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_1",
-      "y": 270
-    },
-    "stack_count=2,facing=north": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_2",
-      "y": 0
-    },
-    "stack_count=2,facing=east": {
+    "facing=east,stack_count=2": {
       "model": "kaleidoscope_chinesefood:block/salt/salt_2",
       "y": 90
     },
-    "stack_count=2,facing=south": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_2",
-      "y": 180
-    },
-    "stack_count=2,facing=west": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_2",
-      "y": 270
-    },
-    "stack_count=3,facing=north": {
-      "model": "kaleidoscope_chinesefood:block/salt/salt_3",
-      "y": 0
-    },
-    "stack_count=3,facing=east": {
+    "facing=east,stack_count=3": {
       "model": "kaleidoscope_chinesefood:block/salt/salt_3",
       "y": 90
     },
-    "stack_count=3,facing=south": {
+    "facing=north,stack_count=0": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_0"
+    },
+    "facing=north,stack_count=1": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_1"
+    },
+    "facing=north,stack_count=2": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_2"
+    },
+    "facing=north,stack_count=3": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_3"
+    },
+    "facing=south,stack_count=0": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_0",
+      "y": 180
+    },
+    "facing=south,stack_count=1": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_1",
+      "y": 180
+    },
+    "facing=south,stack_count=2": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_2",
+      "y": 180
+    },
+    "facing=south,stack_count=3": {
       "model": "kaleidoscope_chinesefood:block/salt/salt_3",
       "y": 180
     },
-    "stack_count=3,facing=west": {
+    "facing=west,stack_count=0": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_0",
+      "y": 270
+    },
+    "facing=west,stack_count=1": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_1",
+      "y": 270
+    },
+    "facing=west,stack_count=2": {
+      "model": "kaleidoscope_chinesefood:block/salt/salt_2",
+      "y": 270
+    },
+    "facing=west,stack_count=3": {
       "model": "kaleidoscope_chinesefood:block/salt/salt_3",
       "y": 270
     }

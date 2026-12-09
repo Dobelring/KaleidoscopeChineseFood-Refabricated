@@ -1,14 +1,14 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "food",
+  "category": "misc",
   "ingredients": [
-    { 
+    {
       "item": "minecraft:bamboo"
     },
-    { 
+    {
       "tag": "c:eggs"
     },
-    { 
+    {
       "tag": "c:eggs"
     }
   ],

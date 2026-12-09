@@ -1,23 +1,23 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "food",
+  "category": "misc",
   "ingredients": [
-    { 
+    {
       "tag": "c:crops/rice"
     },
-    { 
+    {
       "tag": "c:eggs"
     },
-    { 
+    {
       "tag": "c:raw_meats"
     },
-    { 
+    {
       "tag": "c:crops/lettuce"
     },
-    { 
+    {
       "item": "minecraft:water_bucket"
     },
-    { 
+    {
       "item": "minecraft:bowl"
     }
   ],

@@ -21,7 +21,7 @@
   "block.kaleidoscope_chinesefood.doll_4": "玩偶",
   "block.kaleidoscope_chinesefood.doll_5": "玩偶",
   "block.kaleidoscope_chinesefood.eggplant_crop": "茄子",
-  "block.kaleidoscope_chinesefood.enchanted_golden_apple_platter": "附魔金苹果拼盘",
+  "block.kaleidoscope_chinesefood.enchanted_golden_apple_platter": "§d附魔金苹果拼盘",
   "block.kaleidoscope_chinesefood.entity_doll_0": "玩偶",
   "block.kaleidoscope_chinesefood.entity_doll_1": "玩偶",
   "block.kaleidoscope_chinesefood.entity_doll_2": "玩偶",
@@ -39,7 +39,7 @@
   "block.kaleidoscope_chinesefood.freezer_yellow": "冰箱",
   "block.kaleidoscope_chinesefood.fu_character": "福字",
   "block.kaleidoscope_chinesefood.fu_character.tooltip": "可贴于墙面、门及活版门",
-  "block.kaleidoscope_chinesefood.golden_apple_platter": "金苹果拼盘",
+  "block.kaleidoscope_chinesefood.golden_apple_platter": "§b金苹果拼盘",
   "block.kaleidoscope_chinesefood.hk_milk_tea": "港式丝袜奶茶",
   "block.kaleidoscope_chinesefood.horizontal_scroll": "横批",
   "block.kaleidoscope_chinesefood.horizontal_scroll.tooltip": "可横向拼接至多三格，点击编辑文字",
@@ -143,7 +143,6 @@
   "message.kaleidoscope_chinesefood.mid_autumn_gift": "中秋节快乐！祝你花好月圆，阖家团圆～",
   "message.kaleidoscope_chinesefood.pickle_jar.need_container": "§f需要%s来取出",
   "message.kaleidoscope_chinesefood.start_fermenting": "§f开始发酵...",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "模糊烹饪配方数据包",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "旧冰箱材质包",
   "stat.kaleidoscope_chinesefood.open_freezer": "冰箱打开次数",
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "在稻草床上醒来的次数",
@@ -240,5 +239,10 @@
   "tooltip.kaleidoscope_doll.doll.contributor_2": "作者：茶枣子",
   "tooltip.kaleidoscope_doll.doll.contributor_3": "作者：1335",
   "tooltip.kaleidoscope_doll.doll.contributor_4": "作者：辰",
-  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要听话哦"
+  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要听话哦",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "§b金苹果串",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "§b裹糖金苹果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "§b裹糖金苹果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "§b裹糖金苹果串",
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "裹着晶莹糖衣的金苹果串，可以吸引友好生物"
 }
