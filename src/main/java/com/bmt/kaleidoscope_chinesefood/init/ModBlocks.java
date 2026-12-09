@@ -1,5 +1,7 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
+import com.github.ysbbbbbb.kaleidoscopecookery.block.decoration.CandiedSkewerBlock;
 import com.bmt.kaleidoscope_chinesefood.block.BowlStackBlock;
 import com.bmt.kaleidoscope_chinesefood.block.CoupletBlock;
 import com.bmt.kaleidoscope_chinesefood.block.FirecrackerBlock;
@@ -58,6 +60,10 @@ public class ModBlocks {
     public static final Block SALT_BLOCK = new SaltBlock(
         Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.1F).noOcclusion().sound(SoundType.GLASS)
     );
+    public static final Block CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT =
+            new CandiedSkewerBlock(5, () -> ModItems.CANDIED_GOLDEN_APPLE_SKEWER, 0, true);
+    public static final Block CANDIED_GOLDEN_APPLE_SKEWER_SIDE =
+            new CandiedSkewerBlock(4, () -> ModItems.CANDIED_GOLDEN_APPLE_SKEWER, 0, false);
     public static final Block MOONCAKE_BLOCK = new MooncakeBlock(
         Properties.of().strength(0.1F, 0.8F).mapColor(MapColor.WOOD).sound(SoundType.WOOD).noOcclusion()
     );
@@ -109,6 +115,8 @@ public class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "horizontal_scroll"), HORIZONTAL_BANNER);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "fu_character"), FU_CHARACTER);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "salt"), SALT_BLOCK);
+        Registry.register(BuiltInRegistries.BLOCK, KaleidoscopeChineseFood.id("candied_golden_apple_skewer_upright"), CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT);
+        Registry.register(BuiltInRegistries.BLOCK, KaleidoscopeChineseFood.id("candied_golden_apple_skewer_side"), CANDIED_GOLDEN_APPLE_SKEWER_SIDE);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "mooncake"), MOONCAKE_BLOCK);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "firecracker"), FIRECRACKER);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "kongming_lantern"), KONGMING_LANTERN);

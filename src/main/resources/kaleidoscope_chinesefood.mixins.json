@@ -6,7 +6,7 @@
   "mixins": [
     "AbstractFurnaceBlockEntityMixin",
     "CakeBlockMixin",
-    "CatMixin",
+    "CatMixin",    "MobMixin",
     "CookeryInitMixin",
     "CreativeModeTabsMixin",
     "EntityMixin",

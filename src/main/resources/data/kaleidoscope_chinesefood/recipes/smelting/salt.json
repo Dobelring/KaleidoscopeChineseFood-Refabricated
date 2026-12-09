@@ -1,9 +1,9 @@
 {
   "type": "minecraft:smelting",
-  "category": "food",
+  "category": "misc",
   "cookingtime": 200,
   "experience": 0.35,
-  "ingredient": { 
+  "ingredient": {
     "item": "minecraft:water_bucket"
   },
   "result": "kaleidoscope_chinesefood:salt_bucket",

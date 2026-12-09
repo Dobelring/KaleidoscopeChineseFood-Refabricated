@@ -1,6 +1,5 @@
 {
   "itemGroup.kaleidoscope_chinesefood_tab": "森罗厨房：国味",
-
   "item.kaleidoscope_chinesefood.raw_steamed_rice_rolls": "生肠粉",
   "item.kaleidoscope_chinesefood.raw_mooncake": "生月饼",
   "item.kaleidoscope_chinesefood.raw_bamboo_steamed_egg": "生竹筒蒸蛋",
@@ -83,9 +82,9 @@
   "tooltip.kaleidoscope_chinesefood.yellow_croaker_tofu_soup.maxim": "鱼鲜醇厚，豆腐吸汤，汤色奶白鲜香",
   "block.kaleidoscope_chinesefood.stuffed_eggplant": "茄子酿肉",
   "tooltip.kaleidoscope_chinesefood.stuffed_eggplant.maxim": "茄软馅鲜，卤汁浓郁，咸香入味",
-  "block.kaleidoscope_chinesefood.golden_apple_platter": "金苹果拼盘",
+  "block.kaleidoscope_chinesefood.golden_apple_platter": "§b金苹果拼盘",
   "tooltip.kaleidoscope_cookery.golden_apple_platter": "一盘金灿灿的苹果",
-  "block.kaleidoscope_chinesefood.enchanted_golden_apple_platter": "附魔金苹果拼盘",
+  "block.kaleidoscope_chinesefood.enchanted_golden_apple_platter": "§d附魔金苹果拼盘",
   "tooltip.kaleidoscope_cookery.enchanted_golden_apple_platter": "一盘幻彩流光的苹果",
   "block.kaleidoscope_chinesefood.bamboo_steamed_egg": "竹筒蒸蛋",
   "item.kaleidoscope_chinesefood.bamboo_steamed_egg.tooltip": "竹香沁入蛋羹，软嫩鲜醇，带着淡淡草木清香",
@@ -130,7 +129,6 @@
   "block.kaleidoscope_chinesefood.fu_character.tooltip": "可贴于墙面、门及活版门",
   "block.kaleidoscope_chinesefood.straw_bed": "稻草床",
   "block.kaleidoscope_chinesefood.straw_bed.tooltip": "一次性道具，可跳过夜晚，且不会设置重生点",
-
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "在稻草床上醒来的次数",
   "stat.kaleidoscope_chinesefood.open_freezer": "冰箱打开次数",
   "container.kaleidoscope_chinesefood.freezer_top": "冷藏层",
@@ -158,7 +156,6 @@
   "jei.kaleidoscope_chinesefood.yellow_croaker.info": "鲜美的黄花鱼，很受猫咪的喜欢",
   "jei.kaleidoscope_chinesefood.mooncake_mold": "月饼模具",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "旧冰箱材质包",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "模糊烹饪配方数据包",
   "jade.kaleidoscope_chinesefood.pickle_jar.remaining_time": "发酵中: %s",
   "config.jade.plugin_kaleidoscope_chinesefood.pickle_jar": "腌菜罐",
   "kaleidoscope_chinesefood.ponder.pickle_jar.header": "腌菜罐",
@@ -167,11 +164,15 @@
   "kaleidoscope_chinesefood.ponder.pickle_jar.text_3": "潜行右键关闭盖子，开始发酵",
   "kaleidoscope_chinesefood.ponder.pickle_jar.text_4": "等待发酵完成...",
   "kaleidoscope_chinesefood.ponder.pickle_jar.text_5": "打开盖子取出成品",
-
   "tooltip.kaleidoscope_doll.doll.contributor_0": "作者：旧梦",
   "tooltip.kaleidoscope_doll.doll.contributor_1": "作者：白馒头",
   "tooltip.kaleidoscope_doll.doll.contributor_2": "作者：茶枣子",
   "tooltip.kaleidoscope_doll.doll.contributor_3": "作者：1335",
   "tooltip.kaleidoscope_doll.doll.contributor_4": "作者：辰",
-  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要听话哦"
+  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要听话哦",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "§b金苹果串",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "§b裹糖金苹果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "§b裹糖金苹果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "§b裹糖金苹果串",
+  "tooltip.kaleidoscope_chinesefood.candied_golden_apple_skewer": "裹着晶莹糖衣的金苹果串，可以吸引友好生物"
 }

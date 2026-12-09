@@ -258,6 +258,17 @@ public class ModFoods {
     public static final FoodProperties CENTURY_EGG = new Builder().nutrition(4).saturationMod(0.5F).alwaysEat().build();
     public static final FoodProperties CHINESE_SAUERKRAUT = new Builder().nutrition(2).saturationMod(0.0F).alwaysEat().build();
     public static final FoodProperties YELLOW_CROAKER = new Builder().nutrition(2).saturationMod(0.4F).alwaysEat().build();
+    public static final FoodProperties GOLDEN_APPLE_SKEWER = new Builder()
+       .nutrition(8).saturationMod(0.3F).alwaysEat()
+       .effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1), 1.0F)
+       .effect(new MobEffectInstance(MobEffects.ABSORPTION, 2400), 1.0F)
+       .build();
+    public static final FoodProperties CANDIED_GOLDEN_APPLE_SKEWER = new Builder()
+       .nutrition(16).saturationMod(0.3F).alwaysEat()
+       .effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1), 1.0F)
+       .effect(new MobEffectInstance(MobEffects.ABSORPTION, 2400), 1.0F)
+       .build();
+
     public static final FoodProperties MOONCAKE = new Builder().nutrition(8).saturationMod(1.0F).alwaysEat().build();
     public static final FoodProperties FROZEN_BUN = new Builder()
         .effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 3600), 1.0F)

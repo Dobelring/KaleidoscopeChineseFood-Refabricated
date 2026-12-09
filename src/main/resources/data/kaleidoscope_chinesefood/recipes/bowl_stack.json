@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "   ",
     "S S",
-    "WWW"
+    "OOO"
   ],
   "key": {
-    "W": {"item": "minecraft:oak_planks"},
-    "S": {"item": "minecraft:stick"}
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "O": {
+      "item": "minecraft:oak_planks"
+    }
   },
   "result": {
     "item": "kaleidoscope_chinesefood:bowl_stack",

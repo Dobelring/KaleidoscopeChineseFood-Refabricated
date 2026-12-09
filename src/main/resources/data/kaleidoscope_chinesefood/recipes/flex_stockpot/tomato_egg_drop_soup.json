@@ -16,7 +16,8 @@
     }
   ],
   "result": {
-    "item": "kaleidoscope_chinesefood:tomato_egg_drop_soup"
+    "item": "kaleidoscope_chinesefood:tomato_egg_drop_soup",
+    "count": 1
   },
   "soup_base": "minecraft:water",
   "time": 300

@@ -1,5 +1,8 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import com.bmt.kaleidoscope_chinesefood.item.BambooSteamedEggBlockItem;
 import com.bmt.kaleidoscope_chinesefood.item.FirecrackerItem;
 import com.bmt.kaleidoscope_chinesefood.item.MooncakeItem;
@@ -66,6 +69,11 @@ public class ModItems {
     public static final SpawnEggItem YELLOW_CROAKER_SPAWN_EGG = new SpawnEggItem(
         ModEntities.YELLOW_CROAKER, 15651692, 11511423, new Properties()
     );
+    public static final Item GOLDEN_APPLE_SKEWER = new FruitSkewerItem(ModFoods.GOLDEN_APPLE_SKEWER);
+    public static final Item CANDIED_GOLDEN_APPLE_SKEWER = new CandiedSkewerItem(
+            ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT, ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_SIDE,
+            ModFoods.CANDIED_GOLDEN_APPLE_SKEWER
+    );
     public static final Item MOONCAKE = new MooncakeItem(ModBlocks.MOONCAKE_BLOCK, new Properties().food(ModFoods.MOONCAKE).stacksTo(64));
     public static final Item FIRECRACKER = new FirecrackerItem(ModBlocks.FIRECRACKER, new Properties());
     public static final Item MOONCAKE_MOLD = new MooncakeMoldItem(new Properties().stacksTo(1));
@@ -116,6 +124,8 @@ public class ModItems {
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "yellow_croaker"), YELLOW_CROAKER);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "yellow_croaker_bucket"), YELLOW_CROAKER_BUCKET);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "yellow_croaker_spawn_egg"), YELLOW_CROAKER_SPAWN_EGG);
+        Registry.register(BuiltInRegistries.ITEM, KaleidoscopeChineseFood.id("golden_apple_skewer"), GOLDEN_APPLE_SKEWER);
+        Registry.register(BuiltInRegistries.ITEM, KaleidoscopeChineseFood.id("candied_golden_apple_skewer"), CANDIED_GOLDEN_APPLE_SKEWER);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "mooncake"), MOONCAKE);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "firecracker"), FIRECRACKER);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "mooncake_mold"), MOONCAKE_MOLD);

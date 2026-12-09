@@ -39,6 +39,8 @@ public class ModCreativeModeTabs {
             pOutput.accept(ModItems.YELLOW_CROAKER);
             pOutput.accept(ModItems.MOONCAKE);
             pOutput.accept(ModItems.BAMBOO_STEAMED_EGG);
+            pOutput.accept(ModItems.GOLDEN_APPLE_SKEWER);
+            pOutput.accept(ModItems.CANDIED_GOLDEN_APPLE_SKEWER);
             pOutput.accept(ModItems.SICHUAN_WONTON);
             pOutput.accept(ModItems.WONTON_NOODLES);
             pOutput.accept(ModItems.YANGROU_PAOMO);

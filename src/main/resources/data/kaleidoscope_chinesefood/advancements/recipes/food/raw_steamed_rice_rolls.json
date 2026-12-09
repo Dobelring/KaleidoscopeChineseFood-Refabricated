@@ -1,26 +1,26 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_raw_meats": {
-      "conditions": {
-        "items": [
-          {
-            "tag": "forge:raw_meats"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_the_recipe": {
       "conditions": {
         "recipe": "kaleidoscope_chinesefood:raw_steamed_rice_rolls"
       },
       "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_rice": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "forge:crops/rice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
     }
   },
   "requirements": [
     [
-      "has_raw_meats",
+      "has_rice",
       "has_the_recipe"
     ]
   ],
