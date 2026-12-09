@@ -1,45 +1,5 @@
 {
   "variants": {
-    "facing=north,part=single,waterlogged=false": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 0
-    },
-    "facing=north,part=single,waterlogged=true": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 0
-    },
-    "facing=north,part=left,waterlogged=false": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left",
-      "y": 0
-    },
-    "facing=north,part=left,waterlogged=true": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left",
-      "y": 0
-    },
-    "facing=north,part=middle,waterlogged=false": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_middle",
-      "y": 0
-    },
-    "facing=north,part=middle,waterlogged=true": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_middle",
-      "y": 0
-    },
-    "facing=north,part=right,waterlogged=false": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right",
-      "y": 0
-    },
-    "facing=north,part=right,waterlogged=true": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right",
-      "y": 0
-    },
-    "facing=east,part=single,waterlogged=false": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 90
-    },
-    "facing=east,part=single,waterlogged=true": {
-      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 90
-    },
     "facing=east,part=left,waterlogged=false": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left",
       "y": 90
@@ -64,13 +24,37 @@
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right",
       "y": 90
     },
-    "facing=south,part=single,waterlogged=false": {
+    "facing=east,part=single,waterlogged=false": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 180
+      "y": 90
     },
-    "facing=south,part=single,waterlogged=true": {
+    "facing=east,part=single,waterlogged=true": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 180
+      "y": 90
+    },
+    "facing=north,part=left,waterlogged=false": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left"
+    },
+    "facing=north,part=left,waterlogged=true": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left"
+    },
+    "facing=north,part=middle,waterlogged=false": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_middle"
+    },
+    "facing=north,part=middle,waterlogged=true": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_middle"
+    },
+    "facing=north,part=right,waterlogged=false": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right"
+    },
+    "facing=north,part=right,waterlogged=true": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right"
+    },
+    "facing=north,part=single,waterlogged=false": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single"
+    },
+    "facing=north,part=single,waterlogged=true": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single"
     },
     "facing=south,part=left,waterlogged=false": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left",
@@ -96,13 +80,13 @@
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right",
       "y": 180
     },
-    "facing=west,part=single,waterlogged=false": {
+    "facing=south,part=single,waterlogged=false": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 270
+      "y": 180
     },
-    "facing=west,part=single,waterlogged=true": {
+    "facing=south,part=single,waterlogged=true": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
-      "y": 270
+      "y": 180
     },
     "facing=west,part=left,waterlogged=false": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_left",
@@ -126,6 +110,14 @@
     },
     "facing=west,part=right,waterlogged=true": {
       "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_right",
+      "y": 270
+    },
+    "facing=west,part=single,waterlogged=false": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
+      "y": 270
+    },
+    "facing=west,part=single,waterlogged=true": {
+      "model": "kaleidoscope_chinesefood:block/horizontal_banner/horizontal_banner_single",
       "y": 270
     }
   }

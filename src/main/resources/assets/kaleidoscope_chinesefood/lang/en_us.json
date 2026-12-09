@@ -156,7 +156,6 @@
   "jei.kaleidoscope_chinesefood.yellow_croaker.info": "Fresh and delicious yellow croaker, much loved by cats",
   "jei.kaleidoscope_chinesefood.mooncake_mold": "Mooncake Mold",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "Use Old Refrigerator Texture",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "Flex Cooking Recipes Datapack",
   "jade.kaleidoscope_chinesefood.pickle_jar.remaining_time": "Done in: %s",
   "config.jade.plugin_kaleidoscope_chinesefood.pickle_jar": "Pickling Jar",
   "ponder.kaleidoscope_chinesefood.pickle_jar.header": "Pickling Jar",
@@ -190,5 +189,10 @@
   "subtitle.kaleidoscope_chinesefood.duck_toy": "Doll squeaks",
   "item.kaleidoscope_chinesefood.straw_bed.tooltip": "Single-use item that skips the night without setting your respawn point",
   "gui.kaleidoscope_chinesefood.text_edit.title": "Edit Text",
-  "gui.kaleidoscope_chinesefood.text_edit.placeholder": "Enter text..."
+  "gui.kaleidoscope_chinesefood.text_edit.placeholder": "Enter text...",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "Golden Apple Skewer",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "Candied Golden Apple Skewer",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "Candied Golden Apple Skewer",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "Candied Golden Apple Skewer",
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "A golden apple skewer coated in crystal-clear candy. Attracts all friendly mobs."
 }

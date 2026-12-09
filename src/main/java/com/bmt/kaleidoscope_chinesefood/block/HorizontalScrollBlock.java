@@ -1,10 +1,10 @@
 package com.bmt.kaleidoscope_chinesefood.block;
 
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
+import com.bmt.kaleidoscope_chinesefood.network.ModNetwork;
 import com.bmt.kaleidoscope_chinesefood.network.TextEditOpenS2CPayload;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -314,8 +314,8 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
       if (!level.isClientSide() && level.getBlockEntity(pos) instanceof HorizontalScrollBlockEntity be && player instanceof ServerPlayer serverPlayer) {
          BlockPos owner = be.getOwnerPos();
          if (level.getBlockEntity(owner) instanceof HorizontalScrollBlockEntity master) {
-            ServerPlayNetworking.send(
-               serverPlayer, new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), false)
+            ModNetwork.sendToPlayer(
+               new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), false), serverPlayer
             );
          }
       }

@@ -2,10 +2,10 @@ package com.bmt.kaleidoscope_chinesefood.block;
 
 import com.bmt.kaleidoscope_chinesefood.block.entity.CoupletBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.IWallTextBlockEntity;
+import com.bmt.kaleidoscope_chinesefood.network.ModNetwork;
 import com.bmt.kaleidoscope_chinesefood.network.TextEditOpenS2CPayload;
 import com.mojang.serialization.MapCodec;
 import java.util.ArrayList;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -313,8 +313,8 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
       if (!level.isClientSide() && level.getBlockEntity(pos) instanceof CoupletBlockEntity be && player instanceof ServerPlayer serverPlayer) {
          BlockPos owner = be.getOwnerPos();
          if (level.getBlockEntity(owner) instanceof CoupletBlockEntity master) {
-            ServerPlayNetworking.send(
-               serverPlayer, new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), true)
+            ModNetwork.sendToPlayer(
+               new TextEditOpenS2CPayload(owner, master.getText(), master.getMaxChars(), master.getSegmentCount(), true), serverPlayer
             );
          }
       }

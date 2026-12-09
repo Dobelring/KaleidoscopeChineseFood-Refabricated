@@ -1,6 +1,5 @@
 {
   "itemGroup.kaleidoscope_chinesefood_tab": "森羅廚房：國味",
-
   "item.kaleidoscope_chinesefood.raw_steamed_rice_rolls": "生腸粉",
   "item.kaleidoscope_chinesefood.raw_mooncake": "生月餅",
   "item.kaleidoscope_chinesefood.raw_bamboo_steamed_egg": "生竹筒蒸蛋",
@@ -130,7 +129,6 @@
   "block.kaleidoscope_chinesefood.fu_character.tooltip": "可貼於牆面、門及活板門",
   "block.kaleidoscope_chinesefood.straw_bed": "稻草床",
   "block.kaleidoscope_chinesefood.straw_bed.tooltip": "一次性道具，可跳過夜晚，且不會設定重生點",
-
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "在稻草床上醒來的次數",
   "stat.kaleidoscope_chinesefood.open_freezer": "冰箱開啟次數",
   "container.kaleidoscope_chinesefood.freezer_top": "冷藏層",
@@ -158,7 +156,6 @@
   "jei.kaleidoscope_chinesefood.yellow_croaker.info": "鮮美的黃花魚，很受貓咪的喜歡",
   "jei.kaleidoscope_chinesefood.mooncake_mold": "月餅模具",
   "resourcepack.kaleidoscope_chinesefood.old_fridge": "舊冰箱材質包",
-  "resourcepack.kaleidoscope_chinesefood.fuzzy_cooking_recipes": "模糊烹飪配方資料包",
   "jade.kaleidoscope_chinesefood.pickle_jar.remaining_time": "發酵中: %s",
   "config.jade.plugin_kaleidoscope_chinesefood.pickle_jar": "醃菜罐",
   "kaleidoscope_chinesefood.ponder.pickle_jar.header": "醃菜罐",
@@ -167,11 +164,15 @@
   "kaleidoscope_chinesefood.ponder.pickle_jar.text_3": "潛行右鍵關閉蓋子，開始發酵",
   "kaleidoscope_chinesefood.ponder.pickle_jar.text_4": "等待發酵完成...",
   "kaleidoscope_chinesefood.ponder.pickle_jar.text_5": "打開蓋子取出成品",
-
   "tooltip.kaleidoscope_doll.doll.contributor_0": "作者：舊夢",
   "tooltip.kaleidoscope_doll.doll.contributor_1": "作者：白饅頭",
   "tooltip.kaleidoscope_doll.contributor_2": "作者：茶棗子",
   "tooltip.kaleidoscope_doll.contributor_3": "作者：1335",
   "tooltip.kaleidoscope_doll.contributor_4": "作者：辰",
-  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要聽話哦"
+  "tooltip.kaleidoscope_doll.doll.contributor_5": "作者：小兔子要聽話哦",
+  "item.kaleidoscope_chinesefood.golden_apple_skewer": "金蘋果串",
+  "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "裹糖金蘋果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "裹糖金蘋果串",
+  "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "裹糖金蘋果串",
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "裹著晶瑩糖衣的金蘋果串，可以吸引有友好生物"
 }

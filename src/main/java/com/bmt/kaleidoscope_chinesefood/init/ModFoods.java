@@ -373,6 +373,19 @@ public class ModFoods {
    public static final Consumable CHINESE_SAUERKRAUT_C = Consumables.defaultFood().build();
    public static final FoodProperties YELLOW_CROAKER = new Builder().nutrition(2).saturationModifier(0.4F).alwaysEdible().build();
    public static final Consumable YELLOW_CROAKER_C = Consumables.defaultFood().build();
+   public static final FoodProperties GOLDEN_APPLE_SKEWER = new Builder()
+      .nutrition(8).saturationModifier(0.3F).alwaysEdible()
+      .build();
+   public static final FoodProperties CANDIED_GOLDEN_APPLE_SKEWER = new Builder()
+      .nutrition(16).saturationModifier(0.3F).alwaysEdible()
+      .build();
+   public static final Consumable GOLDEN_APPLE_SKEWER_C = Consumables.defaultFood()
+      .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
+         new MobEffectInstance(MobEffects.REGENERATION, 100, 1),
+         new MobEffectInstance(MobEffects.ABSORPTION, 2400)
+      ), 1.0F))
+      .build();
+
    public static final FoodProperties MOONCAKE = new Builder().nutrition(8).saturationModifier(1.0F).alwaysEdible().build();
    public static final Consumable MOONCAKE_C = Consumables.defaultFood().build();
    public static final FoodProperties BAMBOO_STEAMED_EGG = new Builder().nutrition(6).saturationModifier(0.6F).alwaysEdible().build();
