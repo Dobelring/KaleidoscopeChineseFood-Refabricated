@@ -5,7 +5,7 @@
   "mixins": [
     "CakeBlockMixin",
     "CatInvoker",
-    "CatMixin",
+    "CatMixin",    "MobMixin",
     "DoorBlockMixin",
     "EntityFireMixin",
     "EntityMixin",
@@ -13,6 +13,7 @@
     "FurnaceFuelMixin$MenuFuelMixin",
     "InstantSmeltingDropsMixin",
     "InstantSmeltingEffectMixin",
+    "FoodBiteBlockMixin",
     "ItemMixin",
     "LavaFluidMixin",
     "LivingEntityMixin",

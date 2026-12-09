@@ -13,7 +13,7 @@
     "#c:crops/tomato"
   ],
   "result": {
-    "count": 3,
+    "count": 1,
     "id": "kaleidoscope_chinesefood:tomato_egg_drop_soup"
   },
   "soup_base": "minecraft:water",

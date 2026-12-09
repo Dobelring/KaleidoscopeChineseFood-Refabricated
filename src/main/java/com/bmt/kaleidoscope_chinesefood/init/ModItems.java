@@ -1,5 +1,7 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.item.BambooSteamedEggBlockItem;
 import com.bmt.kaleidoscope_chinesefood.item.FirecrackerItem;
@@ -64,6 +66,8 @@ public class ModItems {
     public static Item YELLOW_CROAKER;
     public static Item YELLOW_CROAKER_BUCKET;
     public static Item YELLOW_CROAKER_SPAWN_EGG;
+    public static Item GOLDEN_APPLE_SKEWER;
+    public static Item CANDIED_GOLDEN_APPLE_SKEWER;
     public static Item MOONCAKE;
     public static Item CORN_RISTRA;
     public static Item MOONCAKE_MOLD;
@@ -74,7 +78,7 @@ public class ModItems {
         RAW_STEAMED_RICE_ROLLS = register("raw_steamed_rice_rolls", p -> new Item(p));
         RAW_MOONCAKE = register("raw_mooncake", p -> new Item(p));
         SALT_BUCKET = register("salt_bucket", p -> new Item(p.stacksTo(1).craftRemainder(Items.BUCKET)));
-        SALT = register("salt", p -> new BlockItem(ModBlocks.SALT_BLOCK, p));
+        SALT = register("salt", p -> new BlockItem(ModBlocks.SALT_BLOCK, p.useBlockDescriptionPrefix()));
         SICHUAN_WONTON = register("sichuan_wonton", p -> new BowlFoodOnlyItem(p, ModFoods.SICHUAN_WONTON, ModFoods.SICHUAN_WONTON_C));
         WONTON_NOODLES = register("wonton_noodles", p -> new BowlFoodOnlyItem(p, ModFoods.WONTON_NOODLES, ModFoods.WONTON_NOODLES_C));
         YANGROU_PAOMO = register("yangrou_paomo", p -> new BowlFoodOnlyItem(p, ModFoods.YANGROU_PAOMO, ModFoods.YANGROU_PAOMO_C));
@@ -118,6 +122,13 @@ public class ModItems {
         YELLOW_CROAKER_SPAWN_EGG = register(
                 "yellow_croaker_spawn_egg",
                 p -> new SpawnEggItem(p.spawnEgg(ModEntities.YELLOW_CROAKER))
+        );
+        GOLDEN_APPLE_SKEWER = register("golden_apple_skewer", p -> new FruitSkewerItem(p, ModFoods.GOLDEN_APPLE_SKEWER, ModFoods.GOLDEN_APPLE_SKEWER_C));
+        CANDIED_GOLDEN_APPLE_SKEWER = register(
+                "candied_golden_apple_skewer", p -> new CandiedSkewerItem(
+                        "candied_golden_apple_skewer",
+                        ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT, ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_SIDE,
+                        p, ModFoods.CANDIED_GOLDEN_APPLE_SKEWER, ModFoods.GOLDEN_APPLE_SKEWER_C)
         );
         MOONCAKE = register("mooncake", p -> new MooncakeItem(ModBlocks.MOONCAKE_BLOCK, p.food(ModFoods.MOONCAKE, ModFoods.MOONCAKE_C)));
         CORN_RISTRA = register("corn_ristra", p -> new BlockItem(ModBlocks.CORN_RISTRA, p.useBlockDescriptionPrefix()));

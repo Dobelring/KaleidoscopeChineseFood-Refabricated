@@ -9,7 +9,13 @@
           "name": "kaleidoscope_chinesefood:bowl_stack"
         }
       ],
-      "rolls": 1
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
     }
-  ]
+  ],
+  "random_sequence": "kaleidoscope_chinesefood:blocks/bowl_stack"
 }

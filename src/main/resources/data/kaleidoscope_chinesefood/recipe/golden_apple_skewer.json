@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:golden_apple",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "G",
+    "G",
+    "S"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_chinesefood:golden_apple_skewer"
+  }
+}

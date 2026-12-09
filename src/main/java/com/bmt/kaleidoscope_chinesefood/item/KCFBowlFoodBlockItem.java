@@ -1,9 +1,11 @@
 package com.bmt.kaleidoscope_chinesefood.item;
 
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
+import com.github.ysbbbbbb.kaleidoscopecookery.api.item.ICustomEatEffect;
 import com.github.ysbbbbbb.kaleidoscopecookery.block.food.FoodBiteBlock;
 import com.github.ysbbbbbb.kaleidoscopecookery.config.ConfigGetter;
-import com.google.common.collect.Lists;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityFoodComponents;
+import com.github.ysbbbbbb.kaleidoscopecookery.item.quality.QualityUtils;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -29,7 +31,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -48,8 +49,8 @@ import net.minecraft.util.Prediction;
  * 26.1 Data Component Initializers：注册期组件未绑定，不得急切构造 ItemStack
  * （usingConvertsTo 因此存 Item 而非 ItemStack）。
  */
-public class KCFBowlFoodBlockItem extends BlockItem {
-    private final List<MobEffectInstance> effectInstances = Lists.newArrayList();
+public class KCFBowlFoodBlockItem extends BlockItem implements ICustomEatEffect {
+    private final QualityFoodComponents qualityComponents;
     private final Optional<Item> usingConvertsTo;
 
     public KCFBowlFoodBlockItem(Block block, FoodProperties properties, Consumable consumable,
@@ -61,11 +62,17 @@ public class KCFBowlFoodBlockItem extends BlockItem {
                 .setId(ResourceKey.create(net.minecraft.core.registries.Registries.ITEM,
                         KaleidoscopeChineseFood.id(name))));
         this.usingConvertsTo = usingConvertsTo == null ? Optional.empty() : Optional.of(usingConvertsTo.asItem());
-        consumable.onConsumeEffects().forEach(effect -> {
-            if (effect instanceof ApplyStatusEffectsConsumeEffect(List<MobEffectInstance> effects, float probability)) {
-                effectInstances.addAll(effects);
-            }
-        });
+        this.qualityComponents = new QualityFoodComponents(properties, consumable);
+    }
+
+    @Override
+    public @Nullable FoodProperties modifyFoodProperties(ItemStack stack) {
+        return this.qualityComponents.food(stack);
+    }
+
+    @Override
+    public @Nullable Consumable modifyConsumables(ItemStack stack) {
+        return this.qualityComponents.consumable(stack);
     }
 
     @Override
@@ -125,10 +132,16 @@ public class KCFBowlFoodBlockItem extends BlockItem {
                 consumer.accept(CommonComponents.EMPTY);
             }
         }
-        // cookery 1.5.0 起 ClientConfig.SHOW_FOOD_EFFECT_TOOLTIPS 降为包私有，跨包改走公开的 ConfigGetter.Client
-        if (!this.effectInstances.isEmpty() && ConfigGetter.Client.getShowFoodEffectTooltips()) {
-            consumer.accept(CommonComponents.space());
-            PotionContents.addPotionTooltip(this.effectInstances, consumer, 1.0F, tooltip.tickRate());
+
+        if (QualityUtils.hasQuality(stack)) {
+            consumer.accept(QualityUtils.getQuality(stack).getTooltip());
+        }
+        if (ConfigGetter.Client.getShowFoodEffectTooltips()) {
+            List<MobEffectInstance> effects = QualityUtils.getStatusEffects(modifyConsumables(stack));
+            if (!effects.isEmpty()) {
+                consumer.accept(CommonComponents.space());
+                PotionContents.addPotionTooltip(effects, consumer, 1.0F, tooltip.tickRate());
+            }
         }
     }
 }
