@@ -55,6 +55,9 @@
     "kaleidoscope_cookery": ">=1.7.0.3-fabric",
     "forgeconfigapiport": ">=26.2.1"
   },
+  "breaks": {
+    "rrv": "<9.0.0"
+  },
   "recommends": {
     "kaleidoscope_tavern": "*",
     "create": "*"
