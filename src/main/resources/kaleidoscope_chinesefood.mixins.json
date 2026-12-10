@@ -28,8 +28,10 @@
   "client": [
     "CameraMixin",
     "EntityRendererLightMixin",
+    "GuiTooltipMixin",
     "LightCoordsUtilLightMixin",
     "LocalPlayerMixin",
+    "accessor.ClientTextTooltipAccessor",
     "accessor.RenderTypeInvoker"
   ],
   "injectors": {

@@ -4,7 +4,7 @@ import com.bmt.kaleidoscope_chinesefood.block.HorizontalScrollBlock;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -45,22 +45,15 @@ public class HorizontalScrollBlockEntity extends BlockEntity implements IWallTex
       this.isGlowing = input.getBooleanOr(IS_GLOWING_KEY, false);
    }
 
+   @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
    }
 
-   // 客户端同步链路：sendBlockUpdated → getUpdatePacket → loadWithComponents → loadAdditional
-   // （1.21.1 起 BlockEntity 已无 onDataPacket，勿覆写）
+   @Override
    @NotNull
-   public CompoundTag getUpdateTag(@NotNull Provider registries) {
-      CompoundTag tag = super.getUpdateTag(registries);
-      tag.putString(BANNER_TEXT_KEY, this.bannerText);
-      if (this.ownerPos != null) {
-         tag.putLong(OWNER_POS_KEY, this.ownerPos.asLong());
-      }
-
-      tag.putBoolean(IS_GLOWING_KEY, this.isGlowing);
-      return tag;
+   public CompoundTag getUpdateTag(@NotNull HolderGetter.Provider registries) {
+      return this.saveCustomOnly(registries);
    }
 
    @Override

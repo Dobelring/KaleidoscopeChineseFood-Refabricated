@@ -10,7 +10,7 @@
 
 ## Overview
 ![Minecraft](https://img.shields.io/badge/Minecraft-Java%20Edition-brightgreen)
-![Fabric](https://img.shields.io/badge/1.20.1%20%7C%201.21.1%20%7C%201.21.11%20%7C%2026.1.2%20%7C%2026.2%20%7C%2026.3-orange)
+![Fabric](https://img.shields.io/badge/Games-Fabric%2026.4-orange)
 ![License](https://img.shields.io/badge/License-MIT_+_CC_BY--NC--ND_4.0-lightgrey)
 
 This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Cookery".
@@ -25,20 +25,27 @@ This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Co
 - Two unique status effects: Lava Swim (熔岩游泳) and Saturation Shield (饱食护盾).
 
 ## Compat
-- **JEI / EMI**: view pickling / refrigerating / freezing recipes, plus a virtual mooncake-mold entry (mold + stuffed dough → raw mooncake).
+- **JEI / RRV**: view pickling / refrigerating / freezing recipes, plus a virtual mooncake-mold entry (mold + stuffed dough → raw mooncake).
 - **Jade**: shows the pickle jar's progress.
 - **Create (机械动力)**: freezer / pickle jar / bowl stack keep running and stay interactive on moving contraptions (virtual block entities + moving-interaction behaviours); attached/brittle movement checks for the freezer.
 
 ## Build
-Requires JDK 25.
+Use JDK 25 or newer. This branch targets Minecraft Java Edition 26.4.
 
-Dependency jars (Kaleidoscope Cookery, Forge Config API Port, JEI, EMI, Jade) are committed under `libs/` and referenced directly by `build.gradle`.
+Until Cookery 26.4 is published, build the `26.4-fabric` source revision pinned in `gradle.properties`. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
 
-```
+```sh
+cookery_commit="$(sed -n 's/^kaleidoscope_cookery_commit=//p' gradle.properties | tr -d '\r')"
+loom_version="$(sed -n 's/^loom_version=//p' gradle.properties | tr -d '\r')"
+git clone --single-branch --branch 26.4-fabric https://github.com/NightEpiphany/KaleidoscopeCookery-Refabricated.git ../cookery
+git -C ../cookery checkout --detach "$cookery_commit"
+./gradlew --project-dir ../cookery jar "-Ploom_version=$loom_version"
 ./gradlew build
 ```
 
-The artifact is produced in `build/libs/`.
+Use `-Pcookery_jar=/path/to/kaleidoscope_cookery-1.8.0-fabric+mc26.4.jar` to build against a Cookery JAR in another location.
+
+The Chinese Food JAR is produced in `build/libs/`. Install it alongside the Cookery JAR, Fabric API, and Forge Config API Port on both clients and dedicated servers.
 
 ## License
 This project is a **Fabric port** of the original Kaleidoscope Chinese Food (森罗物语：国味), which is licensed under **MIT + CC BY-NC-ND 4.0**. Code is licensed under **MIT**, assets under **CC BY-NC-ND 4.0** — see [LICENSE-CODE](LICENSE-CODE) and [LICENSE-ASSETS](LICENSE-ASSETS).

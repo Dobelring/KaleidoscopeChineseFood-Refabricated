@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -21,7 +21,7 @@ import net.minecraft.world.inventory.Slot;
  * 槽位四周生长的霜冻描边（进度渐变色+尖端淡出）+ 雪花粒子动画
  * （8 帧竖排贴图、重力/旋转/淡入淡出，每槽最多 8 片、全局最多 72 片）。
  * 26.1.2 GUI 为提取（extract）管线：无即时 Tesselator，霜边用 fill、
- * 雪花用带 pose 旋转的 blit（RenderPipelines.GUI_TEXTURED 自带混合），颜色/透明度走 blit 的 color 参数。
+ * 雪花用带 pose 旋转的 blit（GuiPipeline.TEXTURED 自带混合），颜色/透明度走 blit 的 color 参数。
  */
 public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
    // 两层统一使用原版箱子贴图：上层裁剪拼贴出冷藏层布局（4 排 36 格），下层直接整图（6 排 54 格）
@@ -68,29 +68,28 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
    }
 
    @Override
-   public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-      super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+   public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+      super.extractBackground(guiGraphics);
       int x = (this.width - this.imageWidth) / 2;
       int y = (this.height - this.imageHeight) / 2 + this.guiOffsetY;
       if (this.isTop) {
          // 冷藏层：用原版箱子贴图裁剪拼出 184 高布局
-         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y + 1, 0.0F, 0.0F, this.imageWidth, 18, 256, 256);
-         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y + 19, 0.0F, 18.0F, this.imageWidth, 72, 256, 256);
-         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y + 90, 0.0F, 126.0F, this.imageWidth, 14, 256, 256);
-         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y + 104, 0.0F, 140.0F, this.imageWidth, 81, 256, 256);
+         guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y + 1, 0.0F, 0.0F, this.imageWidth, 18, 256, 256);
+         guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y + 19, 0.0F, 18.0F, this.imageWidth, 72, 256, 256);
+         guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y + 90, 0.0F, 126.0F, this.imageWidth, 14, 256, 256);
+         guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y + 104, 0.0F, 140.0F, this.imageWidth, 81, 256, 256);
       } else {
          // 冷冻层：原版箱子贴图整图
-         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+         guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
       }
    }
 
-   // 26.1 GUI 提取模型：霜边+雪花插入在槽位物品之后、tooltip 之前（与 1.21.11 render 顺序一致）
    @Override
-   protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+   public void extractContents(GuiGraphicsExtractor guiGraphics) {
+      super.extractContents(guiGraphics);
       this.updateSnowflakes();
       this.renderFreezeBorders(guiGraphics);
       this.renderSnowflakes(guiGraphics);
-      super.extractTooltip(guiGraphics, mouseX, mouseY);
    }
 
    private void updateSnowflakes() {
@@ -119,7 +118,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
          if (slot.hasItem()) {
             int totalTime = ((FreezerMenu)this.menu).getTotalTime(i);
             if (totalTime > 0) {
-               float progress = Mth.clamp((float)((FreezerMenu)this.menu).getProgress(i) / totalTime, 0.0F, 1.0F);
+               float progress = Math.clamp((float)((FreezerMenu)this.menu).getProgress(i) / totalTime, 0.0F, 1.0F);
                this.renderSlotBorder(guiGraphics, this.leftPos + slot.x, this.topPos + slot.y, progress);
             }
          }
@@ -164,13 +163,13 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
 
       for (int px = px1; px < px2; px++) {
          float t = ((px - x1) + 0.5F) / span;
-         int a = Mth.clamp(Math.round(aA + (aB - aA) * t), 0, 255);
+         int a = Math.clamp(Math.round(aA + (aB - aA) * t), 0, 255);
          guiGraphics.fill(px, y1, px + 1, y2, a << 24 | colorA & 16777215);
       }
    }
 
    private static float tipFade(float remaining) {
-      return 1.0F - Mth.clamp(remaining / 4.0F, 0.0F, 1.0F);
+      return 1.0F - Math.clamp(remaining / 4.0F, 0.0F, 1.0F);
    }
 
    private static int lerpRgb(int from, int to, float delta) {
@@ -181,7 +180,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
    }
 
    private static int withAlpha(int rgb, float alpha) {
-      int a = Mth.clamp((int)(alpha * 255.0F), 0, 255);
+      int a = Math.clamp((int)(alpha * 255.0F), 0, 255);
       return a << 24 | rgb & 16777215;
    }
 
@@ -253,7 +252,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
             if (newY >= snowflake.maxCy) {
                iterator.remove();
             } else {
-               snowflake.x = Mth.clamp(snowflake.x + snowflake.vx, snowflake.minCx, snowflake.maxCx);
+               snowflake.x = Math.clamp(snowflake.x + snowflake.vx, snowflake.minCx, snowflake.maxCx);
                snowflake.y = newY;
                snowflake.angle = snowflake.angle + snowflake.rotSpeed;
             }
@@ -271,7 +270,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
                fade = (SNOWFLAKE_LIFETIME - snowflake.age) / 10.0F;
             }
 
-            int alpha = Mth.clamp((int)(fade * 255.0F), 0, 255);
+            int alpha = Math.clamp((int)(fade * 255.0F), 0, 255);
             if (alpha >= 4) {
                int color = alpha << 24 | snowflake.rgb;
                int frame = Math.min(snowflake.age / 10, SNOWFLAKE_FRAMES - 1);
@@ -279,7 +278,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
                guiGraphics.pose().translate(snowflake.x, snowflake.y);
                guiGraphics.pose().rotate(snowflake.angle * (float) (Math.PI / 180.0));
                guiGraphics.blit(
-                  RenderPipelines.GUI_TEXTURED,
+                  GuiPipeline.TEXTURED,
                   SNOWFLAKE_TEXTURES[frame],
                   -4,
                   -4,
@@ -298,7 +297,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
    }
 
    @Override
-   protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+   protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
       // 使用不透明深灰 -12566464（0xFF404040），与原版 AbstractContainerScreen 一致
       guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, -12566464, false);
       guiGraphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, -12566464, false);

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -86,7 +86,7 @@ public class TextEditScreen extends Screen {
         ) {
             // 输入框自身不画任何东西，文字由本界面按竖排/横排规则绘制
             @Override
-            public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+            public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics) {
             }
         };
         this.inputBox.setMaxLength(this.maxChars);
@@ -137,8 +137,8 @@ public class TextEditScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         this.renderPaper(graphics, this.panelX(), this.panelY());
     }
 
@@ -148,32 +148,32 @@ public class TextEditScreen extends Screen {
             int texH = 192;
             int drawH = SEGMENT * this.segmentCount;
             if (this.segmentCount == 3) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, COUPLET_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, drawH, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, COUPLET_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, drawH, texW, texH);
             } else if (this.segmentCount == 2) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, COUPLET_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, SEGMENT, texW, texH);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, COUPLET_TEXTURE, x, y + SEGMENT, 0.0F, 128.0F, SEGMENT, SEGMENT, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, COUPLET_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, SEGMENT, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, COUPLET_TEXTURE, x, y + SEGMENT, 0.0F, 128.0F, SEGMENT, SEGMENT, texW, texH);
             } else {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, COUPLET_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, 32, texW, texH);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, COUPLET_TEXTURE, x, y + 32, 0.0F, 160.0F, SEGMENT, 32, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, COUPLET_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, 32, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, COUPLET_TEXTURE, x, y + 32, 0.0F, 160.0F, SEGMENT, 32, texW, texH);
             }
         } else {
             int texW = 192;
             int texH = 64;
             int drawW = SEGMENT * this.segmentCount;
             if (this.segmentCount == 3) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BANNER_TEXTURE, x, y, 0.0F, 0.0F, drawW, SEGMENT, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, BANNER_TEXTURE, x, y, 0.0F, 0.0F, drawW, SEGMENT, texW, texH);
             } else if (this.segmentCount == 2) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BANNER_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, SEGMENT, texW, texH);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BANNER_TEXTURE, x + SEGMENT, y, 128.0F, 0.0F, SEGMENT, SEGMENT, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, BANNER_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, SEGMENT, texW, texH);
+                graphics.blit(GuiPipeline.TEXTURED, BANNER_TEXTURE, x + SEGMENT, y, 128.0F, 0.0F, SEGMENT, SEGMENT, texW, texH);
             } else {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BANNER_SINGLE_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, SEGMENT, SEGMENT, SEGMENT);
+                graphics.blit(GuiPipeline.TEXTURED, BANNER_SINGLE_TEXTURE, x, y, 0.0F, 0.0F, SEGMENT, SEGMENT, SEGMENT, SEGMENT);
             }
         }
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         int panelW = this.panelWidth();
         int panelH = this.panelHeight();
         int panelX = this.panelX();

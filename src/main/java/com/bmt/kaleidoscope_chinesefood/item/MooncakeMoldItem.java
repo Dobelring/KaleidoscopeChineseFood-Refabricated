@@ -1,7 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.item;
 
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -13,6 +12,7 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.util.Prediction;
 
@@ -49,7 +49,9 @@ public class MooncakeMoldItem extends Item {
                player.drop(rawMooncake, false, Prediction.PREDICTED);
             }
 
-            level.playSound(null, player.blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 1.0F, 1.2F);
+            level.registryAccess().getOrThrow(BlockSoundSets.WOOD).value().placeSound().ifPresent(
+               sound -> level.playSound(null, player.blockPosition(), sound.value(), SoundSource.PLAYERS, 1.0F, 1.2F)
+            );
          }
 
          return stack;

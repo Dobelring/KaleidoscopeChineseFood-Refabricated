@@ -1,8 +1,9 @@
 package com.bmt.kaleidoscope_chinesefood.config;
 
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig.Type;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
 import net.neoforged.neoforge.common.ModConfigSpec.Builder;
@@ -16,19 +17,14 @@ public class ModConfig {
     public static boolean instantSmeltingOnlyOres = false;
 
     public static void init() {
-        ConfigRegistry.INSTANCE.register(KaleidoscopeChineseFood.MODID, net.neoforged.fml.config.ModConfig.Type.COMMON, SPEC);
-        ModConfigEvents.loading(KaleidoscopeChineseFood.MODID).register(ModConfig::onLoad);
-        ModConfigEvents.reloading(KaleidoscopeChineseFood.MODID).register(ModConfig::onReload);
+        String modId = KaleidoscopeChineseFood.MODID;
+        ConfigRegistry.INSTANCE.register(modId, Type.LOCAL, SPEC, modId + "-common.toml");
+        ModConfigEvents.loading(modId).register(ModConfig::refresh);
+        ModConfigEvents.reloading(modId).register(ModConfig::refresh);
     }
 
-    private static void onLoad(net.neoforged.fml.config.ModConfig config) {
-        if (config.getType() == net.neoforged.fml.config.ModConfig.Type.COMMON) {
-            instantSmeltingOnlyOres = INSTANT_SMELTING_ONLY_ORES.get();
-        }
-    }
-
-    private static void onReload(net.neoforged.fml.config.ModConfig config) {
-        if (config.getType() == net.neoforged.fml.config.ModConfig.Type.COMMON) {
+    private static void refresh(fuzs.forgeconfigapiport.fabric.fml.config.ModConfig config) {
+        if (config.getType() == Type.LOCAL) {
             instantSmeltingOnlyOres = INSTANT_SMELTING_ONLY_ORES.get();
         }
     }

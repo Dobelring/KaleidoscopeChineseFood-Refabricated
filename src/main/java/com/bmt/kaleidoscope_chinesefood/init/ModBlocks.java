@@ -21,7 +21,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -54,7 +54,7 @@ public class ModBlocks {
         CORN_RISTRA = register(
                 "corn_ristra",
                 p -> new CornBlock(
-                        p.mapColor(MapColor.COLOR_BROWN).noCollision().instabreak().sound(SoundType.GRASS)
+                        p.mapColor(MapColor.COLOR_BROWN).noCollision().instabreak().sound(BlockSoundSets.GRASS)
                                 .pushReaction(PushReaction.POPPED)
                 )
         );
@@ -66,25 +66,25 @@ public class ModBlocks {
         FREEZER_YELLOW = registerFreezer("freezer_yellow");
         PICKLE_JAR = register(
                 "pickle_jar",
-                p -> new PickleJarBlock(p.mapColor(MapColor.TERRACOTTA_RED).strength(1.5F, 3.0F).sound(SoundType.DECORATED_POT).noOcclusion())
+                p -> new PickleJarBlock(p.mapColor(MapColor.TERRACOTTA_RED).strength(1.5F, 3.0F).sound(BlockSoundSets.DECORATED_POT).noOcclusion())
         );
         BOWL_STACK = register(
-                "bowl_stack", p -> new BowlStackBlock(p.mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(SoundType.WOOD).noOcclusion())
+                "bowl_stack", p -> new BowlStackBlock(p.mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion())
         );
         SALT_BLOCK = register(
-                "salt", p -> new SaltBlock(p.mapColor(MapColor.TERRACOTTA_WHITE).strength(0.1F).noOcclusion().sound(SoundType.GLASS))
+                "salt", p -> new SaltBlock(p.mapColor(MapColor.TERRACOTTA_WHITE).strength(0.1F).noOcclusion().sound(BlockSoundSets.GLASS))
         );
         FIRECRACKER = register(
-                "firecracker", p -> new FirecrackerBlock(p.mapColor(MapColor.FIRE).strength(0.1F).sound(SoundType.CANDLE).noOcclusion())
+                "firecracker", p -> new FirecrackerBlock(p.mapColor(MapColor.FIRE).strength(0.1F).sound(BlockSoundSets.CANDLE).noOcclusion())
         );
         FU_CHARACTER = register(
-                "fu_character", p -> new FuCharacterBlock(p.mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(SoundType.WOOL))
+                "fu_character", p -> new FuCharacterBlock(p.mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(BlockSoundSets.WOOL))
         );
         COUPLET = register(
-                "couplet", p -> new CoupletBlock(p.mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(SoundType.WOOL))
+                "couplet", p -> new CoupletBlock(p.mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(BlockSoundSets.WOOL))
         );
         HORIZONTAL_BANNER = register(
-                "horizontal_scroll", p -> new HorizontalScrollBlock(p.mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(SoundType.WOOL))
+                "horizontal_scroll", p -> new HorizontalScrollBlock(p.mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(BlockSoundSets.WOOL))
         );
         CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT = register(
                 "candied_golden_apple_skewer_upright",
@@ -95,17 +95,17 @@ public class ModBlocks {
                 p -> new CandiedSkewerBlock(p, 4, () -> ModItems.CANDIED_GOLDEN_APPLE_SKEWER, 0, false)
         );
         MOONCAKE_BLOCK = register(
-                "mooncake", p -> new MooncakeBlock(p.mapColor(MapColor.WOOD).strength(0.1F).noOcclusion().sound(SoundType.WOOD))
+                "mooncake", p -> new MooncakeBlock(p.mapColor(MapColor.WOOD).strength(0.1F).noOcclusion().sound(BlockSoundSets.WOOD))
         );
         KONGMING_LANTERN = register(
-                "kongming_lantern", p -> new KongmingLanternBlock(p.mapColor(MapColor.FIRE).strength(0.1F, 0.8F).noOcclusion().sound(SoundType.WOOL))
+                "kongming_lantern", p -> new KongmingLanternBlock(p.mapColor(MapColor.FIRE).strength(0.1F, 0.8F).noOcclusion().sound(BlockSoundSets.WOOL))
         );
         // 作物属性对齐 cookery：noCollision 保证作物非实心、可被耕地承接
         EGGPLANT_CROP = register(
                 "eggplant_crop",
                 p -> new EggplantCropBlock(
                         p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak()
-                                .sound(SoundType.CROP).pushReaction(PushReaction.POPPED),
+                                .sound(BlockSoundSets.CROP).pushReaction(PushReaction.POPPED),
                         () -> ModItems.EGGPLANT,
                         () -> ModItems.EGGPLANT_SEED
                 )
@@ -130,7 +130,7 @@ public class ModBlocks {
         return register(
                 name,
                 p -> new FreezerBlock(
-                        p.mapColor(MapColor.METAL).strength(5.0F, 1200.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
+                        p.mapColor(MapColor.METAL).strength(5.0F, 1200.0F).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().noOcclusion()
                 )
         );
     }

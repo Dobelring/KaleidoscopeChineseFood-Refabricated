@@ -14,7 +14,7 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -490,11 +490,13 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         return this.maxProgress;
     }
 
+    @Override
     @NotNull
-    public CompoundTag getUpdateTag(@NotNull Provider registries) {
+    public CompoundTag getUpdateTag(@NotNull HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 
+    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
     }

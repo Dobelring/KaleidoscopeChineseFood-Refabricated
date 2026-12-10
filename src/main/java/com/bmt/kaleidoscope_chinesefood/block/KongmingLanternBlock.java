@@ -6,13 +6,10 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.FlintAndSteelItem;
@@ -29,7 +26,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -44,27 +40,6 @@ public class KongmingLanternBlock extends Block {
    public KongmingLanternBlock(Properties properties) {
       super(properties);
       this.registerDefaultState((BlockState)this.stateDefinition.any());
-   }
-
-   public static void registerDispenserBehavior(Item item) {
-      DispenserBlock.registerBehavior(item, new DispenseItemBehavior() {
-         @NotNull
-         public ItemStack dispense(@NotNull BlockSource source, @NotNull ItemStack stack) {
-            Level level = source.level();
-            Direction direction = (Direction)source.state().getValue(DispenserBlock.FACING);
-            BlockPos pos = source.pos().relative(direction);
-            KongmingLanternEntity lantern = (KongmingLanternEntity)(ModEntities.KONGMING_LANTERN).create(level, EntitySpawnReason.DISPENSER);
-            if (lantern != null) {
-               lantern.setPos(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
-               lantern.setDeltaMovement(direction.getStepX() * 0.3, 0.1, direction.getStepZ() * 0.3);
-               level.addFreshEntity(lantern);
-               level.levelEvent(null, 1009, pos, 0);
-               stack.shrink(1);
-            }
-
-            return stack;
-         }
-      });
    }
 
    @NotNull

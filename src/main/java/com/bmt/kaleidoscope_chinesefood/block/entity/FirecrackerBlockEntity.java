@@ -4,7 +4,7 @@ import com.bmt.kaleidoscope_chinesefood.client.light.DynamicLightRequests;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -76,7 +76,7 @@ public class FirecrackerBlockEntity extends BlockEntity {
 
    @Override
    public void setRemoved() {
-      if (this.level != null && this.level.isClientSide() && this.fuse > 0) {
+      if (this.level != null && this.level.isClientSide()) {
          DynamicLightRequests.remove(this.worldPosition);
       }
 
@@ -147,12 +147,12 @@ public class FirecrackerBlockEntity extends BlockEntity {
       this.fuse = input.getIntOr("Fuse", -1);
    }
 
-   public CompoundTag getUpdateTag(Provider registries) {
-      CompoundTag tag = super.getUpdateTag(registries);
-      tag.putInt("Fuse", this.fuse);
-      return tag;
+   @Override
+   public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+      return this.saveCustomOnly(registries);
    }
 
+   @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
    }

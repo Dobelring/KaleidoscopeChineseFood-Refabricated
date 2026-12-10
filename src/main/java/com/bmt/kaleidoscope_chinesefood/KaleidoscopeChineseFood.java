@@ -1,6 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood;
 
-import com.bmt.kaleidoscope_chinesefood.block.KongmingLanternBlock;
+import com.bmt.kaleidoscope_chinesefood.block.dispenser.KongmingLanternDispenseBehavior;
 import com.bmt.kaleidoscope_chinesefood.config.ModConfig;
 import com.bmt.kaleidoscope_chinesefood.event.CreativeTabEvents;
 import com.bmt.kaleidoscope_chinesefood.event.DataMapsEvents;
@@ -88,7 +88,7 @@ public class KaleidoscopeChineseFood implements ModInitializer {
                 6
         );
 
-        // 发射器行为注册移至 runFoodPhase（ModItems 注册之后，BlockItem 已就绪）
+        KongmingLanternDispenseBehavior.register();
 
         // 1.21.2+ 原版不再向客户端同步完整配方：JEI 存在时声明需要同步这些配方序列化器，
         // 客户端 JEI 插件通过 RecipeSynchronization 读取完整配方（与厨房乐事做法一致）
@@ -125,11 +125,6 @@ public class KaleidoscopeChineseFood implements ModInitializer {
             SoupBaseManager.registerMobSoupBase(KaleidoscopeChineseFood.id("yellow_croaker_bucket"), ModItems.YELLOW_CROAKER_BUCKET);
             // TeacupItem 构造器急切解析效果 supplier，此处 cookery 效果已注册完毕
             ModTea.registerTeacupBlocksAndItems();
-            // BlockItem 已注册，此时 asItem() 能解析到真实物品
-            KongmingLanternBlock.registerDispenserBehavior(ModBlocks.KONGMING_LANTERN.asItem());
-            // 1.2.0：鞭炮与黄鱼桶的发射器行为（对齐官方 CommonRegistry）
-            com.bmt.kaleidoscope_chinesefood.block.FirecrackerBlock.registerDispenserBehavior();
-            com.bmt.kaleidoscope_chinesefood.init.registry.YellowCroakerBucketRegister.register();
             if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
                 KTItems.register();
             }

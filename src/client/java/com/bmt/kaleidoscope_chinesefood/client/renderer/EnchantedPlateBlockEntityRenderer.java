@@ -7,7 +7,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
@@ -17,6 +16,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.ItemRenderPipelineVariant;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -58,7 +59,8 @@ public class EnchantedPlateBlockEntityRenderer
         /** 本体 + 光效单趟组合：原版附魔物品同款管线，一次提交同时得到底图与流光。 */
         private static final RenderType PLATE_GLINT = RenderTypeInvoker.kaleidoscope_chinesefood$create(
                 "kaleidoscope_chinesefood_plate_glint",
-                RenderSetup.builder(RenderPipelines.ITEM_CUTOUT_GLINT)
+                RenderSetup.nonOitBuilder(RenderPipelines.item(
+                                new RenderPipelines.ItemParameters(ItemRenderPipelineVariant.CUTOUT_GLINT, null)))
                         .withTexture("Sampler0", TextureAtlas.LOCATION_BLOCKS)
                         .withTexture("GlintSampler", ItemFeatureRenderer.ENCHANTED_GLINT_ITEM)
                         .setTextureTransform(TextureTransform.GLINT_TEXTURING)

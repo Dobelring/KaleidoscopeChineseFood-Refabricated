@@ -3,6 +3,7 @@ package com.bmt.kaleidoscope_chinesefood.init;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.CandiedSkewerItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FruitSkewerItem;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
+import com.bmt.kaleidoscope_chinesefood.block.dispenser.KongmingLanternDispenseBehavior;
 import com.bmt.kaleidoscope_chinesefood.item.BambooSteamedEggBlockItem;
 import com.bmt.kaleidoscope_chinesefood.item.FirecrackerItem;
 import com.bmt.kaleidoscope_chinesefood.item.MooncakeItem;
@@ -11,6 +12,7 @@ import com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodOnlyItem;
 import com.github.ysbbbbbb.kaleidoscopecookery.item.FoodWithEffectsItem;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -117,11 +119,12 @@ public class ModItems {
         YELLOW_CROAKER = register("yellow_croaker", p -> new Item(p.food(ModFoods.YELLOW_CROAKER, ModFoods.YELLOW_CROAKER_C)));
         YELLOW_CROAKER_BUCKET = register(
                 "yellow_croaker_bucket",
-                p -> new MobBucketItem(ModEntities.YELLOW_CROAKER, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, p.stacksTo(1))
+                p -> new MobBucketItem(ModEntities.YELLOW_CROAKER, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH,
+                        p.stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET))
         );
         YELLOW_CROAKER_SPAWN_EGG = register(
                 "yellow_croaker_spawn_egg",
-                p -> new SpawnEggItem(p.spawnEgg(ModEntities.YELLOW_CROAKER))
+                p -> new SpawnEggItem(p.spawns(ModEntities.YELLOW_CROAKER).dispensed(DispenseBehaviorIds.SPAWN_EGG))
         );
         GOLDEN_APPLE_SKEWER = register("golden_apple_skewer", p -> new FruitSkewerItem(p, ModFoods.GOLDEN_APPLE_SKEWER, ModFoods.GOLDEN_APPLE_SKEWER_C));
         CANDIED_GOLDEN_APPLE_SKEWER = register(
@@ -133,7 +136,7 @@ public class ModItems {
         MOONCAKE = register("mooncake", p -> new MooncakeItem(ModBlocks.MOONCAKE_BLOCK, p.food(ModFoods.MOONCAKE, ModFoods.MOONCAKE_C)));
         CORN_RISTRA = register("corn_ristra", p -> new BlockItem(ModBlocks.CORN_RISTRA, p.useBlockDescriptionPrefix()));
         MOONCAKE_MOLD = register("mooncake_mold", p -> new MooncakeMoldItem(p.stacksTo(1)));
-        FIRECRACKER = register("firecracker", p -> new FirecrackerItem(p));
+        FIRECRACKER = register("firecracker", p -> new FirecrackerItem(p.dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE)));
         RAW_BAMBOO_STEAMED_EGG = register("raw_bamboo_steamed_egg", p -> new Item(p));
         DIANHONG_TEA_BAG = register("dianhong_tea_bag", p -> new Item(p));
         BAMBOO_STEAMED_EGG = register(
@@ -158,7 +161,8 @@ public class ModItems {
         registerBlockItem("horizontal_scroll", ModBlocks.HORIZONTAL_BANNER);
         // MOONCAKE_BLOCK 不注册独立 BlockItem：原版仅 mooncake 一个物品（MooncakeItem 指向该方块），
         // 多注册会让 pick-block 拿到不可食用的方块物品
-        registerBlockItem("kongming_lantern", ModBlocks.KONGMING_LANTERN);
+        register("kongming_lantern", p -> new BlockItem(ModBlocks.KONGMING_LANTERN,
+                p.useBlockDescriptionPrefix().dispensed(KongmingLanternDispenseBehavior.KEY)));
     }
 
     private static Item registerBlockItem(String name, Block block) {

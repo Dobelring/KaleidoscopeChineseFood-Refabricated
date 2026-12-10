@@ -10,23 +10,41 @@ import com.bmt.kaleidoscope_chinesefood.client.renderer.entity.YellowCroakerRend
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import com.bmt.kaleidoscope_chinesefood.init.ModEntities;
 import com.bmt.kaleidoscope_chinesefood.init.ModMenuTypes;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import com.bmt.kaleidoscope_chinesefood.inventory.FreezerMenu;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class ClientSetup {
     public static void init() {
-        MenuScreens.register(ModMenuTypes.FREEZER_TOP_MENU, FreezerScreen::new);
-        MenuScreens.register(ModMenuTypes.FREEZER_BOTTOM_MENU, FreezerScreen::new);
-        BlockEntityRenderers.register(ModBlockEntities.PICKLE_JAR, PickleJarRender::new);
-        EntityRenderers.register(ModEntities.FIRECRACKER, ThrownItemRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.COUPLET_BLOCK_ENTITY, CoupletBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlockEntities.HORIZONTAL_BANNER, HorizontalScrollBlockEntityRender::new);
-        BlockEntityRenderers.register(ModBlockEntities.ENCHANTED_PLATE, EnchantedPlateBlockEntityRenderer::new);
-        EntityRenderers.register(ModEntities.KONGMING_LANTERN, KongmingLanternRender::new);
-        EntityRenderers.register(ModEntities.YELLOW_CROAKER, YellowCroakerRender::new);
-        // 26.1 渲染层自动判定：烘焙期按贴图 alpha 计算每 quad 层（α=0 → cutout），
-        // BlockRenderLayerMap 已从 Fabric API 移除，cutout 方块无需（也无法）手动注册
+        registerFreezerScreen(ModMenuTypes.FREEZER_TOP_MENU, FreezerScreen::new);
+        registerFreezerScreen(ModMenuTypes.FREEZER_BOTTOM_MENU, FreezerScreen::new);
+
+        registerBlockEntityRenderer(ModBlockEntities.PICKLE_JAR, PickleJarRender::new);
+        registerBlockEntityRenderer(ModBlockEntities.COUPLET_BLOCK_ENTITY, CoupletBlockEntityRender::new);
+        registerBlockEntityRenderer(ModBlockEntities.HORIZONTAL_BANNER, HorizontalScrollBlockEntityRender::new);
+        registerBlockEntityRenderer(ModBlockEntities.ENCHANTED_PLATE, EnchantedPlateBlockEntityRenderer::new);
+
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.FIRECRACKER, ThrownItemRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.KONGMING_LANTERN, KongmingLanternRender::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.YELLOW_CROAKER, YellowCroakerRender::new);
+    }
+
+    private static void registerFreezerScreen(MenuType<FreezerMenu> type, ScreenConstructor<FreezerMenu, FreezerScreen> screen) {
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(type), screen);
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            BlockEntityType<T> type, BlockEntityRendererProvider<T, S> renderer
+    ) {
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), renderer);
     }
 }

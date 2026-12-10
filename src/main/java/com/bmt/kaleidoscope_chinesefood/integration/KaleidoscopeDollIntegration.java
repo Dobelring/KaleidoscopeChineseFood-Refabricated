@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -56,7 +56,7 @@ public final class KaleidoscopeDollIntegration {
                             .setId(ResourceKey.create(Registries.BLOCK, blockId))
                             .mapColor(MapColor.COLOR_LIGHT_GRAY)
                             .strength(0.0F, 10.0F)
-                            .sound(SoundType.WOOL)
+                            .sound(BlockSoundSets.WOOL)
                             .pushReaction(PushReaction.POPPED)
                             .noOcclusion()));
             DOLL_BLOCKS.add(block);

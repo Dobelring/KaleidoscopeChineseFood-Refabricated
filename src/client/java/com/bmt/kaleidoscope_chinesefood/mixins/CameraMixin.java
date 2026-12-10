@@ -10,11 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * 官方 1.1.16 的 oculus 兼容修复：相机在岩浆中时若玩家有岩浆畅游效果，
- * 让 {@code getFluidInCamera} 返回 NONE——岩浆雾/雾色从源头（唯一采样点）消失。
- * 原版雾渲染与 shader 模组（Oculus/Iris 等）都以此为准，因此对两者同时生效。
- * 原 Forge 方案（ComputeFogColor/RenderFog 事件）在 shader 模组接管雾管线时失效，
- * 且 Fabric 侧根本没有对应事件（1.20.1 旧移植版是未接线的死代码）。
+ * 相机在岩浆中时，若玩家有岩浆畅游效果，在雾类型写入渲染状态前将其改为 NONE。
  */
 @Mixin({Camera.class})
 public abstract class CameraMixin {
@@ -22,7 +18,7 @@ public abstract class CameraMixin {
     }
 
     @Inject(
-        method = {"getFluidInCamera"},
+        method = {"calculateFogType"},
         at = {@At("RETURN")},
         cancellable = true
     )

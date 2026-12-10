@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -102,7 +102,7 @@ public class ModFoodBiteRegistry {
          .forceSolidOn()
          .instabreak()
          .mapColor(MapColor.WOOD)
-         .sound(SoundType.WOOD)
+         .sound(BlockSoundSets.WOOD)
          .pushReaction(PushReaction.POPPED)
          .noOcclusion()
          .setId(ResourceKey.create(Registries.BLOCK, id));

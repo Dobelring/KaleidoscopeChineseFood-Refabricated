@@ -6,6 +6,10 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
+def cookeryJar = file(providers.gradleProperty("cookery_jar").getOrElse(
+	"../cookery/build/libs/kaleidoscope_cookery-${project.kaleidoscope_cookery_version}.jar"
+))
+
 repositories {
 	maven {
 		name = "Modrinth"
@@ -34,12 +38,12 @@ dependencies {
 
 	// 26.1 起 Minecraft 无混淆，loom 自动识别 mod jar，modImplementation 等价于普通依赖
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}-fabric+mc${project.minecraft_version}"
+	implementation files(cookeryJar)
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_version}"
 
 	// Optional compat integrations (compileOnly - not bundled)
-	compileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
+	compileOnly("mezz.jei:jei-${project.jei_minecraft_version}-fabric:${project.jei_version}")
 	compileOnly "maven.modrinth:jade:${project.jade_version}"
 	compileOnly("maven.modrinth:rrv:${project.rrv_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
@@ -67,6 +71,14 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+}
+
+tasks.named("compileJava") {
+	doFirst {
+		if (!cookeryJar.isFile()) {
+			throw new GradleException("Cookery 26.4 jar not found at ${cookeryJar}. Build Cookery as described in README.md or pass -Pcookery_jar=<path>.")
+		}
+	}
 }
 
 java {

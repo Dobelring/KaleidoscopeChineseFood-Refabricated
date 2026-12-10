@@ -32,7 +32,7 @@ public record ContraptionBlockDataPayload(int entityId, BlockPos localPos, Block
         CompoundTag stateTag = buf.readNbt();
         BlockState state = stateTag == null
                 ? Blocks.AIR.defaultBlockState()
-                : NbtUtils.readBlockState(buf.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK), stateTag);
+                : NbtUtils.readBlockState(buf.registries().lookupOrThrow(net.minecraft.core.registries.Registries.BLOCK), stateTag);
         CompoundTag nbt = buf.readNbt();
         return new ContraptionBlockDataPayload(entityId, localPos, state, nbt == null ? new CompoundTag() : nbt);
     }

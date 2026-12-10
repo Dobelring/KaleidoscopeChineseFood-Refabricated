@@ -7,7 +7,6 @@ import com.bmt.kaleidoscope_chinesefood.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -68,26 +67,11 @@ public class FreezerMenu extends AbstractContainerMenu {
 
       for (int row = 0; row < rows; row++) {
          for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(this.container, col + row * 9, 8 + col * 18, 18 + row * 18));
+            this.addSlot(new Slot(this.container, col + row * 9, 8 + col * 18, 18 + row * 18, Slot.Section.CONTAINER));
          }
       }
 
-      int playerY;
-      if (this.isTop) {
-         playerY = 103;
-      } else {
-         playerY = 140;
-      }
-
-      for (int row = 0; row < 3; row++) {
-         for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, playerY + row * 18));
-         }
-      }
-
-      for (int col = 0; col < 9; col++) {
-         this.addSlot(new Slot(playerInv, col, 8 + col * 18, playerY + 58));
-      }
+      this.addStandardInventorySlots(playerInv, 8, this.isTop ? 103 : 140);
    }
 
    public boolean stillValid(@NotNull Player pPlayer) {

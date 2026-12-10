@@ -33,6 +33,14 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
 
+      - name: build Cookery dependency
+        run: |
+          cookery_commit="$(sed -n 's/^kaleidoscope_cookery_commit=//p' gradle.properties)"
+          loom_version="$(sed -n 's/^loom_version=//p' gradle.properties)"
+          git clone --single-branch --branch 26.4-fabric https://github.com/NightEpiphany/KaleidoscopeCookery-Refabricated.git ../cookery
+          git -C ../cookery checkout --detach "$cookery_commit"
+          ./gradlew --project-dir ../cookery jar "-Ploom_version=$loom_version" --stacktrace
+
       - name: build
         run: ./gradlew build --stacktrace
 
