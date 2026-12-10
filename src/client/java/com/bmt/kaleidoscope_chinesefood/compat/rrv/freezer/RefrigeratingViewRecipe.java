@@ -2,7 +2,7 @@ package com.bmt.kaleidoscope_chinesefood.compat.rrv.freezer;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import com.bmt.kaleidoscope_chinesefood.crafting.RefrigeratingRecipe;
 import java.util.List;
@@ -30,9 +30,9 @@ public class RefrigeratingViewRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.ingredient);
-        slotFillContext.bindSlot(1, this.result);
+    public void addSlots(SlotPlacementDefinition slots) {
+        slots.addItemSlot(this.ingredient, 16, 21);
+        slots.addItemSlot(this.result, 91, 30);
     }
 
     @Override

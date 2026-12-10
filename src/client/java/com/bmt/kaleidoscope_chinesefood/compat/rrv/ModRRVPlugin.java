@@ -12,7 +12,7 @@ import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
 import java.util.List;
 
 /**
- * RRV 8.10.4（26.1.2）：客户端侧经由 "rrv_client" 入口点。配方由 ModRRVCommonPlugin
+ * RRV 客户端侧经由 "rrv_client" 入口点。配方由 ModRRVCommonPlugin
  * 的 synchronizeRecipeType 同步，这里从 ClientRecipeManager 读取完整配方并包装成视图；
  * 月饼模具是纯代码交互（非配方系统），作为静态虚拟条目直接加入。
  */

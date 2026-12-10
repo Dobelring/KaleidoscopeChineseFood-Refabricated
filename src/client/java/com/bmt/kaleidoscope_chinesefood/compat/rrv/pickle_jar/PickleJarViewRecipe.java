@@ -2,14 +2,12 @@ package com.bmt.kaleidoscope_chinesefood.compat.rrv.pickle_jar;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
-import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.ItemStack;
 
 public class PickleJarViewRecipe implements ReliableClientRecipe {
     private final Identifier id;
@@ -38,11 +36,11 @@ public class PickleJarViewRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
+    public void addSlots(SlotPlacementDefinition slots) {
         for (int i = 0; i < 4; i++) {
-            slotFillContext.bindSlot(i, this.ingredients.get(i));
+            slots.addItemSlot(this.ingredients.get(i), 16 + 18 * (i % 2), 21 + 18 * (i / 2));
         }
-        slotFillContext.bindSlot(4, this.result);
+        slots.addItemSlot(this.result, 91, 30);
     }
 
     @Override
