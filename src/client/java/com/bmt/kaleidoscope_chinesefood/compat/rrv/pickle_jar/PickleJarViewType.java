@@ -1,7 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.compat.rrv.pickle_jar;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlocks;
 import net.minecraft.network.chat.Component;
@@ -33,21 +32,6 @@ public class PickleJarViewType implements ReliableClientRecipeType {
     @Override
     public @Nullable Identifier getGuiTexture() {
         return Identifier.fromNamespaceAndPath(KaleidoscopeChineseFood.MODID, "textures/gui/eiv/pickle_jar.png");
-    }
-
-    @Override
-    public int getSlotCount() {
-        return 5;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        // 2x2 输入格 + 结果
-        slotDefinition.addItemSlot(0, 16, 21);
-        slotDefinition.addItemSlot(1, 34, 21);
-        slotDefinition.addItemSlot(2, 16, 39);
-        slotDefinition.addItemSlot(3, 34, 39);
-        slotDefinition.addItemSlot(4, 91, 30);
     }
 
     @Override
