@@ -32,12 +32,13 @@ This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Co
 ## Build
 Use JDK 25 or newer. This branch targets Minecraft Java Edition 26.4.
 
-Until Cookery 26.4 is published, build the `26.4-fabric` source revision pinned in `gradle.properties`. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
+Build the Cookery 26.4 revision pinned in `gradle.properties`. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
 
 ```sh
 cookery_commit="$(sed -n 's/^kaleidoscope_cookery_commit=//p' gradle.properties | tr -d '\r')"
 loom_version="$(sed -n 's/^loom_version=//p' gradle.properties | tr -d '\r')"
-git clone --single-branch --branch 26.4-fabric https://github.com/NightEpiphany/KaleidoscopeCookery-Refabricated.git ../cookery
+git init ../cookery
+git -C ../cookery fetch --depth 1 https://github.com/NightEpiphany/KaleidoscopeCookery-Refabricated.git "$cookery_commit"
 git -C ../cookery checkout --detach "$cookery_commit"
 ./gradlew --project-dir ../cookery jar "-Ploom_version=$loom_version"
 ./gradlew build

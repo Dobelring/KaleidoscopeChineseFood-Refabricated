@@ -37,7 +37,8 @@ jobs:
         run: |
           cookery_commit="$(sed -n 's/^kaleidoscope_cookery_commit=//p' gradle.properties)"
           loom_version="$(sed -n 's/^loom_version=//p' gradle.properties)"
-          git clone --single-branch --branch 26.4-fabric https://github.com/NightEpiphany/KaleidoscopeCookery-Refabricated.git ../cookery
+          git init ../cookery
+          git -C ../cookery fetch --depth 1 https://github.com/NightEpiphany/KaleidoscopeCookery-Refabricated.git "$cookery_commit"
           git -C ../cookery checkout --detach "$cookery_commit"
           ./gradlew --project-dir ../cookery jar "-Ploom_version=$loom_version" --stacktrace
 
