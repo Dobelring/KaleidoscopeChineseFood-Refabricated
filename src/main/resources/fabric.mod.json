@@ -27,6 +27,7 @@
     "client": [
       "com.bmt.kaleidoscope_chinesefood.client.KaleidoscopeChineseFoodClient"
     ],
+    "rei_client": ["com.bmt.kaleidoscope_chinesefood.compat.rei.ModREIClientPlugin"],
     "jei_mod_plugin": [
       "com.bmt.kaleidoscope_chinesefood.compat.jei.Plugins"
     ],
