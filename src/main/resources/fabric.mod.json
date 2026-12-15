@@ -32,6 +32,7 @@
     "client": [
       "com.bmt.kaleidoscope_chinesefood.client.KaleidoscopeChineseFoodClient"
     ],
+    "emi": ["com.bmt.kaleidoscope_chinesefood.compat.emi.EmiPlugins"],
     "jei_mod_plugin": [
       "com.bmt.kaleidoscope_chinesefood.compat.jei.ModPlugin"
     ],
