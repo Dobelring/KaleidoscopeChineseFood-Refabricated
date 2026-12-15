@@ -127,7 +127,11 @@ public class EmiPlugins implements EmiPlugin {
                 this.slots.add(slot);
                 this.inputs.add(slot);
             }
-            this.outputs.add(EmiStack.of(output));
+            ItemStack result = output.copy();
+            if (grid4) {
+                result.setCount(Math.min(result.getCount() * 4, 16));
+            }
+            this.outputs.add(EmiStack.of(result));
         }
 
         @Override
