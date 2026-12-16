@@ -10,7 +10,7 @@
 
 ## Overview
 ![Minecraft](https://img.shields.io/badge/Minecraft-Java%20Edition-brightgreen)
-![Fabric](https://img.shields.io/badge/Games-Fabric%2026.4-orange)
+![Fabric](https://img.shields.io/badge/Fabric-1.20.1%20%7C%201.21.1%20%7C%201.21.11%20%7C%2026.x-orange)
 ![License](https://img.shields.io/badge/License-MIT_+_CC_BY--NC--ND_4.0-lightgrey)
 
 This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Cookery".
@@ -30,9 +30,9 @@ This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Co
 - **Create (机械动力)**: freezer / pickle jar / bowl stack keep running and stay interactive on moving contraptions (virtual block entities + moving-interaction behaviours); attached/brittle movement checks for the freezer.
 
 ## Build
-Use JDK 25 or newer. This branch targets Minecraft Java Edition 26.4.
+Use JDK 25 or newer. This branch targets Minecraft Java Edition 26.x. See `minecraft_version` in `gradle.properties` for the exact build version.
 
-Build the Cookery 26.4 revision pinned in `gradle.properties`. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
+Build the Cookery revision pinned in `gradle.properties`. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
 
 ```sh
 cookery_commit="$(sed -n 's/^kaleidoscope_cookery_commit=//p' gradle.properties | tr -d '\r')"
