@@ -44,7 +44,7 @@ git -C ../cookery checkout --detach "$cookery_commit"
 ./gradlew build
 ```
 
-Use `-Pcookery_jar=/path/to/kaleidoscope_cookery-1.8.0-fabric+mc26.4.jar` to build against a Cookery JAR in another location.
+Use `-Pcookery_jar=/path/to/kaleidoscope_cookery-1.8.0-fabric+mc26.4.1.jar` to build against a Cookery JAR in another location.
 
 The Chinese Food JAR is produced in `build/libs/`. Install it alongside the Cookery JAR, Fabric API, and Forge Config API Port on both clients and dedicated servers.
 

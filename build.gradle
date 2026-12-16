@@ -91,7 +91,7 @@ tasks.withType(JavaCompile).configureEach {
 tasks.named("compileJava") {
 	doFirst {
 		if (!cookeryJar.isFile()) {
-			throw new GradleException("Cookery 26.4 jar not found at ${cookeryJar}. Build Cookery as described in README.md or pass -Pcookery_jar=<path>.")
+			throw new GradleException("Cookery ${project.kaleidoscope_cookery_version} jar not found at ${cookeryJar}. Build Cookery as described in README.md or pass -Pcookery_jar=<path>.")
 		}
 	}
 }
