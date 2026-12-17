@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.event;
 
+import com.bmt.kaleidoscope_chinesefood.init.ModCreativeModeTabs;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import java.util.List;
@@ -24,7 +25,8 @@ public class CreativeTabEventHandler {
         ItemGroupEvents.modifyEntriesEvent(COOKERY_FOOD_TAB).register(CreativeTabEventHandler::removeOurEntries);
 
         // 黄花鱼刷怪蛋放进原版刷怪蛋页
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> entries.accept(ModItems.YELLOW_CROAKER_SPAWN_EGG));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS)
+                .register(entries -> ModCreativeModeTabs.acceptValid(entries, ModItems.YELLOW_CROAKER_SPAWN_EGG));
     }
 
     private static void removeOurEntries(FabricItemGroupEntries entries) {

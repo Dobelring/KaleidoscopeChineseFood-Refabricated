@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.integration;
 
+import com.bmt.kaleidoscope_chinesefood.init.ModCreativeModeTabs;
 import com.github.ysbbbbbb.kaleidoscopedoll.block.DollBlock;
 import com.github.ysbbbbbb.kaleidoscopedoll.event.ModRegisterEvent;
 import com.github.ysbbbbbb.kaleidoscopedoll.item.DollEntityItem;
@@ -55,12 +56,13 @@ class KaleidoscopeDollIntegrationImpl {
         // 玩偶模组的两个创造栏内容是注册时固定的 lambda（只扫它自己的 DOLL_ITEMS/DOLL_BLOCKS），
         // 联动物品不会被自动收录，需要用 ItemGroupEvents 手动加入（等价原版 BuildCreativeModeTabContentsEvent）
         ItemGroupEvents.modifyEntriesEvent(playerDollTabKey()).register(entries ->
-                dollItems.values().forEach(entries::accept));
+                dollItems.values().forEach(item -> ModCreativeModeTabs.acceptValid(entries, item)));
         ItemGroupEvents.modifyEntriesEvent(entityDollTabKey()).register(entries ->
                 entityDollItems.forEach((blockId, entityDollItem) -> {
                     Block block = dollBlocks.get(blockId);
                     if (block != null) {
-                        entries.accept(DollEntityItem.createItemWithBlockState(block.defaultBlockState()));
+                        ModCreativeModeTabs.acceptStack(entries,
+                                DollEntityItem.createItemWithBlockState(block.defaultBlockState()), blockId);
                     }
                 }));
     }
