@@ -8,10 +8,6 @@ group = project.maven_group
 
 repositories {
     maven {
-        url = "https://maven.architectury.dev"
-        content { includeGroup "dev.architectury" }
-    }
-    maven {
         url = "https://maven.shedaniel.me"
         content {
             includeGroup "me.shedaniel"
@@ -42,7 +38,7 @@ repositories {
 
 dependencies {
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
-    modCompileOnly("dev.architectury:architectury-fabric:19.0.1") { transitive = false }
+    modCompileOnly("maven.modrinth:architectury-api:19.0.1+fabric") { transitive = false }
     compileOnly("me.shedaniel.cloth:basic-math:0.6.1") { transitive = false }
 
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
