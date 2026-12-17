@@ -103,9 +103,9 @@ public class KaleidoscopeChineseFood implements ModInitializer {
             CreateMovementChecks.register();
             // 1.2.0：Create 机械上的冰箱/泡菜坛/碗架虚拟驱动与移动交互
             com.bmt.kaleidoscope_chinesefood.compat.create.CreateCompat.register();
-        }
-        if (FabricLoader.getInstance().isModLoaded("kaleidoscope_contraption")) {
-            KaleidoscopeContraptionCompat.register();
+            if (FabricLoader.getInstance().isModLoaded("kaleidoscope_contraption")) {
+                KaleidoscopeContraptionCompat.register();
+            }
         }
     }
 

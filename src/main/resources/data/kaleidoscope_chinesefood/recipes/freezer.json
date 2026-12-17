@@ -8,7 +8,11 @@
   ],
   "key": {
     "I": {"item": "minecraft:iron_ingot"},
-    "C": {"tag": "forge:chests"}
+    "C": [
+      {"item": "minecraft:chest"},
+      {"tag": "c:chests"},
+      {"tag": "forge:chests"}
+    ]
   },
   "result": {
     "item": "kaleidoscope_chinesefood:freezer",
