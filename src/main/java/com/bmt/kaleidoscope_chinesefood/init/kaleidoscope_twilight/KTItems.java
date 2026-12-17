@@ -22,7 +22,7 @@ public class KTItems {
                 new BunItem(new Properties()
                         .setId(ResourceKey.create(Registries.ITEM, FROZEN_BUN_ID))
                         .stacksTo(64)
-                        .food(ModFoods.FROZEN_BUN), KT_MODID)
+                        .food(ModFoods.FROZEN_BUN, ModFoods.FROZEN_BUN_C), KT_MODID)
         );
     }
 }
