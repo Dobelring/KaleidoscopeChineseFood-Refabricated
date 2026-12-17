@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.event;
 
+import com.bmt.kaleidoscope_chinesefood.init.ModCreativeModeTabs;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -31,7 +32,7 @@ public final class CreativeTabEvents {
 
     public static void register() {
         CreativeModeTabEvents.modifyOutputEvent(SPAWN_EGGS)
-                .register(output -> output.accept(new ItemStack(ModItems.YELLOW_CROAKER_SPAWN_EGG)));
+                .register(output -> ModCreativeModeTabs.acceptValid(output, ModItems.YELLOW_CROAKER_SPAWN_EGG));
 
         CreativeModeTabEvents.modifyOutputEvent(COOKERY_FOOD)
                 .register(CreativeTabEvents::removeOurEntries);
