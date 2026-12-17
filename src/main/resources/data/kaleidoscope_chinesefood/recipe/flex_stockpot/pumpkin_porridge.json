@@ -7,7 +7,7 @@
   "finished_texture": "kaleidoscope_cookery:stockpot/default_finished",
   "ingredients": [
     "#c:crops/rice",
-    "minecraft:pumpkin"
+    "#c:crops/pumpkin"
   ],
   "result": {
     "id": "kaleidoscope_chinesefood:pumpkin_porridge"
