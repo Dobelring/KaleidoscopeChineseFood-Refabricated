@@ -88,7 +88,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
             int slotLimit = maxInSlot(stack);
             ItemStack targetSlot = this.getStackInSlot(slot);
             if (!targetSlot.isEmpty()) {
-                if (targetSlot.getItem() == stack.getItem() && targetSlot.getCount() < slotLimit) {
+                if (ItemStack.isSameItemSameComponents(targetSlot, stack) && targetSlot.getCount() < slotLimit) {
                     int canAdd = slotLimit - targetSlot.getCount();
                     int addCount = Math.min(stack.getCount(), canAdd);
                     ItemStack remaining = stack.copy();
@@ -110,7 +110,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
                 for (int i = 0; i < 4; i++) {
                     ItemStack existing = this.getStackInSlot(i);
-                    if (!existing.isEmpty() && existing.getItem() == remaining.getItem() && existing.getCount() < slotLimit) {
+                    if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, remaining) && existing.getCount() < slotLimit) {
                         int canAdd = slotLimit - existing.getCount();
                         int addCount = Math.min(remaining.getCount(), canAdd);
                         if (addCount > 0) {
@@ -345,13 +345,14 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
         Item container = ItemUtils.getContainerItem(stack);
         int slotLimit = maxInSlot(stack);
+        int insertLimit = Math.min(stack.getCount(), slotLimit);
         int totalInserted = 0;
 
-        for (int i = 0; i < 4 && totalInserted < slotLimit; i++) {
+        for (int i = 0; i < 4 && totalInserted < insertLimit; i++) {
             ItemStack existing = this.inventory.getStackInSlot(i);
-            if (!existing.isEmpty() && existing.getItem() == stack.getItem() && existing.getCount() < slotLimit) {
+            if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(existing, stack) && existing.getCount() < slotLimit) {
                 int canAdd = slotLimit - existing.getCount();
-                int addCount = Math.min(Math.min(stack.getCount(), slotLimit - totalInserted), canAdd);
+                int addCount = Math.min(insertLimit - totalInserted, canAdd);
                 if (addCount > 0) {
                     existing.grow(addCount);
                     this.inventory.setStackInSlot(i, existing);
@@ -363,9 +364,8 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         if (totalInserted == 0) {
             for (int ix = 0; ix < 4; ix++) {
                 if (this.inventory.getStackInSlot(ix).isEmpty()) {
-                    int insertCount = Math.min(stack.getCount(), slotLimit);
-                    this.inventory.setStackInSlot(ix, stack.copyWithCount(insertCount));
-                    totalInserted = insertCount;
+                    this.inventory.setStackInSlot(ix, stack.copyWithCount(insertLimit));
+                    totalInserted = insertLimit;
                     break;
                 }
             }
@@ -460,7 +460,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
         for (int i = 0; i < mainSlotCount && count > 0; i++) {
             ItemStack slot = inventory.getItem(i);
-            if (slot.isEmpty() || !slot.is(stack.getItem()) || slot.getCount() >= slot.getMaxStackSize()) {
+            if (slot.isEmpty() || !ItemStack.isSameItemSameComponents(slot, stack) || slot.getCount() >= slot.getMaxStackSize()) {
                 continue;
             }
 

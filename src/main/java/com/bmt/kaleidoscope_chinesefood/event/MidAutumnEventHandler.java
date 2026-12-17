@@ -34,14 +34,33 @@ import net.minecraft.world.level.saveddata.SavedData;
  * 存档里 DataVersion 恒等于当前版本，DFU 对该类型空跑、不会碰我们的键。
  */
 public class MidAutumnEventHandler {
-    private static final Map<Integer, LocalDate> MID_AUTUMN_DATES = Map.of(
-            2026, LocalDate.of(2026, 9, 25),
-            2027, LocalDate.of(2027, 9, 15),
-            2028, LocalDate.of(2028, 10, 3),
-            2029, LocalDate.of(2029, 9, 22),
-            2030, LocalDate.of(2030, 9, 12),
-            2031, LocalDate.of(2031, 10, 1),
-            2032, LocalDate.of(2032, 9, 19)
+    // 香港天文台公历与农历对照表，农历八月十五。
+    private static final Map<Integer, LocalDate> MID_AUTUMN_DATES = Map.ofEntries(
+            Map.entry(2026, LocalDate.of(2026, 9, 25)),
+            Map.entry(2027, LocalDate.of(2027, 9, 15)),
+            Map.entry(2028, LocalDate.of(2028, 10, 3)),
+            Map.entry(2029, LocalDate.of(2029, 9, 22)),
+            Map.entry(2030, LocalDate.of(2030, 9, 12)),
+            Map.entry(2031, LocalDate.of(2031, 10, 1)),
+            Map.entry(2032, LocalDate.of(2032, 9, 19)),
+            Map.entry(2033, LocalDate.of(2033, 9, 8)),
+            Map.entry(2034, LocalDate.of(2034, 9, 27)),
+            Map.entry(2035, LocalDate.of(2035, 9, 16)),
+            Map.entry(2036, LocalDate.of(2036, 10, 4)),
+            Map.entry(2037, LocalDate.of(2037, 9, 24)),
+            Map.entry(2038, LocalDate.of(2038, 9, 13)),
+            Map.entry(2039, LocalDate.of(2039, 10, 2)),
+            Map.entry(2040, LocalDate.of(2040, 9, 20)),
+            Map.entry(2041, LocalDate.of(2041, 9, 10)),
+            Map.entry(2042, LocalDate.of(2042, 9, 28)),
+            Map.entry(2043, LocalDate.of(2043, 9, 17)),
+            Map.entry(2044, LocalDate.of(2044, 10, 5)),
+            Map.entry(2045, LocalDate.of(2045, 9, 25)),
+            Map.entry(2046, LocalDate.of(2046, 9, 15)),
+            Map.entry(2047, LocalDate.of(2047, 10, 4)),
+            Map.entry(2048, LocalDate.of(2048, 9, 22)),
+            Map.entry(2049, LocalDate.of(2049, 9, 11)),
+            Map.entry(2050, LocalDate.of(2050, 9, 30))
     );
     private static final int FESTIVAL_DAYS = 3;
     private static final int GRANT_DELAY_TICKS = 60;
