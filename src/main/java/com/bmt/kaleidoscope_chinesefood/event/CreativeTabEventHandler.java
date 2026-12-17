@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.event;
 
+import com.bmt.kaleidoscope_chinesefood.init.ModCreativeModeTabs;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -49,7 +50,7 @@ public class CreativeTabEventHandler {
         }
 
         if (tabKey.location().equals(SPAWN_EGGS_TAB_ID)) {
-            entries.accept(ModItems.YELLOW_CROAKER_SPAWN_EGG);
+            ModCreativeModeTabs.acceptValid(entries, ModItems.YELLOW_CROAKER_SPAWN_EGG);
         }
     }
 

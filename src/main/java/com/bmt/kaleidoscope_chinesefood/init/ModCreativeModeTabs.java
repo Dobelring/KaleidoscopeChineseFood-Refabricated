@@ -4,7 +4,6 @@ import com.bmt.kaleidoscope_chinesefood.init.kaleidoscope_twilight.KTItems;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.FoodBiteRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.PlateRegistry;
 import com.github.ysbbbbbb.kaleidoscopecookery.init.registry.TeacupRegistry;
-import java.util.Objects;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
@@ -16,6 +15,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
+import org.slf4j.LoggerFactory;
 
 public class ModCreativeModeTabs {
     private static final ResourceKey<CreativeModeTab> KALEIDOSCOPE_SICHUAN_CUISINE_TAB_KEY = ResourceKey.create(
@@ -25,84 +27,84 @@ public class ModCreativeModeTabs {
         .icon(() -> new ItemStack(ModItems.SICHUAN_WONTON))
         .title(Component.translatable("itemGroup.kaleidoscope_chinesefood_tab"))
         .displayItems((pParameters, pOutput) -> {
-            pOutput.accept(ModItems.YELLOW_CROAKER_BUCKET);
-            pOutput.accept(ModItems.SALT_BUCKET);
-            pOutput.accept(ModItems.DIANHONG_TEA_BAG);
-            pOutput.accept(ModBlocks.SALT_BLOCK);
-            pOutput.accept(ModItems.RAW_STEAMED_RICE_ROLLS);
-            pOutput.accept(ModItems.RAW_MOONCAKE);
-            pOutput.accept(ModItems.RAW_BAMBOO_STEAMED_EGG);
-            pOutput.accept(ModItems.SALTED_EGG);
-            pOutput.accept(ModItems.CENTURY_EGG);
-            pOutput.accept(ModItems.CHINESE_SAUERKRAUT);
-            pOutput.accept(ModItems.EGGPLANT);
-            pOutput.accept(ModItems.YELLOW_CROAKER);
-            pOutput.accept(ModItems.MOONCAKE);
-            pOutput.accept(ModItems.BAMBOO_STEAMED_EGG);
-            pOutput.accept(ModItems.GOLDEN_APPLE_SKEWER);
-            pOutput.accept(ModItems.CANDIED_GOLDEN_APPLE_SKEWER);
-            pOutput.accept(ModItems.SICHUAN_WONTON);
-            pOutput.accept(ModItems.WONTON_NOODLES);
-            pOutput.accept(ModItems.YANGROU_PAOMO);
-            pOutput.accept(ModItems.SAUERKRAUT_BEEF_NOODLES);
-            pOutput.accept(ModItems.MAOCAI);
-            pOutput.accept(ModItems.SEAWEED_EGG_DROP_SOUP);
-            pOutput.accept(ModItems.TOMATO_EGG_DROP_SOUP);
-            pOutput.accept(ModItems.CENTURY_EGG_CONGEE);
-            pOutput.accept(ModItems.PUMPKIN_PORRIDGE);
-            pOutput.accept(ModItems.DOUZHI);
-            pOutput.accept(ModItems.TWICE_COOKED_PORK);
-            pOutput.accept(ModItems.TWICE_COOKED_PORK_RICE);
-            pOutput.accept(ModItems.STIR_FRIED_YELLOW_BEEF);
-            pOutput.accept(ModItems.STIR_FRIED_YELLOW_BEEF_RICE);
-            pOutput.accept(ModItems.BEEF_WITH_SCRAMBLED_EGGS);
-            pOutput.accept(ModItems.BEEF_WITH_SCRAMBLED_EGGS_RICE);
-            pOutput.accept(ModItems.STIR_FRIED_THREE_FRESH_VEGETABLES);
-            pOutput.accept(ModItems.STIR_FRIED_THREE_FRESH_VEGETABLES_RICE);
-            pOutput.accept(ModItems.BIG_PLATE_CHICKEN);
-            pOutput.accept(ModItems.BIG_PLATE_CHICKEN_NOODLES);
-            pOutput.accept(ModItems.TOMATO_EGG_NOODLES);
-            pOutput.accept(ModItems.PORK_CHILI_NOODLES);
-            pOutput.accept(ModItems.DRY_POT_POTATOES);
-            pOutput.accept(ModItems.DRY_POT_CHICKEN);
-            pOutput.accept(ModItems.DRY_POT_SPARE_RIBS);
-            pOutput.accept(ModItems.YANGZHOU_FRIED_RICE);
-            pOutput.accept(ModItems.LAMB_PILAF);
+            acceptValid(pOutput, ModItems.YELLOW_CROAKER_BUCKET);
+            acceptValid(pOutput, ModItems.SALT_BUCKET);
+            acceptValid(pOutput, ModItems.DIANHONG_TEA_BAG);
+            acceptValid(pOutput, ModBlocks.SALT_BLOCK);
+            acceptValid(pOutput, ModItems.RAW_STEAMED_RICE_ROLLS);
+            acceptValid(pOutput, ModItems.RAW_MOONCAKE);
+            acceptValid(pOutput, ModItems.RAW_BAMBOO_STEAMED_EGG);
+            acceptValid(pOutput, ModItems.SALTED_EGG);
+            acceptValid(pOutput, ModItems.CENTURY_EGG);
+            acceptValid(pOutput, ModItems.CHINESE_SAUERKRAUT);
+            acceptValid(pOutput, ModItems.EGGPLANT);
+            acceptValid(pOutput, ModItems.YELLOW_CROAKER);
+            acceptValid(pOutput, ModItems.MOONCAKE);
+            acceptValid(pOutput, ModItems.BAMBOO_STEAMED_EGG);
+            acceptValid(pOutput, ModItems.GOLDEN_APPLE_SKEWER);
+            acceptValid(pOutput, ModItems.CANDIED_GOLDEN_APPLE_SKEWER);
+            acceptValid(pOutput, ModItems.SICHUAN_WONTON);
+            acceptValid(pOutput, ModItems.WONTON_NOODLES);
+            acceptValid(pOutput, ModItems.YANGROU_PAOMO);
+            acceptValid(pOutput, ModItems.SAUERKRAUT_BEEF_NOODLES);
+            acceptValid(pOutput, ModItems.MAOCAI);
+            acceptValid(pOutput, ModItems.SEAWEED_EGG_DROP_SOUP);
+            acceptValid(pOutput, ModItems.TOMATO_EGG_DROP_SOUP);
+            acceptValid(pOutput, ModItems.CENTURY_EGG_CONGEE);
+            acceptValid(pOutput, ModItems.PUMPKIN_PORRIDGE);
+            acceptValid(pOutput, ModItems.DOUZHI);
+            acceptValid(pOutput, ModItems.TWICE_COOKED_PORK);
+            acceptValid(pOutput, ModItems.TWICE_COOKED_PORK_RICE);
+            acceptValid(pOutput, ModItems.STIR_FRIED_YELLOW_BEEF);
+            acceptValid(pOutput, ModItems.STIR_FRIED_YELLOW_BEEF_RICE);
+            acceptValid(pOutput, ModItems.BEEF_WITH_SCRAMBLED_EGGS);
+            acceptValid(pOutput, ModItems.BEEF_WITH_SCRAMBLED_EGGS_RICE);
+            acceptValid(pOutput, ModItems.STIR_FRIED_THREE_FRESH_VEGETABLES);
+            acceptValid(pOutput, ModItems.STIR_FRIED_THREE_FRESH_VEGETABLES_RICE);
+            acceptValid(pOutput, ModItems.BIG_PLATE_CHICKEN);
+            acceptValid(pOutput, ModItems.BIG_PLATE_CHICKEN_NOODLES);
+            acceptValid(pOutput, ModItems.TOMATO_EGG_NOODLES);
+            acceptValid(pOutput, ModItems.PORK_CHILI_NOODLES);
+            acceptValid(pOutput, ModItems.DRY_POT_POTATOES);
+            acceptValid(pOutput, ModItems.DRY_POT_CHICKEN);
+            acceptValid(pOutput, ModItems.DRY_POT_SPARE_RIBS);
+            acceptValid(pOutput, ModItems.YANGZHOU_FRIED_RICE);
+            acceptValid(pOutput, ModItems.LAMB_PILAF);
             FoodBiteRegistry.FOOD_DATA_MAP.forEach((resourceLocation, foodData) -> {
                 if (resourceLocation.getNamespace().equals("kaleidoscope_chinesefood")) {
                     Item item = BuiltInRegistries.ITEM.get(resourceLocation);
-                    pOutput.accept(Objects.requireNonNull(item));
+                    acceptValid(pOutput, item, resourceLocation);
                 }
             });
-            pOutput.accept(TeacupRegistry.getItem(ModTea.DIANHONG_TEA));
-            pOutput.accept(TeacupRegistry.getItem(ModTea.HK_MILK_TEA));
+            acceptValid(pOutput, TeacupRegistry.getItem(ModTea.DIANHONG_TEA), ModTea.DIANHONG_TEA);
+            acceptValid(pOutput, TeacupRegistry.getItem(ModTea.HK_MILK_TEA), ModTea.HK_MILK_TEA);
             PlateRegistry.PLATE_DATA_MAP.forEach((resourceLocation, plateData) -> {
                 if (resourceLocation.getNamespace().equals("kaleidoscope_chinesefood")) {
                     Item item = BuiltInRegistries.ITEM.get(resourceLocation);
-                    pOutput.accept(Objects.requireNonNull(item));
+                    acceptValid(pOutput, item, resourceLocation);
                 }
             });
-            pOutput.accept(ModBlocks.BOWL_STACK);
-            pOutput.accept(ModBlocks.PICKLE_JAR);
-            pOutput.accept(ModBlocks.FREEZER);
-            pOutput.accept(ModBlocks.FREEZER_GREEN);
-            pOutput.accept(ModBlocks.FREEZER_ORANGE);
-            pOutput.accept(ModBlocks.FREEZER_PINK);
-            pOutput.accept(ModBlocks.FREEZER_LIGHT_BLUE);
-            pOutput.accept(ModBlocks.FREEZER_YELLOW);
-            pOutput.accept(ModBlocks.CORN_RISTRA);
-            pOutput.accept(ModItems.EGGPLANT_SEED);
-            pOutput.accept(ModItems.MOONCAKE_MOLD);
-            pOutput.accept(ModItems.FIRECRACKER);
-            pOutput.accept(ModBlocks.FU_CHARACTER);
-            pOutput.accept(ModBlocks.COUPLET);
-            pOutput.accept(ModBlocks.HORIZONTAL_BANNER);
-            pOutput.accept(ModBlocks.KONGMING_LANTERN);
-            pOutput.accept(ModItems.STRAW_BED);
-            pOutput.accept(ModCookeryBlocks.STRIPPED_BAMBOO_EIGHT_IMMORTALS_TABLE);
-            pOutput.accept(ModCookeryBlocks.STRIPPED_BAMBOO_BENCH);
+            acceptValid(pOutput, ModBlocks.BOWL_STACK);
+            acceptValid(pOutput, ModBlocks.PICKLE_JAR);
+            acceptValid(pOutput, ModBlocks.FREEZER);
+            acceptValid(pOutput, ModBlocks.FREEZER_GREEN);
+            acceptValid(pOutput, ModBlocks.FREEZER_ORANGE);
+            acceptValid(pOutput, ModBlocks.FREEZER_PINK);
+            acceptValid(pOutput, ModBlocks.FREEZER_LIGHT_BLUE);
+            acceptValid(pOutput, ModBlocks.FREEZER_YELLOW);
+            acceptValid(pOutput, ModBlocks.CORN_RISTRA);
+            acceptValid(pOutput, ModItems.EGGPLANT_SEED);
+            acceptValid(pOutput, ModItems.MOONCAKE_MOLD);
+            acceptValid(pOutput, ModItems.FIRECRACKER);
+            acceptValid(pOutput, ModBlocks.FU_CHARACTER);
+            acceptValid(pOutput, ModBlocks.COUPLET);
+            acceptValid(pOutput, ModBlocks.HORIZONTAL_BANNER);
+            acceptValid(pOutput, ModBlocks.KONGMING_LANTERN);
+            acceptValid(pOutput, ModItems.STRAW_BED);
+            acceptValid(pOutput, ModCookeryBlocks.STRIPPED_BAMBOO_EIGHT_IMMORTALS_TABLE);
+            acceptValid(pOutput, ModCookeryBlocks.STRIPPED_BAMBOO_BENCH);
             if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
-                pOutput.accept(KTItems.FROZEN_BUN);
+                acceptValid(pOutput, KTItems.FROZEN_BUN);
             }
         })
         .build();
@@ -112,5 +114,22 @@ public class ModCreativeModeTabs {
 
     public static void registerCreativeModeTabs() {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, KALEIDOSCOPE_SICHUAN_CUISINE_TAB_KEY, KALEIDOSCOPE_SICHUAN_CUISINE_TAB);
+    }
+
+    public static void acceptValid(CreativeModeTab.Output output, ItemLike source) {
+        acceptValid(output, source, source);
+    }
+
+    private static void acceptValid(CreativeModeTab.Output output, ItemLike source, Object id) {
+        Item item = source == null ? null : source.asItem();
+        ItemStack stack = item == null ? ItemStack.EMPTY : new ItemStack(item);
+        if (stack.isEmpty() || stack.getCount() != 1) {
+            if (id instanceof Block block) {
+                id = BuiltInRegistries.BLOCK.getKey(block);
+            }
+            LoggerFactory.getLogger(ModCreativeModeTabs.class).warn("Skipping invalid creative tab entry: {}", id);
+            return;
+        }
+        output.accept(stack);
     }
 }
