@@ -57,8 +57,9 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_version}"
 
-	// Optional compat integrations (compileOnly - not bundled)
-	compileOnly("mezz.jei:jei-${project.jei_minecraft_version}-fabric:${project.jei_version}")
+	// Optional compat integrations
+	implementation("mezz.jei:jei-${project.jei_minecraft_version}-fabric:${project.jei_version}")
+	runtimeOnly "maven.modrinth:7tEfOcA7:eIOqHf2u" // MezzConfig 0.7.5
 	compileOnly "maven.modrinth:jade:${project.jade_version}"
 	compileOnly("maven.modrinth:rrv:${project.rrv_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
