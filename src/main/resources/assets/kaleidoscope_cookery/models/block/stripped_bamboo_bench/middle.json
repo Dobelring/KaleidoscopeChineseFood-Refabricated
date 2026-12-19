@@ -7,7 +7,7 @@
   ],
   "textures": {
     "0": "kaleidoscope_cookery:block/stripped_bamboo_eight_immortals_table",
-    "particle": "kaleidoscope_cookery:block/stripped_bamboo_eight_immortals_table"
+    "particle": "minecraft:block/stripped_bamboo_block"
   },
   "elements": [
     {
