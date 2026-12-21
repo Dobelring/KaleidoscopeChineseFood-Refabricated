@@ -12,7 +12,7 @@
 ## Overview
 ![Minecraft](https://img.shields.io/badge/Minecraft-Java%20Edition-brightgreen)
 ![Fabric](https://img.shields.io/badge/Fabric-1.20.1%20%7C%201.21.1%20%7C%201.21.11%20%7C%2026.x-orange)
-![License](https://img.shields.io/badge/License-MIT_+_CC_BY--NC--ND_4.0-lightgrey)
+[![License](https://img.shields.io/badge/License-ARR-lightgrey)](LICENSE)
 
 This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Cookery".
 
@@ -43,7 +43,7 @@ Forge Config API Port from the Fuzs maven, Jade / EMI from the Modrinth maven.
 The artifact is produced in `build/libs/`.
 
 ## License
-This project is a **Fabric port** of the original Kaleidoscope Chinese Food (森罗物语：国味), which is licensed under **MIT + CC BY-NC-ND 4.0**. Code is licensed under **MIT**, assets under **CC BY-NC-ND 4.0** — see [LICENSE-CODE](LICENSE-CODE) and [LICENSE-ASSETS](LICENSE-ASSETS).
+This project is a **Fabric port** of the original Kaleidoscope Chinese Food (森罗物语：国味). All rights reserved (ARR) for both source code and assets. See [LICENSE](LICENSE).
 
 ## Permission form the author
 <img width="837" height="307" alt="d0932e68-9eae-4895-9ad9-696ac16d4eaf" src="https://github.com/user-attachments/assets/28f601af-c46e-417d-a903-cc3f54a4b6b0" />
