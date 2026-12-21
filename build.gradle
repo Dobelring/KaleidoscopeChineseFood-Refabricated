@@ -59,7 +59,7 @@ dependencies {
 
 	// Optional compat integrations
 	implementation("mezz.jei:jei-${project.jei_minecraft_version}-fabric:${project.jei_version}")
-	runtimeOnly "maven.modrinth:7tEfOcA7:eIOqHf2u" // MezzConfig 0.7.5
+	runtimeOnly "maven.modrinth:7tEfOcA7:KqcEYBc0" // MezzConfig 0.7.6
 	compileOnly "maven.modrinth:jade:${project.jade_version}"
 	compileOnly("maven.modrinth:rrv:${project.rrv_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
