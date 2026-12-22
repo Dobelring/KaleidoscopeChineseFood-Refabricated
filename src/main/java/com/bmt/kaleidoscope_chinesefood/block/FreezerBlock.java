@@ -70,7 +70,7 @@ public class FreezerBlock extends BaseEntityBlock {
       BlockPos pos = context.getClickedPos();
       Level level = context.getLevel();
       BlockPos abovePos = pos.above();
-      return !level.getBlockState(abovePos).canBeReplaced(context)
+      return level.isOutsideBuildHeight(abovePos) || !level.getBlockState(abovePos).canBeReplaced(context)
          ? null
          : (BlockState)((BlockState)this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite())).setValue(TOP, false);
    }
@@ -79,7 +79,9 @@ public class FreezerBlock extends BaseEntityBlock {
       super.setPlacedBy(level, pos, state, placer, stack);
       BlockPos abovePos = pos.above();
       BlockState aboveState = (BlockState)state.setValue(TOP, true);
-      level.setBlock(abovePos, aboveState, 3);
+      if (!level.setBlock(abovePos, aboveState, 3) && !level.getBlockState(abovePos).equals(aboveState)) {
+         level.destroyBlock(pos, placer == null || !placer.hasInfiniteMaterials());
+      }
    }
 
       @NotNull
@@ -99,7 +101,8 @@ public class FreezerBlock extends BaseEntityBlock {
    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
       super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
       BlockPos otherPos = state.getValue(TOP) ? pos.below() : pos.above();
-      if (level.getBlockState(otherPos).getBlock() instanceof FreezerBlock) {
+      BlockState other = level.getBlockState(otherPos);
+      if (other.is(this) && other.getValue(TOP) != state.getValue(TOP) && other.getValue(FACING) == state.getValue(FACING)) {
          level.destroyBlock(otherPos, false);
       }
    }
@@ -157,11 +160,12 @@ public class FreezerBlock extends BaseEntityBlock {
    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
       if (!(Boolean)state.getValue(TOP)) {
          BlockPos abovePos = pos.above();
-         return level.getBlockState(abovePos).canBeReplaced();
+         BlockState above = level.getBlockState(abovePos);
+         return !level.isOutsideBuildHeight(abovePos) && (above.canBeReplaced() || (above.is(this) && above.getValue(TOP)));
       } else {
          BlockPos belowPos = pos.below();
          BlockState belowState = level.getBlockState(belowPos);
-         return belowState.getBlock() instanceof FreezerBlock && !(Boolean)belowState.getValue(TOP);
+         return belowState.is(this) && !(Boolean)belowState.getValue(TOP);
       }
    }
 }

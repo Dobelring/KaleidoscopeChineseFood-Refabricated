@@ -1,30 +1,31 @@
 package com.bmt.kaleidoscope_chinesefood.block.entity;
 
-import com.bmt.kaleidoscope_chinesefood.api.blockentity.IPickleJar;
-import com.bmt.kaleidoscope_chinesefood.block.PickleJarBlock;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarInput;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe;
-import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
-import com.bmt.kaleidoscope_chinesefood.util.SimpleItemHandler;
 import java.util.Optional;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.minecraft.world.Containers;
+import com.bmt.kaleidoscope_chinesefood.api.blockentity.IPickleJar;
+import com.bmt.kaleidoscope_chinesefood.block.PickleJarBlock;
+import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
+import com.bmt.kaleidoscope_chinesefood.util.SimpleItemHandler;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 
 public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Container {
@@ -39,20 +40,6 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         @Override
         protected void onContentsChanged(int slot) {
             PickleJarBlockEntity.this.setChanged();
-            if (PickleJarBlockEntity.this.level instanceof ServerLevel serverLevel) {
-                BlockPos pos = PickleJarBlockEntity.this.worldPosition;
-                BlockState state = PickleJarBlockEntity.this.getBlockState();
-                PickleJarBlockEntity.this.level.sendBlockUpdated(pos, state, state, 3);
-                // 向附近玩家显式推送 BE 数据包，确保腌菜罐内容物渲染立即刷新
-                ClientboundBlockEntityDataPacket packet =
-                        ClientboundBlockEntityDataPacket.create(PickleJarBlockEntity.this);
-                for (ServerPlayer player : serverLevel.players()) {
-                    if (player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()) < 64.0 * 64.0) {
-                        player.connection.send(packet);
-                    }
-                }
-                PickleJarBlockEntity.this.checkForValidRecipeAndTryStartFermenting();
-            }
         }
 
         @Override
@@ -67,93 +54,30 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         }
 
         @Override
-        @NotNull
-        public ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-            BlockState state = PickleJarBlockEntity.this.getBlockState();
-            if (state.getValue(PickleJarBlock.FERMENTING)) {
-                return stack;
-            } else if (stack.isEmpty()) {
-                return stack;
-            } else {
-                ItemStack targetSlot = this.getStackInSlot(slot);
-                if (!targetSlot.isEmpty()) {
-                    if (targetSlot.getItem() == stack.getItem() && targetSlot.getCount() < 4) {
-                        int canAdd = 4 - targetSlot.getCount();
-                        int addCount = Math.min(stack.getCount(), canAdd);
-                        ItemStack remaining = stack.copy();
-                        if (addCount > 0) {
-                            if (!simulate) {
-                                targetSlot.grow(addCount);
-                                this.setStackInSlot(slot, targetSlot);
-                            }
-
-                            remaining.shrink(addCount);
-                        }
-
-                        return remaining;
-                    } else {
-                        return stack;
-                    }
-                } else {
-                    ItemStack remaining = stack.copy();
-
-                    for (int i = 0; i < 4; i++) {
-                        ItemStack existing = this.getStackInSlot(i);
-                        if (!existing.isEmpty() && existing.getItem() == remaining.getItem() && existing.getCount() < 4) {
-                            int canAdd = 4 - existing.getCount();
-                            int addCount = Math.min(remaining.getCount(), canAdd);
-                            if (addCount > 0) {
-                                if (!simulate) {
-                                    existing.grow(addCount);
-                                    this.setStackInSlot(i, existing);
-                                }
-
-                                remaining.shrink(addCount);
-                                if (remaining.isEmpty()) {
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    if (!remaining.isEmpty()) {
-                        int insertCount = Math.min(remaining.getCount(), 4);
-                        if (!simulate) {
-                            this.setStackInSlot(slot, remaining.copyWithCount(insertCount));
-                        }
-
-                        remaining.shrink(insertCount);
-                    }
-
-                    return remaining;
-                }
-            }
-        }
-
-        @Override
-        @NotNull
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            BlockState state = PickleJarBlockEntity.this.getBlockState();
-            if (state.getValue(PickleJarBlock.FERMENTING)) {
-                return ItemStack.EMPTY;
-            } else {
-                ItemStack stack = this.getStackInSlot(slot);
-                if (stack.isEmpty()) {
-                    return ItemStack.EMPTY;
-                } else {
-                    int extractAmount = Math.min(amount, stack.getCount());
-                    ItemStack extractStack = stack.copyWithCount(extractAmount);
-                    if (!simulate) {
-                        ItemStack remaining = stack.copy();
-                        remaining.shrink(extractAmount);
-                        this.setStackInSlot(slot, remaining);
-                    }
-
-                    return extractStack;
-                }
-            }
+            return locked() ? ItemStack.EMPTY : super.extractItem(slot, amount, simulate);
         }
     };
+    private final Storage<ItemVariant> storage = inventory.createStorage();
+
+    public Storage<ItemVariant> getItemStorage() {
+        return storage;
+    }
+
+    private boolean locked() {
+        return getBlockState().getValue(PickleJarBlock.FERMENTING);
+    }
+
+    // 原版漏斗合并堆叠时仅调用 setChanged。等整次转移提交后再启动发酵。
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level instanceof ServerLevel && !isRemoved()) {
+            pendingRecipeCheck = true;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
     private int progress = 0;
     private int maxProgress = 0;
 
@@ -175,6 +99,14 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         if (!level.isClientSide()) {
             if (be.pendingRecipeCheck) {
                 be.pendingRecipeCheck = false;
+                for (int slot = 0; slot < TOTAL_SLOTS; slot++) {
+                    ItemStack stack = be.getItem(slot);
+                    int excess = stack.getCount() - be.getMaxStackSize(stack);
+                    if (excess > 0) {
+                        Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack.split(excess));
+                        be.setChanged();
+                    }
+                }
                 be.checkForValidRecipeAndTryStartFermenting();
             }
             if (!state.getValue(PickleJarBlock.OPEN) && state.getValue(PickleJarBlock.FERMENTING)) {
@@ -243,6 +175,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
     @Override
     public boolean tryStartFermenting(Level level) {
+        this.checkForValidRecipe();
         return this.hasValidRecipe
                 ? this.getCurrentRecipe()
                         .map(recipe -> {
@@ -272,7 +205,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
             int remaining = totalOutput;
 
             for (int slot = 0; remaining > 0 && slot < 4; slot++) {
-                int count = Math.min(remaining, 4);
+                int count = Math.min(remaining, Math.min(SLOT_LIMIT, baseResult.getMaxStackSize()));
                 this.inventory.setStackInSlot(slot, baseResult.copyWithCount(count));
                 remaining -= count;
             }
@@ -293,52 +226,38 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
     @Override
     public void insertItem(ItemStack stack, Player player) {
-        if (!stack.isEmpty()) {
-            ItemStack remaining = stack.copy();
-            int totalInserted = 0;
-
-            for (int i = 0; i < 4 && totalInserted < 4; i++) {
-                ItemStack existing = this.inventory.getStackInSlot(i);
-                if (!existing.isEmpty() && existing.getItem() == stack.getItem() && existing.getCount() < 4) {
-                    int canAdd = 4 - existing.getCount();
-                    int addCount = Math.min(Math.min(stack.getCount(), 4 - totalInserted), canAdd);
-                    if (addCount > 0) {
-                        existing.grow(addCount);
-                        this.inventory.setStackInSlot(i, existing);
-                        totalInserted += addCount;
-                    }
-                }
+        if (stack.isEmpty() || locked()) {
+            return;
+        }
+        int budget = Math.min(stack.getCount(), SLOT_LIMIT);
+        ItemStack remaining = stack.copyWithCount(budget);
+        int empty = -1;
+        for (int slot = 0; slot < TOTAL_SLOTS && !remaining.isEmpty(); slot++) {
+            if (!getItem(slot).isEmpty()) {
+                remaining = inventory.insertItem(slot, remaining, false);
+            } else if (empty == -1) {
+                empty = slot;
             }
-
-            if (totalInserted > 0) {
-                if (!player.isCreative()) {
-                    stack.shrink(totalInserted);
-                }
-            } else {
-                for (int ix = 0; ix < 4; ix++) {
-                    if (this.inventory.getStackInSlot(ix).isEmpty()) {
-                        int insertCount = Math.min(stack.getCount(), 4);
-                        this.inventory.setStackInSlot(ix, stack.copyWithCount(insertCount));
-                        if (!player.isCreative()) {
-                            stack.shrink(insertCount);
-                        }
-
-                        return;
-                    }
-                }
-            }
+        }
+        if (remaining.getCount() == budget && empty >= 0) {
+            remaining = inventory.insertItem(empty, remaining, false);
+        }
+        if (!player.isCreative()) {
+            stack.shrink(budget - remaining.getCount());
         }
     }
 
     @Override
     public void extractItem(Player player) {
-        for (int i = 3; i >= 0; i--) {
-            ItemStack stack = this.inventory.getStackInSlot(i);
+        if (locked()) {
+            return;
+        }
+        for (int slot = TOTAL_SLOTS - 1; slot >= 0; slot--) {
+            ItemStack stack = getItem(slot);
             if (!stack.isEmpty()) {
-                int extractCount = stack.getCount();
-                ItemStack giveStack = stack.copyWithCount(extractCount);
-                player.addItem(giveStack);
-                this.inventory.setStackInSlot(i, ItemStack.EMPTY);
+                ItemStack remainder = stack.copy();
+                player.addItem(remainder);
+                inventory.setStackInSlot(slot, remainder);
                 return;
             }
         }
@@ -389,24 +308,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         this.inventory.deserializeNBT(input.childOrEmpty("Inventory"));
         this.progress = input.getIntOr("Progress", 0);
         this.maxProgress = input.getIntOr("MaxProgress", 0);
-        if (this.level != null && !this.level.isClientSide()) {
-            this.checkForValidRecipe();
-        }
-    }
-
-    @Override
-    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-        super.preRemoveSideEffects(pos, state);
-        // 容器内容掉落迁移到 BlockEntity.preRemoveSideEffects
-        if (this.level != null && !this.level.isClientSide()) {
-            for (int i = 0; i < 4; i++) {
-                ItemStack stack = this.inventory.getStackInSlot(i);
-                if (!stack.isEmpty()) {
-                    net.minecraft.world.Containers.dropItemStack(this.level, pos.getX(), pos.getY(), pos.getZ(), stack);
-                }
-            }
-            this.level.updateNeighbourForOutputSignal(pos, state.getBlock());
-        }
+        this.pendingRecipeCheck = true;
     }
 
     public void setProgress(int progress) {
@@ -438,17 +340,34 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
 
     @Override
     public @NotNull ItemStack removeItem(int slot, int amount) {
-        return this.inventory.removeItem(slot, amount);
+        return inventory.extractItem(slot, amount, false);
     }
 
     @Override
     public @NotNull ItemStack removeItemNoUpdate(int slot) {
-        return this.inventory.removeItemNoUpdate(slot);
+        return locked() ? ItemStack.EMPTY : inventory.removeItemNoUpdate(slot);
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return SLOT_LIMIT;
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return !locked() && getItem(slot).getCount() + stack.getCount() <= getMaxStackSize(stack);
+    }
+
+    @Override
+    public boolean canTakeItem(Container target, int slot, ItemStack stack) {
+        return !locked();
     }
 
     @Override
     public void setItem(int slot, @NotNull ItemStack stack) {
-        this.inventory.setItem(slot, stack);
+        if (!locked() && stack.getCount() <= getMaxStackSize(stack)) {
+            inventory.setItem(slot, stack);
+        }
     }
 
     @Override

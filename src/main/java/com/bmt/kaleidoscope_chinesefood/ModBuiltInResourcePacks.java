@@ -17,7 +17,7 @@ public class ModBuiltInResourcePacks {
         if (!oldFridge) {
             KaleidoscopeChineseFood.LOGGER.warn("Built-in resource pack old_fridge failed to register");
         }
-        if (ModConfig.enableCustomPacks) {
+        if (ModConfig.ENABLE_CUSTOM_PACKS.get()) {
             // fabric-api 会在 id 之后自动拼 resourcepacks/ 前缀，id 只能填目录名
             boolean fuzzy = ResourceManagerHelper.registerBuiltinResourcePack(
                     KaleidoscopeChineseFood.id("fuzzy_cooking_recipes"),

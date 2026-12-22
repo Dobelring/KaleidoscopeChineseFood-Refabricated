@@ -6,7 +6,6 @@ import com.github.ysbbbbbb.kaleidoscopecookery.config.ClientConfig;
 import com.google.common.collect.Lists;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,7 +38,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 /**
  * 1.21.11 版本的碗装食物方块物品，行为对齐 cookery 的 BowlFoodBlockItem，
@@ -47,15 +45,16 @@ import org.jetbrains.annotations.Nullable;
  */
 public class KCFBowlFoodBlockItem extends BlockItem {
     private final List<MobEffectInstance> effectInstances = Lists.newArrayList();
-    private final Optional<ItemStack> usingConvertsTo;
+    private final ItemLike usingConvertsTo;
 
     public KCFBowlFoodBlockItem(Block block, FoodProperties properties, Consumable consumable,
-                                @Nullable ItemLike usingConvertsTo, String name) {
+                                ItemLike usingConvertsTo, String name) {
         super(block, new Item.Properties().stacksTo(16).useBlockDescriptionPrefix()
                 .food(properties, consumable)
+                .usingConvertsTo(usingConvertsTo.asItem())
                 .setId(ResourceKey.create(net.minecraft.core.registries.Registries.ITEM,
                         KaleidoscopeChineseFood.id(name))));
-        this.usingConvertsTo = usingConvertsTo == null ? Optional.empty() : Optional.of(new ItemStack(usingConvertsTo));
+        this.usingConvertsTo = usingConvertsTo;
         consumable.onConsumeEffects().forEach(effect -> {
             if (effect instanceof ApplyStatusEffectsConsumeEffect(List<MobEffectInstance> effects, float probability)) {
                 effectInstances.addAll(effects);
@@ -65,7 +64,8 @@ public class KCFBowlFoodBlockItem extends BlockItem {
 
     @Override
     public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity entity) {
-        if (level instanceof ServerLevel serverLevel && this.getBlock() instanceof FoodBiteBlock foodBiteBlock) {
+        if (level instanceof ServerLevel serverLevel && !entity.hasInfiniteMaterials()
+                && this.getBlock() instanceof FoodBiteBlock foodBiteBlock) {
             LootParams.Builder builder = new LootParams.Builder(serverLevel)
                     .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(entity.blockPosition()))
                     .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
@@ -78,7 +78,7 @@ public class KCFBowlFoodBlockItem extends BlockItem {
                     return;
                 }
                 // 需要剔除 usingConvertsTo，因为已经给过了
-                if (this.usingConvertsTo.isPresent() && ItemStack.isSameItem(drop, this.usingConvertsTo.get())) {
+                if (drop.is(usingConvertsTo.asItem())) {
                     return;
                 }
                 if (entity instanceof Player player) {
@@ -108,6 +108,11 @@ public class KCFBowlFoodBlockItem extends BlockItem {
     public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext tooltip,
                                 @NotNull TooltipDisplay tooltipDisplay, @NotNull Consumer<Component> consumer,
                                 @NotNull TooltipFlag tooltipFlag) {
+        appendFoodTooltip(stack, tooltip, consumer, effectInstances);
+    }
+
+    static void appendFoodTooltip(ItemStack stack, TooltipContext tooltip, Consumer<Component> consumer,
+                                  List<MobEffectInstance> effectInstances) {
         Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String key = "tooltip.%s.%s.maxim".formatted(id.getNamespace(), id.getPath());
         MutableComponent full = Component.translatable(key).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
@@ -120,9 +125,9 @@ public class KCFBowlFoodBlockItem extends BlockItem {
                 consumer.accept(CommonComponents.EMPTY);
             }
         }
-        if (!this.effectInstances.isEmpty() && ClientConfig.SHOW_FOOD_EFFECT_TOOLTIPS.get()) {
+        if (!effectInstances.isEmpty() && ClientConfig.SHOW_FOOD_EFFECT_TOOLTIPS.get()) {
             consumer.accept(CommonComponents.space());
-            PotionContents.addPotionTooltip(this.effectInstances, consumer, 1.0F, tooltip.tickRate());
+            PotionContents.addPotionTooltip(effectInstances, consumer, 1.0F, tooltip.tickRate());
         }
     }
 }

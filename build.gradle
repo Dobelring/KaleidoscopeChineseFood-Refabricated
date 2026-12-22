@@ -8,6 +8,10 @@ group = project.maven_group
 
 repositories {
     maven {
+        url = "https://cursemaven.com"
+        content { includeGroup "curse.maven" }
+    }
+    maven {
         url = "https://maven.shedaniel.me"
         content {
             includeGroup "me.shedaniel"
@@ -37,6 +41,7 @@ repositories {
 }
 
 dependencies {
+    modCompileOnly("curse.maven:create-fly-1346281:7658527") { transitive = false }
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
     modCompileOnly("maven.modrinth:architectury-api:19.0.1+fabric") { transitive = false }
     compileOnly("me.shedaniel.cloth:basic-math:0.6.1") { transitive = false }

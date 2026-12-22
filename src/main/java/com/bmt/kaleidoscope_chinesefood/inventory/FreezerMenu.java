@@ -7,7 +7,6 @@ import com.bmt.kaleidoscope_chinesefood.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -30,25 +29,8 @@ public class FreezerMenu extends AbstractContainerMenu {
       this.container = container;
       this.isTop = container.getContainerSize() == 36;
       container.startOpen(playerInv.player);
-      // 在菜单构造器中处理开门声音和方块状态
-      if (container instanceof FreezerBlockEntity be) {
-         Level beLevel = be.getLevel();
-         if (beLevel != null && !beLevel.isClientSide()) {
-            BlockPos bePos = be.getBlockPos();
-            BlockState state = beLevel.getBlockState(bePos);
-            boolean isTop = state.getValue(FreezerBlock.TOP);
-            if (isTop) {
-               beLevel.setBlock(bePos, state.setValue(FreezerBlock.UPPER_OPEN, true), 3);
-            } else {
-               beLevel.setBlock(bePos, state.setValue(FreezerBlock.LOWER_OPEN, true), 3);
-               BlockPos upperPos = bePos.above();
-               BlockState upperState = beLevel.getBlockState(upperPos);
-               if (upperState.getBlock() instanceof FreezerBlock && upperState.getValue(FreezerBlock.TOP)) {
-                  beLevel.setBlock(upperPos, upperState.setValue(FreezerBlock.LOWER_OPEN, true), 3);
-               }
-            }
-            beLevel.playSound(null, bePos, ModSounds.FREEZER_OPEN, SoundSource.BLOCKS, 0.5F, 1.0F);
-         }
+      if (container instanceof FreezerBlockEntity freezer && freezer.addOpenMenu(this)) {
+         setDoor(freezer, true);
       }
       this.addSlots(playerInv);
       int size = container.getContainerSize();
@@ -128,26 +110,30 @@ public class FreezerMenu extends AbstractContainerMenu {
    public void removed(@NotNull Player pPlayer) {
       super.removed(pPlayer);
       this.container.stopOpen(pPlayer);
-      if (this.container instanceof FreezerBlockEntity be) {
-         be.removeOpenMenu(this);
-         Level beLevel = be.getLevel();
-         if (beLevel != null && !beLevel.isClientSide()) {
-            BlockPos bePos = be.getBlockPos();
-            BlockState state = beLevel.getBlockState(bePos);
-            boolean isTop = state.getValue(FreezerBlock.TOP);
-            if (isTop) {
-               beLevel.setBlock(bePos, state.setValue(FreezerBlock.UPPER_OPEN, false), 3);
-            } else {
-               beLevel.setBlock(bePos, state.setValue(FreezerBlock.LOWER_OPEN, false), 3);
-               BlockPos upperPos = bePos.above();
-               BlockState upperState = beLevel.getBlockState(upperPos);
-               if (upperState.getBlock() instanceof FreezerBlock && upperState.getValue(FreezerBlock.TOP)) {
-                  beLevel.setBlock(upperPos, upperState.setValue(FreezerBlock.LOWER_OPEN, false), 3);
-               }
-            }
-            beLevel.playSound(null, bePos, ModSounds.FREEZER_CLOSE, SoundSource.BLOCKS, 0.5F, 1.0F);
+      if (container instanceof FreezerBlockEntity freezer && freezer.removeOpenMenu(this)) {
+         setDoor(freezer, false);
+      }
+   }
+
+   private void setDoor(FreezerBlockEntity freezer, boolean open) {
+      Level level = freezer.getLevel();
+      BlockPos pos = freezer.getBlockPos();
+      if (level == null || level.isClientSide() || freezer.isRemoved() || level.getBlockEntity(pos) != freezer) {
+         return;
+      }
+      BlockState state = level.getBlockState(pos);
+      if (!(state.getBlock() instanceof FreezerBlock) || state.getValue(FreezerBlock.TOP) != isTop) {
+         return;
+      }
+      level.setBlock(pos, state.setValue(isTop ? FreezerBlock.UPPER_OPEN : FreezerBlock.LOWER_OPEN, open), 3);
+      if (!isTop) {
+         BlockState upper = level.getBlockState(pos.above());
+         if (upper.is(state.getBlock()) && upper.getValue(FreezerBlock.TOP)) {
+            level.setBlock(pos.above(), upper.setValue(FreezerBlock.LOWER_OPEN, open), 3);
          }
       }
+      level.playSound(null, pos, open ? ModSounds.FREEZER_OPEN : ModSounds.FREEZER_CLOSE,
+              SoundSource.BLOCKS, 0.5F, 1.0F);
    }
 
    public Container getContainer() {

@@ -23,11 +23,11 @@ public class ModRRVPlugin implements ReliableRecipeViewerPlugin {
     public void onIntegrationInitialize() {
         ItemView.addServerRecipeProvider(list -> {
             ServerRecipeManager.INSTANCE.getRecipesForType(ModRecipes.PICKLE_JAR_TYPE)
-                    .forEach(r -> list.add(new PickleJarServerRecipe(r.getIngredients(), r.getOutput())));
+                    .forEach(r -> list.add(new PickleJarServerRecipe(r.getIngredients(), r.getOutput(), r.getFermentTime())));
             ServerRecipeManager.INSTANCE.getRecipesForType(ModRecipes.FREEZING_TYPE)
-                    .forEach(r -> list.add(new FreezingServerRecipe(r.getIngredients().getFirst(), r.getOutput())));
+                    .forEach(r -> list.add(new FreezingServerRecipe(r.getIngredients().getFirst(), r.getOutput(), r.calculateProcessingTime(1))));
             ServerRecipeManager.INSTANCE.getRecipesForType(ModRecipes.REFRIGERATING_TYPE)
-                    .forEach(r -> list.add(new RefrigeratingServerRecipe(r.getIngredients().getFirst(), r.getOutput())));
+                    .forEach(r -> list.add(new RefrigeratingServerRecipe(r.getIngredients().getFirst(), r.getOutput(), r.calculateProcessingTime(1))));
             list.add(MooncakeMoldServerRecipe.virtual());
         });
 

@@ -1,8 +1,12 @@
 package com.bmt.kaleidoscope_chinesefood.util;
 
-import net.minecraft.core.HolderLookup;
+import java.util.ArrayList;
+import java.util.List;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
@@ -102,7 +106,7 @@ public class SimpleItemHandler implements Container {
             return stack;
         }
         ItemStack existing = this.stacks.get(slot);
-        int limit = this.getSlotLimit(slot);
+        int limit = Math.min(this.getSlotLimit(slot), stack.getMaxStackSize());
         if (!existing.isEmpty()) {
             if (!ItemStack.isSameItemSameComponents(existing, stack)) {
                 return stack;
@@ -161,17 +165,66 @@ public class SimpleItemHandler implements Container {
     protected void onContentsChanged(int slot) {
     }
 
+    public Storage<ItemVariant> createStorage() {
+        List<SingleStackStorage> slots = new ArrayList<>(this.size);
+        for (int slot = 0; slot < this.size; slot++) {
+            slots.add(new TransferSlot(slot));
+        }
+        return new CombinedSlottedStorage<>(slots);
+    }
+
+    private final class TransferSlot extends SingleStackStorage {
+        private final int slot;
+
+        TransferSlot(int slot) {
+            this.slot = slot;
+        }
+
+        @Override
+        protected ItemStack getStack() {
+            return SimpleItemHandler.this.getItem(this.slot);
+        }
+
+        @Override
+        protected void setStack(ItemStack stack) {
+            SimpleItemHandler.this.stacks.set(this.slot, stack);
+        }
+
+        @Override
+        protected void onFinalCommit() {
+            SimpleItemHandler.this.onContentsChanged(this.slot);
+        }
+
+        @Override
+        protected int getCapacity(ItemVariant variant) {
+            int limit = SimpleItemHandler.this.getSlotLimit(this.slot);
+            return variant.isBlank() ? limit : Math.min(limit, variant.toStack().getMaxStackSize());
+        }
+
+        @Override
+        protected boolean canInsert(ItemVariant variant) {
+            return SimpleItemHandler.this.isItemValid(this.slot, variant.toStack());
+        }
+
+        @Override
+        protected boolean canExtract(ItemVariant variant) {
+            return !SimpleItemHandler.this.extractItem(this.slot, 1, true).isEmpty();
+        }
+    }
+
     // ----- NBT -----
-    // 采用密集格式序列化：每个槽位都写条目，加载前先全量清空，旧存档兼容。
+    // 只写入非空槽，读取时也接受旧版的空条目。
     public void serializeNBT(net.minecraft.world.level.storage.ValueOutput output) {
         net.minecraft.world.level.storage.ValueOutput.ValueOutputList items = output.childrenList("Items");
         for (int i = 0; i < this.size; i++) {
             ItemStack stack = this.stacks.get(i);
+            // 空槽不落条目：只有 Slot 的条目在读取侧会让 ItemStack 解码报错刷屏
+            if (stack.isEmpty()) {
+                continue;
+            }
             net.minecraft.world.level.storage.ValueOutput entry = items.addChild();
             entry.putByte("Slot", (byte) i);
-            if (!stack.isEmpty()) {
-                entry.store(ItemStack.MAP_CODEC, stack);
-            }
+            entry.store(ItemStack.MAP_CODEC, stack);
         }
     }
 
@@ -180,6 +233,10 @@ public class SimpleItemHandler implements Container {
             this.stacks.set(i, ItemStack.EMPTY);
         }
         for (net.minecraft.world.level.storage.ValueInput entry : input.childrenListOrEmpty("Items")) {
+            // 兼容旧存档里"只有 Slot 的空槽条目"，跳过以免 ItemStack 解码报错刷屏
+            if (entry.getStringOr("id", "").isEmpty()) {
+                continue;
+            }
             int slot = entry.getByteOr("Slot", (byte) 0) & 255;
             if (slot < this.size) {
                 this.stacks.set(slot, entry.read(ItemStack.MAP_CODEC).orElse(ItemStack.EMPTY));

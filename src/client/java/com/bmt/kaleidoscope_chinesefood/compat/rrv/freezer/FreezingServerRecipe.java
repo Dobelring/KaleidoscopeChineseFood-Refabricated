@@ -13,18 +13,24 @@ import org.jspecify.annotations.Nullable;
 public class FreezingServerRecipe implements ReliableServerRecipe {
     public static final ReliableServerRecipeType<FreezingServerRecipe> TYPE = ReliableServerRecipeType.register(
             Identifier.fromNamespaceAndPath(KaleidoscopeChineseFood.MODID, "freezing"),
-            () -> new FreezingServerRecipe(null, null)
+            () -> new FreezingServerRecipe(null, null, 0)
     );
     private Ingredient ingredient;
     private ItemStack result;
+    private int duration;
 
-    public FreezingServerRecipe(@Nullable Ingredient ingredient, @Nullable ItemStack result) {
+    public FreezingServerRecipe(@Nullable Ingredient ingredient, @Nullable ItemStack result, int duration) {
         this.ingredient = ingredient;
         this.result = result;
+        this.duration = duration;
     }
 
     public Ingredient getIngredient() {
         return this.ingredient;
+    }
+
+    public int getDuration() {
+        return duration;
     }
 
     public ItemStack getResult() {
@@ -34,12 +40,14 @@ public class FreezingServerRecipe implements ReliableServerRecipe {
     @Override
     public void writeToTag(CompoundTag tag) {
         tag.put("ingredient", TagUtil.writeIngredient(this.ingredient));
+        tag.putInt("duration", duration);
         tag.put("result", TagUtil.encodeItemStackOnServer(this.result));
     }
 
     @Override
     public void loadFromTag(CompoundTag tag) {
         this.ingredient = TagUtil.readIngredient(tag.getCompound("ingredient").orElseGet(CompoundTag::new));
+        this.duration = tag.getIntOr("duration", 0);
         this.result = TagUtil.decodeItemStackOnServer(tag.getCompound("result").orElseGet(CompoundTag::new));
     }
 

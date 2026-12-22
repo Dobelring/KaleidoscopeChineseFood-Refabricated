@@ -1,9 +1,9 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "kaleidoscope_chinesefood:rice_bowl",
   "category": "misc",
   "ingredients": [
     "kaleidoscope_chinesefood:beef_with_scrambled_eggs",
-    "kaleidoscope_cookery:rice"
+    "#c:foods/cooked_rice"
   ],
   "result": {
     "id": "kaleidoscope_chinesefood:beef_with_scrambled_eggs_rice"

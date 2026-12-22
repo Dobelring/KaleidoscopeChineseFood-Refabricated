@@ -84,13 +84,14 @@ public class PickleJarBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
          } else if ((Boolean)state.getValue(OPEN)) {
             ItemStack held = player.getMainHandItem();
-            if (held.isEmpty()) {
+            boolean extracting = held.isEmpty();
+            if (extracting) {
                jar.extractItem(player);
             } else {
                jar.insertItem(held, player);
             }
 
-            level.playSound(null, pos, held.isEmpty() ? SoundEvents.ITEM_FRAME_REMOVE_ITEM : SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 1.1F);
+            level.playSound(null, pos, extracting ? SoundEvents.ITEM_FRAME_REMOVE_ITEM : SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 0.8F, 1.1F);
             return InteractionResult.CONSUME;
          } else {
             return InteractionResult.PASS;

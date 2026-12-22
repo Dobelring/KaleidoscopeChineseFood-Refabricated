@@ -1,21 +1,17 @@
 package com.bmt.kaleidoscope_chinesefood.block.entity;
 
+import com.bmt.kaleidoscope_chinesefood.crafting.BaseProcessingRecipe;
 import com.bmt.kaleidoscope_chinesefood.block.FreezerBlock;
 import com.bmt.kaleidoscope_chinesefood.crafting.FreezerInput;
-import com.bmt.kaleidoscope_chinesefood.crafting.FreezingRecipe;
-import com.bmt.kaleidoscope_chinesefood.crafting.RefrigeratingRecipe;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
 import com.bmt.kaleidoscope_chinesefood.inventory.FreezerMenu;
 import java.util.Collections;
-import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
@@ -25,9 +21,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -42,7 +36,8 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
    private boolean initialized = false;
    private final Set<FreezerMenu> openMenus = Collections.newSetFromMap(new ConcurrentHashMap<>());
    private int syncCounter = 0;
-   private int tickCount = 0;
+   private ItemStack[] processingInputs;
+   private BaseProcessingRecipe[] processingRecipes;
 
    public FreezerBlockEntity(BlockPos pos, BlockState state) {
       super(ModBlockEntities.FREEZER, pos, state);
@@ -59,6 +54,8 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
    private void initializeCapacity() {
       int size = this.isTop() ? 36 : 54;
       this.items = NonNullList.withSize(size, ItemStack.EMPTY);
+      this.processingInputs = new ItemStack[size];
+      this.processingRecipes = new BaseProcessingRecipe[size];
       this.progress = new int[size];
       this.totalTime = new int[size];
    }
@@ -98,9 +95,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
 
    @Nullable
    protected AbstractContainerMenu createMenu(int pContainerId, @NotNull Inventory pPlayerInventory) {
-      FreezerMenu menu = new FreezerMenu(pContainerId, pPlayerInventory, this);
-      this.openMenus.add(menu);
-      return menu;
+      return new FreezerMenu(pContainerId, pPlayerInventory, this);
    }
 
    public int getContainerSize() {
@@ -120,8 +115,12 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
 
       int[] p = input.getIntArray("Progress").orElse(new int[0]);
       int[] t = input.getIntArray("TotalTime").orElse(new int[0]);
-      System.arraycopy(p, 0, this.progress, 0, Math.min(p.length, this.getContainerSize()));
-      System.arraycopy(t, 0, this.totalTime, 0, Math.min(t.length, this.getContainerSize()));
+      for (int slot = 0; slot < items.size(); slot++) {
+         processingInputs[slot] = items.get(slot).copy();
+         processingRecipes[slot] = null;
+         totalTime[slot] = slot < t.length ? Math.max(0, t[slot]) : 0;
+         progress[slot] = slot < p.length ? Math.clamp(p[slot], 0, totalTime[slot]) : 0;
+      }
    }
 
    protected void saveAdditional(@NotNull ValueOutput output) {
@@ -131,6 +130,10 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
          ContainerHelper.saveAllItems(output, this.getItems());
       }
 
+      // A hopper or menu may replace the stack after the last processing tick.
+      for (int slot = 0; slot < items.size(); slot++) {
+         refreshInput(items.get(slot), slot);
+      }
       output.putIntArray("Progress", this.progress);
       output.putIntArray("TotalTime", this.totalTime);
    }
@@ -147,24 +150,12 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
 
    public static void serverTick(Level level, BlockPos pos, BlockState state, FreezerBlockEntity be) {
       if (!level.isClientSide()) {
-         be.tickCount++;
+         be.ensureInitialized();
          boolean dirty = false;
          boolean isTop = be.isTop();
 
          for (int i = 0; i < be.getItems().size(); i++) {
-            ItemStack stack = (ItemStack)be.getItems().get(i);
-            if (stack.isEmpty()) {
-               if (be.progress[i] != 0 || be.totalTime[i] != 0) {
-                  be.progress[i] = 0;
-                  be.totalTime[i] = 0;
-                  dirty = true;
-               }
-            } else {
-               FreezerBlockEntity.ProcessingResult result = be.processSlot(stack, i, isTop);
-               if (result.updated) {
-                  dirty = true;
-               }
-            }
+            dirty |= be.processSlot(be.getItems().get(i), i, isTop);
          }
 
          if (dirty) {
@@ -190,68 +181,55 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
       }
    }
 
-   private FreezerBlockEntity.ProcessingResult processSlot(ItemStack stack, int slot, boolean isTop) {
-      SimpleContainer inv = new SimpleContainer(new ItemStack[]{stack});
-      FreezerInput input = new FreezerInput(inv);
-      boolean hasRecipe = false;
-      int recipeTime = 100;
-      if (isTop) {
-         Optional<RecipeHolder<RefrigeratingRecipe>> recipe = ((ServerLevel)this.level).recipeAccess().getRecipeFor(ModRecipes.REFRIGERATING_TYPE, input, this.level);
-         if (recipe.isPresent()) {
-            RefrigeratingRecipe r = (RefrigeratingRecipe)recipe.get().value();
-            hasRecipe = true;
-            recipeTime = r.calculateProcessingTime(stack.getCount());
-            if (this.progress[slot] >= recipeTime) {
-               ItemStack result = r.assemble(input, this.level.registryAccess());
-               result.setCount(stack.getCount());
-               this.getItems().set(slot, result);
-               this.progress[slot] = 0;
-               this.totalTime[slot] = 0;
-               return new FreezerBlockEntity.ProcessingResult(true);
-            }
-         }
-      } else {
-         Optional<RecipeHolder<FreezingRecipe>> recipe = ((ServerLevel)this.level).recipeAccess().getRecipeFor(ModRecipes.FREEZING_TYPE, input, this.level);
-         if (recipe.isPresent()) {
-            FreezingRecipe r = (FreezingRecipe)recipe.get().value();
-            hasRecipe = true;
-            recipeTime = r.calculateProcessingTime(stack.getCount());
-            if (this.progress[slot] >= recipeTime) {
-               ItemStack result = r.assemble(input, this.level.registryAccess());
-               result.setCount(stack.getCount());
-               this.getItems().set(slot, result);
-               this.progress[slot] = 0;
-               this.totalTime[slot] = 0;
-               return new FreezerBlockEntity.ProcessingResult(true);
-            }
-         }
+   private boolean refreshInput(ItemStack stack, int slot) {
+      boolean changed = false;
+      if (processingInputs[slot] == null || !ItemStack.matches(stack, processingInputs[slot])) {
+         processingInputs[slot] = stack.copy();
+         processingRecipes[slot] = null;
+         changed = progress[slot] != 0 || totalTime[slot] != 0;
+         progress[slot] = totalTime[slot] = 0;
       }
-
-      if (hasRecipe) {
-         this.totalTime[slot] = recipeTime;
-         this.progress[slot]++;
-         return new FreezerBlockEntity.ProcessingResult(true);
-      } else if (this.progress[slot] == 0 && this.totalTime[slot] == 0) {
-         return new FreezerBlockEntity.ProcessingResult(false);
-      } else {
-         this.progress[slot] = 0;
-         this.totalTime[slot] = 0;
-         return new FreezerBlockEntity.ProcessingResult(true);
-      }
+      return changed;
    }
 
-    public void removeOpenMenu(FreezerMenu menu) {
-        this.openMenus.remove(menu);
-    }
-
-    // 注意：1.21.11 的 Container.startOpen/stopOpen 参数是 ContainerUser，
-    // 不要在此覆写 Player 版本（不构成覆写、永不执行）；开关状态与音效由 FreezerMenu 负责。
-
-    private static class ProcessingResult {
-      final boolean updated;
-
-      ProcessingResult(boolean updated) {
-         this.updated = updated;
+   private boolean processSlot(ItemStack stack, int slot, boolean top) {
+      boolean changed = refreshInput(stack, slot);
+      if (stack.isEmpty()) {
+         return changed;
       }
+
+      FreezerInput input = new FreezerInput(new SimpleContainer(stack));
+      var recipes = ((ServerLevel) level).recipeAccess();
+      BaseProcessingRecipe recipe = top
+              ? recipes.getRecipeFor(ModRecipes.REFRIGERATING_TYPE, input, level).map(RecipeHolder::value).orElse(null)
+              : recipes.getRecipeFor(ModRecipes.FREEZING_TYPE, input, level).map(RecipeHolder::value).orElse(null);
+      if (recipe == null || stack.getCount() > recipe.getOutput().getMaxStackSize() / recipe.getOutput().getCount()) {
+         changed |= progress[slot] != 0 || totalTime[slot] != 0;
+         progress[slot] = totalTime[slot] = 0;
+         return changed;
+      }
+      int duration = recipe.calculateProcessingTime(stack.getCount());
+      if (totalTime[slot] != duration || (processingRecipes[slot] != null && processingRecipes[slot] != recipe)) {
+         progress[slot] = 0;
+         totalTime[slot] = duration;
+      }
+      processingRecipes[slot] = recipe;
+      if (progress[slot] >= duration) {
+         ItemStack result = recipe.assemble(input, level.registryAccess());
+         result.setCount(stack.getCount() * result.getCount());
+         items.set(slot, result);
+         progress[slot] = totalTime[slot] = 0;
+      } else {
+         progress[slot]++;
+      }
+      return true;
+   }
+
+   public boolean addOpenMenu(FreezerMenu menu) {
+      return openMenus.add(menu) && openMenus.size() == 1;
+   }
+
+   public boolean removeOpenMenu(FreezerMenu menu) {
+      return openMenus.remove(menu) && openMenus.isEmpty();
    }
 }

@@ -41,6 +41,7 @@ public class ClientSetup {
     private static void registerBlockRenderLayers() {
         BlockRenderLayerMap.putBlocks(
                 ChunkSectionLayer.CUTOUT,
+                ModBlocks.GOLDEN_APPLE_PLATTER,
                 ModBlocks.EGGPLANT_CROP,
                 ModBlocks.CORN_RISTRA,
                 ModBlocks.BOWL_STACK,

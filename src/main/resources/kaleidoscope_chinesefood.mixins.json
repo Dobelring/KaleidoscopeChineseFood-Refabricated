@@ -6,6 +6,7 @@
     "EntityMixin",
     "PlayerEntityMixin",
     "LivingEntityMixin",
+    "RecipeManagerMixin",
     "PlayerTickMixin"
   ],
   "client": [

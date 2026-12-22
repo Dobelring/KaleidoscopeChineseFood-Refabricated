@@ -15,5 +15,8 @@ public class KaleidoscopeChineseFoodClient implements ClientModInitializer {
         ModConfigScreenHandler.register();
         ClientSetup.init();
         TooltipEvents.register();
+        if (KaleidoscopeChineseFood.hasCreateFly()) {
+            PickleJarPonder.register();
+        }
     }
 }

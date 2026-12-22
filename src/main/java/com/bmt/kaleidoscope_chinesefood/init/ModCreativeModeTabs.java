@@ -74,6 +74,7 @@ public class ModCreativeModeTabs {
                             });
                             acceptValid(output, TeacupRegistry.getItem(ModTea.LAPSANG), ModTea.LAPSANG);
                             acceptValid(output, TeacupRegistry.getItem(ModTea.HK_MILK_TEA), ModTea.HK_MILK_TEA);
+                            acceptValid(output, ModBlocks.GOLDEN_APPLE_PLATTER);
                             acceptValid(output, ModBlocks.BOWL_STACK);
                             acceptValid(output, ModItems.MOONCAKE_MOLD);
                             acceptValid(output, ModItems.CORN_RISTRA);

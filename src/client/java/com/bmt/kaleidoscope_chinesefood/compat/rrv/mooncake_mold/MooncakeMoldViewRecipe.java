@@ -17,7 +17,7 @@ public class MooncakeMoldViewRecipe implements ReliableClientRecipe {
     }
 
     @Override
-    public ReliableClientRecipeType getViewType() {
+    public ReliableClientRecipeType getType() {
         return MooncakeMoldViewType.INSTANCE;
     }
 

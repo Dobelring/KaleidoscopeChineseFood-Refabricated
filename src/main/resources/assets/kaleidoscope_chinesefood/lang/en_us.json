@@ -1,4 +1,11 @@
 {
+  "tag.item.kaleidoscope_chinesefood.feasts": "Shared Dishes",
+  "tag.item.kaleidoscope_chinesefood.freezers": "Freezers",
+  "tag.item.c.raw_ham": "Raw Ham",
+  "tag.item.c.raw_pork_or_beef": "Raw Pork or Beef",
+  "tag.item.c.salt": "Salt",
+  "tag.item.c.crops.eggplant": "Eggplants",
+  "block.kaleidoscope_chinesefood.golden_apple_platter": "Golden Apple Platter",
   "itemGroup.kaleidoscope_chinesefood_tab": "Kaleidoscope Chinese Food",
   "item.kaleidoscope_chinesefood.raw_steamed_rice_rolls": "Uncooked Rice Noodle Roll",
   "item.kaleidoscope_chinesefood.salt_bucket": "Salt Bucket",

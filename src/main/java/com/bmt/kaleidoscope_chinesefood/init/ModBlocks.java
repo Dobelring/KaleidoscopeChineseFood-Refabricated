@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.bmt.kaleidoscope_chinesefood.block.GoldenApplePlatterBlock;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.block.BowlStackBlock;
 import com.bmt.kaleidoscope_chinesefood.block.CoupletBlock;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public class ModBlocks {
+    public static GoldenApplePlatterBlock GOLDEN_APPLE_PLATTER;
     public static CornBlock CORN_RISTRA;
     public static FreezerBlock FREEZER;
     public static FreezerBlock FREEZER_GREEN;
@@ -52,6 +54,8 @@ public class ModBlocks {
                                 .pushReaction(PushReaction.DESTROY)
                 )
         );
+        GOLDEN_APPLE_PLATTER = register("golden_apple_platter", p -> new GoldenApplePlatterBlock(
+                p.mapColor(MapColor.WOOD).sound(SoundType.WOOD).instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
         FREEZER = registerFreezer("freezer");
         FREEZER_GREEN = registerFreezer("freezer_green");
         FREEZER_ORANGE = registerFreezer("freezer_orange");

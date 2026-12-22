@@ -65,7 +65,7 @@ public abstract class BaseProcessingRecipe implements Recipe<FreezerInput> {
          inst -> inst.group(
                Ingredient.CODEC.fieldOf("input").forGetter(r -> r.input),
                ItemStack.CODEC.fieldOf("output").forGetter(r -> r.output),
-               Codec.INT.optionalFieldOf("base_time", 100).forGetter(r -> r.baseTime)
+               Codec.intRange(1, Integer.MAX_VALUE - 635).optionalFieldOf("base_time", DEFAULT_BASE_TIME).forGetter(r -> r.baseTime)
             )
             .apply(inst, factory::create)
       );

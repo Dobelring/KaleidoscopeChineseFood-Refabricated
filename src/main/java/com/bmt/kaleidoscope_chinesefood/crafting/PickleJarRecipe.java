@@ -29,7 +29,7 @@ public class PickleJarRecipe implements Recipe<PickleJarInput> {
       inst -> inst.group(
             // 输入列表只保存实际配料；matches() 按列表长度比较，无需占位填充
             Ingredient.CODEC
-               .listOf()
+               .listOf(1, 4)
                .fieldOf("ingredients")
                .xmap(list -> {
                   NonNullList<Ingredient> inputs = NonNullList.create();
@@ -37,8 +37,10 @@ public class PickleJarRecipe implements Recipe<PickleJarInput> {
                   return inputs;
                }, List::copyOf)
                .forGetter(r -> r.inputs),
-            ItemStack.CODEC.fieldOf("result").forGetter(r -> r.output),
-            Codec.INT.optionalFieldOf("fermentTime", 200).forGetter(r -> r.fermentTime)
+            ItemStack.CODEC.validate(stack -> stack.getCount() <= Math.min(4, stack.getMaxStackSize())
+                  ? com.mojang.serialization.DataResult.success(stack)
+                  : com.mojang.serialization.DataResult.error(() -> "Pickle jar output exceeds capacity")).fieldOf("result").forGetter(r -> r.output),
+            Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("fermentTime", DEFAULT_FERMENT_TIME).forGetter(r -> r.fermentTime)
          )
          .apply(inst, PickleJarRecipe::new)
    );
@@ -71,27 +73,22 @@ public class PickleJarRecipe implements Recipe<PickleJarInput> {
          }
       }
 
-      if (containerItems.size() != this.inputs.size()) {
-         return false;
-      } else {
-         for (Ingredient ingredient : this.inputs) {
-            boolean found = false;
+      return containerItems.size() == inputs.size() && !inputs.isEmpty() && matchesRemaining(containerItems, 0, 0);
+   }
 
-            for (int ix = 0; ix < containerItems.size(); ix++) {
-               if (ingredient.test(containerItems.get(ix))) {
-                  containerItems.remove(ix);
-                  found = true;
-                  break;
-               }
-            }
-
-            if (!found) {
-               return false;
-            }
-         }
-
+   // 至多四格。宽标签可能匹配后续精确配料，必须允许回溯。
+   private boolean matchesRemaining(List<ItemStack> items, int index, int used) {
+      if (index == inputs.size()) {
          return true;
       }
+      for (int slot = 0; slot < items.size(); slot++) {
+         int bit = 1 << slot;
+         if ((used & bit) == 0 && inputs.get(index).test(items.get(slot))
+               && matchesRemaining(items, index + 1, used | bit)) {
+            return true;
+         }
+      }
+      return false;
    }
 
    @NotNull
@@ -144,6 +141,9 @@ public class PickleJarRecipe implements Recipe<PickleJarInput> {
          return new StreamCodec<RegistryFriendlyByteBuf, PickleJarRecipe>() {
             public PickleJarRecipe decode(RegistryFriendlyByteBuf buf) {
                int size = buf.readVarInt();
+               if (size < 1 || size > 4) {
+                  throw new IllegalArgumentException("Invalid pickle jar ingredient count " + size);
+               }
                NonNullList<Ingredient> inputs = NonNullList.create();
 
                for (int i = 0; i < size; i++) {

@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.init;
 
+import com.bmt.kaleidoscope_chinesefood.crafting.RiceBowlRecipe;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.crafting.FreezingRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
 public class ModRecipes {
+    public static RecipeSerializer<RiceBowlRecipe> RICE_BOWL_SERIALIZER;
     public static RecipeType<PickleJarRecipe> PICKLE_JAR_TYPE;
     public static RecipeSerializer<PickleJarRecipe> PICKLE_JAR_SERIALIZER;
     public static RecipeType<RefrigeratingRecipe> REFRIGERATING_TYPE;
@@ -24,6 +26,7 @@ public class ModRecipes {
     public static RecipeBookCategory FREEZING_CATEGORY;
 
     public static void register() {
+        RICE_BOWL_SERIALIZER = registerSerializer("rice_bowl", new RiceBowlRecipe.Serializer());
         PICKLE_JAR_TYPE = registerType("pickle_jar");
         PICKLE_JAR_SERIALIZER = registerSerializer("pickle_jar", new PickleJarRecipe.Serializer());
         REFRIGERATING_TYPE = registerType("refrigerating");

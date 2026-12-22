@@ -16,18 +16,24 @@ import org.jspecify.annotations.Nullable;
 public class PickleJarServerRecipe implements ReliableServerRecipe {
     public static final ReliableServerRecipeType<PickleJarServerRecipe> TYPE = ReliableServerRecipeType.register(
             Identifier.fromNamespaceAndPath(KaleidoscopeChineseFood.MODID, "pickle_jar"),
-            () -> new PickleJarServerRecipe(List.of(), null)
+            () -> new PickleJarServerRecipe(List.of(), null, 0)
     );
     private List<Ingredient> ingredients;
     private ItemStack result;
+    private int duration;
 
-    public PickleJarServerRecipe(List<Ingredient> ingredients, @Nullable ItemStack result) {
+    public PickleJarServerRecipe(List<Ingredient> ingredients, @Nullable ItemStack result, int duration) {
         this.ingredients = ingredients;
         this.result = result;
+        this.duration = duration;
     }
 
     public List<Ingredient> getIngredients() {
         return this.ingredients;
+    }
+
+    public int getDuration() {
+        return duration;
     }
 
     public ItemStack getResult() {
@@ -41,6 +47,7 @@ public class PickleJarServerRecipe implements ReliableServerRecipe {
             list.add(TagUtil.writeIngredient(ingredient));
         }
         tag.put("ingredients", list);
+        tag.putInt("duration", duration);
         tag.put("result", TagUtil.encodeItemStackOnServer(this.result));
     }
 
@@ -53,6 +60,7 @@ public class PickleJarServerRecipe implements ReliableServerRecipe {
             inputs.add(TagUtil.readIngredient(entry));
         }
         this.ingredients = inputs;
+        this.duration = tag.getIntOr("duration", 0);
         this.result = TagUtil.decodeItemStackOnServer(tag.getCompound("result").orElseGet(CompoundTag::new));
     }
 
