@@ -51,8 +51,8 @@
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "fabric-api": ">=0.169.5",
-    "minecraft": ">=26.4.1 <26.5",
+    "fabric-api": ">=0.169.4",
+    "minecraft": "~26.4",
     "java": ">=25",
     "kaleidoscope_cookery": ">=1.8.0-fabric",
     "forgeconfigapiport": ">=26.4.2"
