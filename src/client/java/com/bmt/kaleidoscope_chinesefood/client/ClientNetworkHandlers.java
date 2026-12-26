@@ -9,6 +9,17 @@ import net.minecraft.client.Minecraft;
 /** 客户端网络接收器（S2C）：收到服务端请求后打开墙面文字编辑界面 */
 public class ClientNetworkHandlers {
     public static void register() {
+        ClientPlayNetworking.registerGlobalReceiver(com.bmt.kaleidoscope_chinesefood.network.FirecrackerBurst.TYPE, (burst, context) -> {
+            Minecraft mc = context.client();
+            mc.execute(() -> {
+                if (mc.level == null) return;
+                var explosion = new net.minecraft.world.item.component.FireworkExplosion(
+                        net.minecraft.world.item.component.FireworkExplosion.Shape.BURST,
+                        it.unimi.dsi.fastutil.ints.IntList.of(burst.color()),
+                        it.unimi.dsi.fastutil.ints.IntList.of(), false, false);
+                mc.level.createFireworks(burst.x(), burst.y(), burst.z(), 0, 0, 0, java.util.List.of(explosion));
+            });
+        });
         ClientPlayNetworking.registerGlobalReceiver(TextEditOpenS2CPayload.TYPE, (payload, context) -> {
             Minecraft mc = context.client();
             mc.execute(() -> {
