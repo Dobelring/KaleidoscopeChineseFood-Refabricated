@@ -40,6 +40,19 @@ repositories {
 	}
 }
 
+// Match the producer's current artifact, even when build/libs contains older releases.
+def localModJar(String mod) {
+    def base = findProperty(mod + "Dir") ?: "../../Kaleidoscope${mod.capitalize()}-Refabricated/${project.minecraft_version}-fabric"
+    def props = file("${base}/gradle.properties")
+    if (!props.isFile()) return null
+    def metadata = new Properties()
+    props.withInputStream { metadata.load(it) }
+    def jar = file("${base}/build/libs/${metadata.archives_base_name}-${metadata.mod_version}.jar")
+    if (!jar.isFile()) return null
+    logger.lifecycle("Using local ${mod}: ${jar}")
+    return jar
+}
+
 dependencies {
     compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
     compileOnly("dev.architectury:architectury-fabric:22.0.3") { transitive = false }
@@ -49,7 +62,8 @@ dependencies {
 
 	// 26.1 起 Minecraft 无混淆，loom 自动识别 mod jar，modImplementation 等价于普通依赖
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}-fabric+mc${project.minecraft_version}"
+	def cookeryJar = localModJar("cookery")
+	implementation(cookeryJar ? files(cookeryJar) : "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}-fabric+mc${project.minecraft_version}")
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_version}"
 
@@ -66,8 +80,13 @@ dependencies {
 
 	// Kaleidoscope Tavern 软联动（水龙头向厨房汤锅/茶壶注水注岩浆）；
 	// mixin 由 TavernMixinConfigPlugin 守卫，未装 tavern 时整份配置不生效
-	compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
-		exclude(group: "net.fabricmc.fabric-api")
+	def tavernJar = localModJar("tavern")
+	if (tavernJar) {
+		compileOnly files(tavernJar)
+	} else {
+		compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
+			exclude(group: "net.fabricmc.fabric-api")
+		}
 	}
 }
 
