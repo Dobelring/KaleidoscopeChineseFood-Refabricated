@@ -36,6 +36,20 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
     private NonNullList<ItemStack> processingInputs;
     private int[] totalTime;
     private boolean initialized = false;
+    private record CachedRecipe(Object manager, ItemStack input, boolean top, Optional<?> result) {}
+    private CachedRecipe[] cachedRecipes;
+
+    @SuppressWarnings("unchecked")
+    private <T> Optional<T> findRecipe(int slot, boolean top, ItemStack stack, Object manager,
+                                       java.util.function.Supplier<Optional<T>> lookup) {
+        CachedRecipe cached = cachedRecipes[slot];
+        if (cached == null || cached.manager() != manager || cached.top() != top || !ItemStack.matches(cached.input(), stack)) {
+            cached = new CachedRecipe(manager, stack.copy(), top, lookup.get());
+            cachedRecipes[slot] = cached;
+        }
+        // A slot always uses the same recipe type for a given half.
+        return (Optional<T>) cached.result();
+    }
     private final SimpleContainer recipeInput = new SimpleContainer(1);
 
     public FreezerBlockEntity(BlockPos pos, BlockState state) {
@@ -60,6 +74,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         int size = this.isTop() ? 36 : 54;
         this.items = NonNullList.withSize(size, ItemStack.EMPTY);
         this.progress = new int[size];
+      this.cachedRecipes = new CachedRecipe[size];
         this.processingInputs = NonNullList.withSize(size, ItemStack.EMPTY);
         this.totalTime = new int[size];
     }
@@ -210,7 +225,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         boolean hasRecipe = false;
         int recipeTime = 100;
         if (isTop) {
-            Optional<RefrigeratingRecipe> recipe = this.level.getRecipeManager().getRecipeFor(ModRecipes.REFRIGERATING, inv, this.level);
+            Optional<RefrigeratingRecipe> recipe = findRecipe(slot, isTop, stack, this.level.getRecipeManager(), () -> this.level.getRecipeManager().getRecipeFor(ModRecipes.REFRIGERATING, inv, this.level));
             if (recipe.isPresent()) {
                 RefrigeratingRecipe r = recipe.get();
                 hasRecipe = true;
@@ -225,7 +240,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
                 }
             }
         } else {
-            Optional<FreezingRecipe> recipe = this.level.getRecipeManager().getRecipeFor(ModRecipes.FREEZING, inv, this.level);
+            Optional<FreezingRecipe> recipe = findRecipe(slot, isTop, stack, this.level.getRecipeManager(), () -> this.level.getRecipeManager().getRecipeFor(ModRecipes.FREEZING, inv, this.level));
             if (recipe.isPresent()) {
                 FreezingRecipe r = recipe.get();
                 hasRecipe = true;
