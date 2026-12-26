@@ -93,7 +93,7 @@ public class PickleJarBlock extends BaseEntityBlock implements SimpleWaterlogged
                level.setBlock(pos, newState, 3);
             }
 
-            level.playSound(null, pos, isOpen ? SoundEvents.BARREL_CLOSE : SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, isOpen ? SoundEvents.DECORATED_POT_PLACE : SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.CONSUME;
          } else if ((Boolean)state.getValue(OPEN)) {
             // 1.2.0.3:空手入口——只做无容器产物的空手取出(手持物品走 useItemOn)
@@ -137,7 +137,7 @@ public class PickleJarBlock extends BaseEntityBlock implements SimpleWaterlogged
             BlockState newState = (BlockState)((BlockState)((BlockState)state.setValue(OPEN, true)).setValue(FERMENTING, false)).setValue(DONE, false);
             level.setBlock(pos, newState, 3);
          }
-         level.playSound(null, pos, isOpen ? SoundEvents.BARREL_CLOSE : SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
+         level.playSound(null, pos, isOpen ? SoundEvents.DECORATED_POT_PLACE : SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
          return InteractionResult.CONSUME;
       }
       if ((Boolean)state.getValue(OPEN)) {
