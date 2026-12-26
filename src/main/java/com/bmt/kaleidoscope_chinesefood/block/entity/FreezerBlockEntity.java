@@ -7,10 +7,7 @@ import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
 import com.bmt.kaleidoscope_chinesefood.init.ModSounds;
 import com.bmt.kaleidoscope_chinesefood.inventory.FreezerMenu;
-import java.util.Collections;
 import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.HolderLookup.Provider;
@@ -40,9 +37,6 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
    private NonNullList<ItemStack> processingInputs;
    private int[] totalTime;
    private boolean initialized = false;
-   private final Set<FreezerMenu> openMenus = Collections.newSetFromMap(new ConcurrentHashMap<>());
-   private int syncCounter = 0;
-   private int tickCount = 0;
    // 1.2.0:每槽缓存 RecipeManager.CachedCheck,避免每 tick 重建查询
    private final SimpleContainer recipeContainer = new SimpleContainer(1);
    private final FreezerInput recipeInput = new FreezerInput(this.recipeContainer);
@@ -104,9 +98,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
 
    @Nullable
    protected AbstractContainerMenu createMenu(int pContainerId, @NotNull Inventory pPlayerInventory) {
-      FreezerMenu menu = new FreezerMenu(pContainerId, pPlayerInventory, this);
-      this.openMenus.add(menu);
-      return menu;
+      return new FreezerMenu(pContainerId, pPlayerInventory, this);
    }
 
    public int getContainerSize() {
@@ -160,7 +152,6 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
 
    public static void serverTick(Level level, BlockPos pos, BlockState state, FreezerBlockEntity be) {
       if (!level.isClientSide) {
-         be.tickCount++;
          boolean dirty = false;
          boolean isTop = be.isTop();
 
@@ -185,11 +176,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
             be.setChanged();
          }
 
-         be.syncCounter++;
-         if (be.syncCounter >= 2) {
-            be.syncCounter = 0;
-            be.syncProgressToMenus();
-         }
+
       }
    }
 
@@ -204,16 +191,12 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
       return true;
    }
 
-   private void syncProgressToMenus() {
-      if (!this.openMenus.isEmpty()) {
-         for (FreezerMenu menu : this.openMenus) {
-            for (int i = 0; i < this.getContainerSize(); i++) {
-               menu.setProgress(i, this.progress[i]);
-               menu.setTotalTime(i, this.totalTime[i]);
-            }
-         }
-      }
-   }
+    public net.minecraft.world.inventory.DataSlot processingSlot(int index, boolean total) {
+        return new net.minecraft.world.inventory.DataSlot() {
+            public int get() { return (total ? totalTime : progress)[index]; }
+            public void set(int value) { (total ? totalTime : progress)[index] = value; }
+        };
+    }
 
    private FreezerBlockEntity.ProcessingResult processSlot(ItemStack stack, int slot, boolean isTop) {
       this.recipeContainer.setItem(0, stack);
@@ -267,9 +250,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
          : RecipeManager.createCheck(ModRecipes.FREEZING_TYPE);
    }
 
-   public void removeOpenMenu(FreezerMenu menu) {
-      this.openMenus.remove(menu);
-   }
+
 
    public void startOpen(Player player) {
       super.startOpen(player);
