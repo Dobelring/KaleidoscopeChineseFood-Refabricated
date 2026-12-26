@@ -126,7 +126,7 @@
   "block.kaleidoscope_chinesefood.couplet": "对联",
   "block.kaleidoscope_chinesefood.couplet.tooltip": "可竖向拼接至多三格，点击编辑文字",
   "block.kaleidoscope_chinesefood.fu_character": "福字",
-  "block.kaleidoscope_chinesefood.fu_character.tooltip": "可贴于墙面、门及活版门",
+  "block.kaleidoscope_chinesefood.fu_character.tooltip": "可贴于墙面、门及活版门，亦可用于合成烟火之星",
   "block.kaleidoscope_chinesefood.straw_bed": "稻草床",
   "block.kaleidoscope_chinesefood.straw_bed.tooltip": "一次性道具，可跳过夜晚，且不会设置重生点",
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "在稻草床上醒来的次数",
@@ -174,5 +174,6 @@
   "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "§b裹糖金苹果串",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "§b裹糖金苹果串",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "§b裹糖金苹果串",
-  "tooltip.kaleidoscope_chinesefood.candied_golden_apple_skewer": "裹着晶莹糖衣的金苹果串，可以吸引友好生物"
+  "tooltip.kaleidoscope_chinesefood.candied_golden_apple_skewer": "裹着晶莹糖衣的金苹果串，可以吸引友好生物",
+  "item.minecraft.firework_star.shape.new_year": "新年快乐"
 }
