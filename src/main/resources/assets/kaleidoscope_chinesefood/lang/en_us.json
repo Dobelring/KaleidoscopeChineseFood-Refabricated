@@ -126,7 +126,7 @@
   "block.kaleidoscope_chinesefood.couplet": "Vertical Banners",
   "block.kaleidoscope_chinesefood.couplet.tooltip": "Can be vertically spliced up to three blocks, click to edit text",
   "block.kaleidoscope_chinesefood.fu_character": "Fu Character",
-  "block.kaleidoscope_chinesefood.fu_character.tooltip": "Can be placed on walls and doors",
+  "block.kaleidoscope_chinesefood.fu_character.tooltip": "Can be placed on walls, doors and trapdoors, or used to craft a firework star.",
   "block.kaleidoscope_chinesefood.straw_bed": "Straw Bed",
   "block.kaleidoscope_chinesefood.straw_bed.tooltip": "Single-use item that skips the night without setting your respawn point",
   "stat.kaleidoscope_chinesefood.sleep_in_straw_bed": "Times woken up on a straw bed",
@@ -191,5 +191,6 @@
   "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "Candied Golden Apple Skewer",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "Candied Golden Apple Skewer",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "Candied Golden Apple Skewer",
-  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "A golden apple skewer coated in crystal-clear candy. Attracts all friendly mobs."
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "A golden apple skewer coated in crystal-clear candy. Attracts all friendly mobs.",
+  "item.minecraft.firework_star.shape.kaleidoscope_chinesefood:new_year": "Happy New Year"
 }
