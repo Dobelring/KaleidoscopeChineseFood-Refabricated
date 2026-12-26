@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 public class ModNetwork {
     public static void register() {
         // 26.x 的 Fabric 网络 API：serverboundPlay/clientboundPlay
+        PayloadTypeRegistry.clientboundPlay().register(FirecrackerBurst.TYPE, FirecrackerBurst.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(TextEditOpenS2CPayload.TYPE, TextEditOpenS2CPayload.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(TextEditUpdateC2SPayload.TYPE, TextEditUpdateC2SPayload.STREAM_CODEC);
         // 1.2.0：Create 机械方块数据同步（官方 registerContraptionPacket）
