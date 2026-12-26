@@ -37,6 +37,20 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
    private NonNullList<ItemStack> processingInputs;
    private int[] totalTime;
    private boolean initialized = false;
+    private record CachedRecipe(Object manager, ItemStack input, boolean top, Optional<?> result) {}
+    private CachedRecipe[] cachedRecipes;
+
+    @SuppressWarnings("unchecked")
+    private <T> Optional<T> findRecipe(int slot, boolean top, ItemStack stack, Object manager,
+                                       java.util.function.Supplier<Optional<T>> lookup) {
+        CachedRecipe cached = cachedRecipes[slot];
+        if (cached == null || cached.manager() != manager || cached.top() != top || !ItemStack.matches(cached.input(), stack)) {
+            cached = new CachedRecipe(manager, stack.copy(), top, lookup.get());
+            cachedRecipes[slot] = cached;
+        }
+        // A slot always uses the same recipe type for a given half.
+        return (Optional<T>) cached.result();
+    }
    // 1.2.0:每槽缓存 RecipeManager.CachedCheck,避免每 tick 重建查询
    private final SimpleContainer recipeContainer = new SimpleContainer(1);
    private final FreezerInput recipeInput = new FreezerInput(this.recipeContainer);
@@ -58,6 +72,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
       int size = this.isTop() ? 36 : 54;
       this.items = NonNullList.withSize(size, ItemStack.EMPTY);
       this.progress = new int[size];
+      this.cachedRecipes = new CachedRecipe[size];
       this.processingInputs = NonNullList.withSize(size, ItemStack.EMPTY);
       this.totalTime = new int[size];
       this.slotChecks = new RecipeManager.CachedCheck[size];
@@ -202,7 +217,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
       this.recipeContainer.setItem(0, stack);
       boolean hasRecipe = false;
       int recipeTime = 100;
-      Optional<? extends RecipeHolder<? extends BaseProcessingRecipe>> recipe = this.getCheck(slot, isTop).getRecipeFor(this.recipeInput, this.level);
+      Optional<? extends RecipeHolder<? extends BaseProcessingRecipe>> recipe = findRecipe(slot, isTop, stack, this.level.getRecipeManager(), () -> this.getCheck(slot, isTop).getRecipeFor(this.recipeInput, this.level));
       if (recipe.isPresent()) {
          BaseProcessingRecipe r = (BaseProcessingRecipe)recipe.get().value();
          hasRecipe = true;
