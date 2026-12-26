@@ -46,12 +46,14 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     public static final int SLOT_LIMIT = 4;
     public static final int TOTAL_SLOTS = 4;
     public static final TagKey<Item> PICKLE_JAR_BLACKLIST = TagKey.create(Registries.ITEM, KaleidoscopeChineseFood.id("pickle_jar_blacklist"));
+    private boolean bulkUpdate;
     private boolean hasValidRecipe = false;
     private boolean pendingRecipeCheck = false;
 
     public final SimpleItemHandler inventory = new SimpleItemHandler(4) {
         @Override
         protected void onContentsChanged(int slot) {
+            if (bulkUpdate) return;
             PickleJarBlockEntity.this.refresh();
             if (PickleJarBlockEntity.this.level instanceof ServerLevel) {
                 BlockPos pos = PickleJarBlockEntity.this.worldPosition;
@@ -303,20 +305,25 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         this.maxProgress = 0;
         if (recipe.isPresent()) {
             PickleJarRecipe r = recipe.get();
+            bulkUpdate = true;
+            try {
 
-            for (int i = 0; i < 4; i++) {
-                this.inventory.setStackInSlot(i, ItemStack.EMPTY);
-            }
+                for (int i = 0; i < 4; i++) {
+                    this.inventory.setStackInSlot(i, ItemStack.EMPTY);
+                }
 
-            ItemStack baseResult = r.getResultItem(level.registryAccess()).copy();
-            // 总产出 = 单次配方产出 × 4(每格最多 4),上限 16,按槽位分配
-            int totalOutput = Math.min(baseResult.getCount() * 4, 16);
-            int remaining = totalOutput;
+                ItemStack baseResult = r.getResultItem(level.registryAccess()).copy();
+                // 总产出 = 单次配方产出 × 4(每格最多 4),上限 16,按槽位分配
+                int totalOutput = Math.min(baseResult.getCount() * 4, 16);
+                int remaining = totalOutput;
 
-            for (int slot = 0; remaining > 0 && slot < 4; slot++) {
-                int count = Math.min(remaining, 4);
-                this.inventory.setStackInSlot(slot, baseResult.copyWithCount(count));
-                remaining -= count;
+                for (int slot = 0; remaining > 0 && slot < 4; slot++) {
+                    int count = Math.min(remaining, 4);
+                    this.inventory.setStackInSlot(slot, baseResult.copyWithCount(count));
+                    remaining -= count;
+                }
+            } finally {
+                bulkUpdate = false;
             }
         }
 
