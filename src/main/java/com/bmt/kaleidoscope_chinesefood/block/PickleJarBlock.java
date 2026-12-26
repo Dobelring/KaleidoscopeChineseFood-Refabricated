@@ -89,7 +89,7 @@ public class PickleJarBlock extends BaseEntityBlock implements SimpleWaterlogged
                level.setBlock(pos, newState, 3);
             }
 
-            level.playSound(null, pos, isOpen ? SoundEvents.BARREL_CLOSE : SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, isOpen ? SoundEvents.DECORATED_POT_PLACE : SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
             return InteractionResult.CONSUME;
          } else if ((Boolean)state.getValue(OPEN)) {
             ItemStack held = player.getMainHandItem();
