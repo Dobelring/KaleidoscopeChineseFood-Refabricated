@@ -34,8 +34,8 @@ public class FreezerMenu extends AbstractContainerMenu {
         this.totalTimeSlots = new DataSlot[size];
 
         for (int i = 0; i < size; i++) {
-            this.progressSlots[i] = DataSlot.standalone();
-            this.totalTimeSlots[i] = DataSlot.standalone();
+            this.progressSlots[i] = container instanceof FreezerBlockEntity freezer ? freezer.processingSlot(i, false) : DataSlot.standalone();
+            this.totalTimeSlots[i] = container instanceof FreezerBlockEntity freezer ? freezer.processingSlot(i, true) : DataSlot.standalone();
             this.addDataSlot(this.progressSlots[i]);
             this.addDataSlot(this.totalTimeSlots[i]);
         }
@@ -124,7 +124,6 @@ public class FreezerMenu extends AbstractContainerMenu {
         super.removed(pPlayer);
         this.container.stopOpen(pPlayer);
         if (this.container instanceof FreezerBlockEntity be) {
-            be.removeOpenMenu(this);
         }
     }
 
