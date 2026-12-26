@@ -21,6 +21,20 @@ public class ClientPacketHandler {
 
     /** 由客户端入口 {@code KaleidoscopeChineseFoodClient#onInitializeClient} 调用。 */
     public static void registerClient() {
+        ClientPlayNetworking.registerGlobalReceiver(com.bmt.kaleidoscope_chinesefood.network.FirecrackerBurst.TYPE, (burst, player, sender) -> {
+            Minecraft mc = Minecraft.getInstance();
+            mc.execute(() -> {
+                if (mc.level == null) return;
+                var explosion = new net.minecraft.nbt.CompoundTag();
+                explosion.putByte("Type", (byte) 4);
+                explosion.putIntArray("Colors", new int[]{burst.color()});
+                var list = new net.minecraft.nbt.ListTag();
+                list.add(explosion);
+                var fireworks = new net.minecraft.nbt.CompoundTag();
+                fireworks.put("Explosions", list);
+                mc.level.createFireworks(burst.x(), burst.y(), burst.z(), 0, 0, 0, fireworks);
+            });
+        });
         ClientPlayNetworking.registerGlobalReceiver(TextEditOpenS2CPacket.TYPE,
             (packet, player, responseSender) -> openTextEditScreen(packet.getPos()));
         // 1.2.0：Create 机械方块数据同步

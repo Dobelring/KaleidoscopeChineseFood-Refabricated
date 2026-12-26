@@ -4,7 +4,6 @@ import com.bmt.kaleidoscope_chinesefood.client.light.DynamicLightRequests;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlockEntities;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -15,21 +14,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
 
 public class FirecrackerBlockEntity extends BlockEntity {
     private int fuse = -1;
     private static final Random RANDOM = new Random();
-    private static final Vector3f[] FIREWORK_COLORS = new Vector3f[]{
-        new Vector3f(1.0F, 0.0F, 0.0F),
-        new Vector3f(1.0F, 0.5F, 0.0F),
-        new Vector3f(1.0F, 1.0F, 0.0F),
-        new Vector3f(0.0F, 1.0F, 0.0F),
-        new Vector3f(0.0F, 1.0F, 1.0F),
-        new Vector3f(0.0F, 0.0F, 1.0F),
-        new Vector3f(0.5F, 0.0F, 1.0F),
-        new Vector3f(1.0F, 0.0F, 1.0F)
-    };
 
     public FirecrackerBlockEntity(BlockPos pPos, BlockState pBlockState) {
         super(ModBlockEntities.FIRECRACKER, pPos, pBlockState);
@@ -63,7 +51,7 @@ public class FirecrackerBlockEntity extends BlockEntity {
 
                 if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
                     serverLevel.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0F, 1.0F);
-                    spawnFireworks(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+                    com.bmt.kaleidoscope_chinesefood.network.FirecrackerBurst.explode(serverLevel, null, null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
                     level.removeBlock(pos, false);
                 }
             }
@@ -90,38 +78,6 @@ public class FirecrackerBlockEntity extends BlockEntity {
         }
     }
 
-    private static void spawnFireworks(ServerLevel level, double x, double y, double z) {
-        int type = RANDOM.nextInt(5);
-        Vector3f color = FIREWORK_COLORS[RANDOM.nextInt(FIREWORK_COLORS.length)];
-        DustParticleOptions dust = new DustParticleOptions(color, 1.0F);
-        switch (type) {
-            case 0:
-                level.sendParticles(dust, x, y, z, 50, 0.3, 0.3, 0.3, 0.1);
-                level.sendParticles(ParticleTypes.FIREWORK, x, y, z, 24, 0.3, 0.3, 0.3, 0.1);
-                break;
-            case 1:
-                level.sendParticles(dust, x, y, z, 70, 0.7, 0.7, 0.7, 0.18);
-                level.sendParticles(ParticleTypes.FIREWORK, x, y, z, 30, 0.7, 0.7, 0.7, 0.18);
-                break;
-            case 2:
-                level.sendParticles(dust, x, y, z, 45, 0.2, 0.6, 0.2, 0.12);
-                level.sendParticles(ParticleTypes.FIREWORK, x, y, z, 18, 0.2, 0.6, 0.2, 0.12);
-                break;
-            case 3:
-                Vector3f color2 = FIREWORK_COLORS[RANDOM.nextInt(FIREWORK_COLORS.length)];
-                DustParticleOptions dust2 = new DustParticleOptions(color2, 1.0F);
-                level.sendParticles(dust, x, y, z, 35, 0.35, 0.35, 0.35, 0.08);
-                level.sendParticles(dust2, x, y + 0.4, z, 28, 0.5, 0.5, 0.5, 0.12);
-                level.sendParticles(ParticleTypes.FIREWORK, x, y + 0.2, z, 24, 0.4, 0.4, 0.4, 0.1);
-                break;
-            case 4:
-                level.sendParticles(dust, x, y, z, 22, 0.6, 0.2, 0.0, 0.12);
-                level.sendParticles(dust, x, y, z, 22, 0.0, 0.2, 0.6, 0.12);
-                level.sendParticles(dust, x, y, z, 22, -0.6, 0.2, 0.0, 0.12);
-                level.sendParticles(dust, x, y, z, 22, 0.0, 0.2, -0.6, 0.12);
-                level.sendParticles(ParticleTypes.FIREWORK, x, y, z, 14, 0.4, 0.2, 0.4, 0.12);
-        }
-    }
 
     protected void saveAdditional(CompoundTag pTag) {
         super.saveAdditional(pTag);
