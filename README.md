@@ -32,7 +32,15 @@ This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Co
 ## Build
 Use JDK 25 or newer. This branch targets Minecraft Java Edition 26.x. See `minecraft_version` in `gradle.properties` for the exact build version.
 
-Build the Cookery revision pinned in `gradle.properties`. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
+For a local workspace, build the matching worktrees first. Gradle selects each JAR by the version declared in its producer’s `gradle.properties`. Tavern is a compile-only integration.
+
+```sh
+./gradlew --project-dir ../../KaleidoscopeCookery-Refabricated/26.4.1-fabric jar
+./gradlew --project-dir ../../KaleidoscopeTavern-Refabricated/26.4.1-fabric jar
+./gradlew build
+```
+
+Without a local Cookery JAR, build the Cookery revision pinned in `gradle.properties` as in CI. Run these commands from the Chinese Food repository in Git Bash or a POSIX shell.
 
 ```sh
 cookery_commit="$(sed -n 's/^kaleidoscope_cookery_commit=//p' gradle.properties | tr -d '\r')"

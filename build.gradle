@@ -6,7 +6,21 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
-def cookeryJar = file(providers.gradleProperty("cookery_jar").getOrElse(
+// Match the producer's current artifact, even when build/libs contains older releases.
+def localModJar(String mod) {
+    def base = findProperty(mod + "Dir") ?: "../../Kaleidoscope${mod.capitalize()}-Refabricated/${project.minecraft_version}-fabric"
+    def props = file("${base}/gradle.properties")
+    if (!props.isFile()) return null
+    def metadata = new Properties()
+    props.withInputStream { metadata.load(it) }
+    def jar = file("${base}/build/libs/${metadata.archives_base_name}-${metadata.mod_version}.jar")
+    if (!jar.isFile()) return null
+    logger.lifecycle("Using local ${mod}: ${jar}")
+    return jar
+}
+
+def cookeryOverride = providers.gradleProperty("cookery_jar").orNull
+def cookeryJar = cookeryOverride ? file(cookeryOverride) : (localModJar("cookery") ?: file(
 	"../cookery/build/libs/kaleidoscope_cookery-${project.kaleidoscope_cookery_version}.jar"
 ))
 
@@ -71,8 +85,13 @@ dependencies {
 
 	// Kaleidoscope Tavern 软联动（水龙头向厨房汤锅/茶壶注水注岩浆）；
 	// mixin 由 TavernMixinConfigPlugin 守卫，未装 tavern 时整份配置不生效
-	compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
-		exclude(group: "net.fabricmc.fabric-api")
+	def tavernJar = localModJar("tavern")
+	if (tavernJar) {
+		compileOnly files(tavernJar)
+	} else {
+		compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
+			exclude(group: "net.fabricmc.fabric-api")
+		}
 	}
 }
 
