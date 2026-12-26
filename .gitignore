@@ -23,3 +23,10 @@ remappedSrc/
 
 # macos
 *.DS_Store
+
+# Local test mods and copies of workspace builds
+/libs/local/
+/libs/kaleidoscope_world_liquor-*.jar
+/libs/kaleidoscope_chinesefood-*.jar
+/libs/kaleidoscope_cookery-*.jar
+/libs/kaleidoscope_tavern-*.jar
