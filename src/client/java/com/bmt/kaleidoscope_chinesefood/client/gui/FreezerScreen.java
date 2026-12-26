@@ -253,12 +253,11 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
             iterator.remove();
          } else {
             snowflake.vy = Math.min(snowflake.vy + SNOWFLAKE_GRAVITY, SNOWFLAKE_MAX_FALL);
-            snowflake.vx *= 0.9F;
             float newY = snowflake.y + snowflake.vy;
             if (newY >= snowflake.maxCy) {
                iterator.remove();
             } else {
-               snowflake.x = Mth.clamp(snowflake.x + snowflake.vx, snowflake.minCx, snowflake.maxCx);
+               snowflake.x = Mth.clamp(snowflake.x, snowflake.minCx, snowflake.maxCx);
                snowflake.y = newY;
                snowflake.angle = snowflake.angle + snowflake.rotSpeed;
             }
@@ -348,7 +347,6 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
    private static final class Snowflake {
       private float x;
       private float y;
-      private float vx;
       private float vy;
       private float angle;
       private float rotSpeed;
