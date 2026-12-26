@@ -54,7 +54,7 @@ public class ModBlocks {
         CORN_RISTRA = register(
                 "corn_ristra",
                 p -> new CornBlock(
-                        p.mapColor(MapColor.COLOR_BROWN).noCollision().instabreak().sound(SoundType.GRASS)
+                        p.mapColor(MapColor.COLOR_YELLOW).noCollision().instabreak().sound(SoundType.GRASS)
                                 .pushReaction(PushReaction.POPPED)
                 )
         );
