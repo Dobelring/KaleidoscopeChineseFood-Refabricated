@@ -1,26 +1,28 @@
 package com.bmt.kaleidoscope_chinesefood.event;
 
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.aglets.StrawHatTrinketsLootCondition;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.init.TrinketsCompatServer;
+import com.github.ysbbbbbb.kaleidoscopecookery.loot.AdvanceBlockMatchTool;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
-import net.minecraft.advancements.critereon.EntityEquipmentPredicate;
-import net.minecraft.advancements.critereon.EntityPredicate;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -60,13 +62,7 @@ public class DataMapsEvents {
                             // 剪刀剪下的草不掉种子（原版 inverted match_tool shears）
                             .when(InvertedLootItemCondition.invert(
                                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS))))
-                            // 头戴厨房乐事草帽才掉落（原版 advance_block_match_tool slot=head）
-                            .when(LootItemEntityPropertyCondition.hasProperties(
-                                    LootContext.EntityTarget.THIS,
-                                    EntityPredicate.Builder.entity()
-                                            .equipment(EntityEquipmentPredicate.Builder.equipment()
-                                                    .head(ItemPredicate.Builder.item().of(STRAW_HATS)))
-                                            .build()))
+                            .when(wearingStrawHat(ItemPredicate.Builder.item().of(STRAW_HATS).build()))
                             .when(ExplosionCondition.survivesExplosion())
                             // 原版 loot JSON 的 apply_bonus fortune uniform_bonus_count ×2
                             .apply(ApplyBonusCount.addUniformBonusCount(fortune, 2))
@@ -74,5 +70,14 @@ public class DataMapsEvents {
                 }
             }
         });
+    }
+
+    // 两个槽共用一次掉落判定，未安装饰品模组时只检查头盔槽。
+    private static LootItemCondition.Builder wearingStrawHat(ItemPredicate hat) {
+        var helmet = AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hat);
+        if (FabricLoader.getInstance().isModLoaded(TrinketsCompatServer.ID)) {
+            return helmet.or(StrawHatTrinketsLootCondition.toolMatches(hat));
+        }
+        return helmet;
     }
 }
