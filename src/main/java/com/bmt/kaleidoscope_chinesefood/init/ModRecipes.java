@@ -30,6 +30,7 @@ public class ModRecipes {
     public static RecipeBookCategory FREEZING_CATEGORY;
 
     public static void register() {
+        registerSerializer("new_year_firework_star", com.bmt.kaleidoscope_chinesefood.crafting.NewYearFireworkStarRecipe.SERIALIZER);
         PICKLE_JAR_TYPE = registerType("pickle_jar");
         PICKLE_JAR_SERIALIZER = registerSerializer("pickle_jar",
                 new RecipeSerializer<>(PickleJarRecipe.CODEC, pickleJarStreamCodec()));
