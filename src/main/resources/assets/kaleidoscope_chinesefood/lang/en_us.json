@@ -38,7 +38,7 @@
   "block.kaleidoscope_chinesefood.freezer_pink": "Pink Refrigerator",
   "block.kaleidoscope_chinesefood.freezer_yellow": "Yellow Refrigerator",
   "block.kaleidoscope_chinesefood.fu_character": "Fu Character",
-  "block.kaleidoscope_chinesefood.fu_character.tooltip": "Can be placed on walls and doors",
+  "block.kaleidoscope_chinesefood.fu_character.tooltip": "Can be placed on walls, doors and trapdoors, or used to craft a firework star.",
   "block.kaleidoscope_chinesefood.golden_apple_platter": "Golden Apple Platter",
   "block.kaleidoscope_chinesefood.hk_milk_tea": "Hong Kong Milk Tea",
   "block.kaleidoscope_chinesefood.horizontal_scroll": "Horizontal Banner",
@@ -244,5 +244,6 @@
   "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "Candied Golden Apple Skewer",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "Candied Golden Apple Skewer",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "Candied Golden Apple Skewer",
-  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "A golden apple skewer coated in crystal-clear candy. Attracts all friendly mobs."
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "A golden apple skewer coated in crystal-clear candy. Attracts all friendly mobs.",
+  "item.minecraft.firework_star.shape.kaleidoscope_chinesefood:new_year": "Happy New Year"
 }

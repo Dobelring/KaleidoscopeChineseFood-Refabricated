@@ -26,6 +26,7 @@
   "client": [
     "NewYearStarterMixin",
     "FireworkSparkParticleMixin",
+    "NewYearTooltipMixin",
     "CameraMixin",
     "EntityRendererLightMixin",
     "LevelRendererLightMixin",

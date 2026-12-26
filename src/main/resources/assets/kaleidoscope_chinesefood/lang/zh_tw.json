@@ -38,7 +38,7 @@
   "block.kaleidoscope_chinesefood.freezer_pink": "冰箱",
   "block.kaleidoscope_chinesefood.freezer_yellow": "冰箱",
   "block.kaleidoscope_chinesefood.fu_character": "福字",
-  "block.kaleidoscope_chinesefood.fu_character.tooltip": "可貼於牆面、門及活板門",
+  "block.kaleidoscope_chinesefood.fu_character.tooltip": "可貼於牆面、門及活板門，亦可用於合成煙火之星",
   "block.kaleidoscope_chinesefood.golden_apple_platter": "金蘋果拼盤",
   "block.kaleidoscope_chinesefood.hk_milk_tea": "港式絲襪奶茶",
   "block.kaleidoscope_chinesefood.horizontal_scroll": "橫批",
@@ -247,5 +247,6 @@
   "item.kaleidoscope_chinesefood.candied_golden_apple_skewer": "裹糖金蘋果串",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_upright": "裹糖金蘋果串",
   "block.kaleidoscope_chinesefood.candied_golden_apple_skewer_side": "裹糖金蘋果串",
-  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "裹著晶瑩糖衣的金蘋果串，可以吸引有友好生物"
+  "tooltip.kaleidoscope_cookery.candied_golden_apple_skewer": "裹著晶瑩糖衣的金蘋果串，可以吸引有友好生物",
+  "item.minecraft.firework_star.shape.kaleidoscope_chinesefood:new_year": "新年快樂"
 }
