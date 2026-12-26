@@ -32,7 +32,7 @@ public class CornBlock extends Block {
    private static final VoxelShape AABB_BODY = Block.box(3.5, 0.0, 3.5, 12.5, 16.0, 12.5);
 
    public CornBlock() {
-      super(Properties.of().mapColor(MapColor.COLOR_BROWN).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
+      super(Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollission().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
       this.registerDefaultState((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(IS_HEAD, true)).setValue(SHEARED, false));
    }
 
