@@ -5,7 +5,7 @@
 	"texture_size": [32, 32],
 	"textures": {
 		"0": "kaleidoscope_chinesefood:block/plate/golden_apple_platter",
-		"particle": "kaleidoscope_chinesefood:block/plate/golden_apple_platter"
+		"particle": "kaleidoscope_cookery:block/plate/fruit_platter_particle"
 	},
 	"elements": [
 		{
