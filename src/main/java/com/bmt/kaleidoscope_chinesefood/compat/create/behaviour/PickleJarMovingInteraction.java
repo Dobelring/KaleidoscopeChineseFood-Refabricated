@@ -58,7 +58,7 @@ public class PickleJarMovingInteraction extends MovingInteractionBehaviour {
                 newState = state.setValue(PickleJarBlock.OPEN, true).setValue(PickleJarBlock.FERMENTING, false).setValue(PickleJarBlock.DONE, false);
             }
             ContraptionBlocks.update(contraptionEntity, localPos, newState, ContraptionBlocks.save((BlockEntity) be, level));
-            ContraptionBlocks.playSound(contraptionEntity, localPos, isOpen ? SoundEvents.BARREL_CLOSE : SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
+            ContraptionBlocks.playSound(contraptionEntity, localPos, isOpen ? SoundEvents.DECORATED_POT.placeSound().orElseThrow().value() : SoundEvents.DECORATED_POT.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
             return true;
         }
         if (state.getValue(PickleJarBlock.OPEN)) {
