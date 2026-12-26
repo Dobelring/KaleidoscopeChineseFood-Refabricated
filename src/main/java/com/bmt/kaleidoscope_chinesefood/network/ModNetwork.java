@@ -12,7 +12,8 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
  */
 public class ModNetwork {
    public static void register() {
-      PayloadTypeRegistry.playS2C().register(TextEditOpenS2CPayload.TYPE, TextEditOpenS2CPayload.STREAM_CODEC);
+      PayloadTypeRegistry.playS2C().register(FirecrackerBurst.TYPE, FirecrackerBurst.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(TextEditOpenS2CPayload.TYPE, TextEditOpenS2CPayload.STREAM_CODEC);
       PayloadTypeRegistry.playC2S().register(TextEditUpdateC2SPayload.TYPE, TextEditUpdateC2SPayload.STREAM_CODEC);
 
       ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> TextEditSessions.clear(handler.player));
