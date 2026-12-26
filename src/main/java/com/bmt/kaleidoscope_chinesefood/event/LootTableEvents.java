@@ -3,25 +3,29 @@ package com.bmt.kaleidoscope_chinesefood.event;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import com.bmt.kaleidoscope_chinesefood.mixins.accessor.LootPoolAccessor;
 import com.bmt.kaleidoscope_chinesefood.mixins.accessor.LootTableAccessor;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.aglets.StrawHatTrinketsLootCondition;
+import com.github.ysbbbbbb.kaleidoscopecookery.compat.trinkets.init.TrinketsCompatServer;
 import com.github.ysbbbbbb.kaleidoscopecookery.loot.AdvanceBlockMatchTool;
 import com.google.common.collect.ObjectArrays;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.storage.loot.LootDataManager;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
-import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.LootDataManager;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 /**
@@ -133,8 +137,17 @@ public class LootTableEvents {
             .apply(ApplyBonusCount.addUniformBonusCount(Enchantments.BLOCK_FORTUNE, 2))
             .when(LootItemRandomChanceCondition.randomChance(EGGPLANT_SEED_CHANCE))
             .when(InvertedLootItemCondition.invert(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS))))
-            .when(AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hatPredicate))
+            .when(wearingStrawHat(hatPredicate))
             .when(ExplosionCondition.survivesExplosion())
             .build();
+    }
+
+    // 两个槽共用一次掉落判定，未安装饰品模组时只检查头盔槽。
+    private static LootItemCondition.Builder wearingStrawHat(ItemPredicate hat) {
+        var helmet = AdvanceBlockMatchTool.toolMatches(EquipmentSlot.HEAD, hat);
+        if (FabricLoader.getInstance().isModLoaded(TrinketsCompatServer.ID)) {
+            return helmet.or(StrawHatTrinketsLootCondition.toolMatches(hat));
+        }
+        return helmet;
     }
 }
