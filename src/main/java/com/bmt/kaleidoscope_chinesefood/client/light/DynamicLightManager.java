@@ -148,10 +148,14 @@ public final class DynamicLightManager {
 
          for (DynamicLightManager.LightSource source : SOURCES) {
             if (source != null) {
+               double reach = source.luminance() - result - 1.0;
+               if (reach < 0) continue;
                double dx = source.x() - px;
                double dy = source.y() - py;
                double dz = source.z() - pz;
-               int light = Mth.floor(source.luminance() - Math.sqrt(dx * dx + dy * dy + dz * dz));
+               double distanceSquared = dx * dx + dy * dy + dz * dz;
+               if (distanceSquared > reach * reach) continue;
+               int light = Mth.floor(source.luminance() - Math.sqrt(distanceSquared));
                if (light > result) {
                   result = light;
                   if (light >= 15) {
