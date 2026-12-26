@@ -62,6 +62,9 @@ public class MidAutumnEventHandler {
             Map.entry(2049, LocalDate.of(2049, 9, 11)),
             Map.entry(2050, LocalDate.of(2050, 9, 30))
     );
+    private static final Set<LocalDate> NEW_YEAR_EVE = Set.of(
+            LocalDate.of(2027, 2, 5), LocalDate.of(2028, 1, 25), LocalDate.of(2029, 2, 12),
+            LocalDate.of(2030, 2, 2), LocalDate.of(2031, 1, 22), LocalDate.of(2032, 2, 10));
     private static final int FESTIVAL_DAYS = 3;
     private static final int GRANT_DELAY_TICKS = 60;
     private static final String CLAIM_DATA_NAME = "kaleidoscope_chinesefood_mid_autumn";
@@ -75,7 +78,7 @@ public class MidAutumnEventHandler {
 
     private static void onPlayerLoggedIn(ServerPlayer player) {
         LocalDate today = LocalDate.now();
-        if (isInFestival(today)) {
+        if (isInFestival(today) || NEW_YEAR_EVE.contains(today)) {
             String todayKey = today.format(DateTimeFormatter.BASIC_ISO_DATE);
             if (!todayKey.equals(getClaimedKey(player))) {
                 PENDING_PLAYERS.add(player.getUUID());
@@ -99,16 +102,17 @@ public class MidAutumnEventHandler {
             }
             PENDING_PLAYERS.remove(uuid);
             LocalDate today = LocalDate.now();
-            if (isInFestival(today)) {
+            if (isInFestival(today) || NEW_YEAR_EVE.contains(today)) {
                 String todayKey = today.format(DateTimeFormatter.BASIC_ISO_DATE);
                 if (!todayKey.equals(getClaimedKey(player))) {
                     setClaimedKey(player, todayKey);
-                    ItemStack mooncake = new ItemStack(ModItems.MOONCAKE);
-                    if (!player.getInventory().add(mooncake)) {
-                        player.drop(mooncake, false);
+                    boolean newYear = NEW_YEAR_EVE.contains(today);
+                    ItemStack gift = newYear ? com.bmt.kaleidoscope_chinesefood.crafting.NewYearFireworkStarRecipe.gift() : new ItemStack(ModItems.MOONCAKE);
+                    if (!player.getInventory().add(gift)) {
+                        player.drop(gift, false);
                     }
-                    grantAdvancement(player);
-                    player.sendSystemMessage(Component.translatable("message.kaleidoscope_chinesefood.mid_autumn_gift").withStyle(ChatFormatting.GOLD));
+                    if (!newYear) grantAdvancement(player);
+                    player.sendSystemMessage(Component.translatable(newYear ? "message.kaleidoscope_chinesefood.new_year_eve_gift" : "message.kaleidoscope_chinesefood.mid_autumn_gift").withStyle(ChatFormatting.GOLD));
                 }
             }
         }
