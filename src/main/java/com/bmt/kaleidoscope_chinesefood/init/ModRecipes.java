@@ -39,6 +39,7 @@ public class ModRecipes {
     }
 
     public static void registerAll() {
+        Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, new ResourceLocation("kaleidoscope_chinesefood", "new_year_firework_star"), com.bmt.kaleidoscope_chinesefood.crafting.NewYearFireworkStarRecipe.SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, new ResourceLocation("kaleidoscope_chinesefood", "pickle_jar"), PICKLE_JAR_SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, new ResourceLocation("kaleidoscope_chinesefood", "freezing"), FREEZING_SERIALIZER);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, new ResourceLocation("kaleidoscope_chinesefood", "refrigerating"), REFRIGERATING_SERIALIZER);
