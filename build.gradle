@@ -89,6 +89,19 @@ repositories {
 	mavenCentral()
 }
 
+// Match the producer's current artifact, even when build/libs contains older releases.
+def localModJar(String mod) {
+    def base = findProperty(mod + "Dir") ?: "../../Kaleidoscope${mod.capitalize()}-Refabricated/${project.minecraft_version}-fabric"
+    def props = file("${base}/gradle.properties")
+    if (!props.isFile()) return null
+    def metadata = new Properties()
+    props.withInputStream { metadata.load(it) }
+    def jar = file("${base}/build/libs/${metadata.archives_base_name}-${metadata.mod_version}.jar")
+    if (!jar.isFile()) return null
+    logger.lifecycle("Using local ${mod}: ${jar}")
+    return jar
+}
+
 dependencies {
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
     modCompileOnly("dev.architectury:architectury-fabric:9.2.14") { transitive = false }
@@ -103,7 +116,8 @@ dependencies {
 	modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forgeconfigapiport_version}"
 
 	// Kaleidoscope Cookery (hard dependency: BowlFoodOnlyItem, ModEffects, recipe types)
-	modImplementation "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}"
+	def cookeryJar = localModJar("cookery")
+	modImplementation(cookeryJar ? files(cookeryJar) : "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}")
 	// Kaleidoscope Doll (soft integration: contributor dolls)
 	modImplementation "maven.modrinth:kaleidoscope-doll:${project.kaleidoscope_doll_version}"
 
@@ -121,8 +135,13 @@ dependencies {
 	}
 	// Kaleidoscope Tavern (soft integration: 水龙头给汤锅/茶壶注水注岩浆。
 	// mixin 配置由 TavernMixinConfigPlugin 守卫，未装 tavern 时整份配置不生效)
-	modCompileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
-		exclude(group: "net.fabricmc.fabric-api")
+	def tavernJar = localModJar("tavern")
+	if (tavernJar) {
+		modCompileOnly files(tavernJar)
+	} else {
+		modCompileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
+			exclude(group: "net.fabricmc.fabric-api")
+		}
 	}
 	// cookery 1.5.1 的 VitalityEvent 引用 Porting Lib 的 entity 模块，但 cookery 只内嵌了
 	// base/loot/transfer；该模块平时由 Create 的嵌套 jar 提供。dev 运行环境需要补上，
