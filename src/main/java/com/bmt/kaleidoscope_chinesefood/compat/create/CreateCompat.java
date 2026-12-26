@@ -23,6 +23,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
  */
 public class CreateCompat {
     public static void register() {
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> ContraptionVirtualBlockEntities.clear());
         MovingInteractionBehaviour.REGISTRY.register(ModBlocks.FREEZER, new FreezerMovingInteraction());
         MovingInteractionBehaviour.REGISTRY.register(ModBlocks.PICKLE_JAR, new PickleJarMovingInteraction());
         MovingInteractionBehaviour.REGISTRY.register(ModBlocks.BOWL_STACK, new BowlStackMovingInteraction());
