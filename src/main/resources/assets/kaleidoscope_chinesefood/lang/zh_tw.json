@@ -138,7 +138,7 @@
   "message.kaleidoscope_chinesefood.start_fermenting": "§f開始發酵...",
   "message.kaleidoscope_chinesefood.fermenting_remaining": "§f發酵中，剩餘 %d 秒",
   "message.kaleidoscope_chinesefood.pickle_jar.need_container": "§f需要%s來取出",
-  "message.kaleidoscope_chinesefood.mid_autumn_gift": "中秋節快樂！祝你花好月圓，闔家團圓～",
+  "message.kaleidoscope_chinesefood.mid_autumn_gift": "[森羅物语:國味]中秋節快樂！祝你花好月圓，闔家團圓～",
   "effect.kaleidoscope_chinesefood.lava_swim": "岩漿暢游",
   "effect.kaleidoscope_chinesefood.lava_swim.description": "允許玩家在岩漿中游泳，免疫火焰並獲得夜視",
   "advancement.kaleidoscope_chinesefood.first_step.title": "醃醃醃！",
