@@ -26,6 +26,8 @@
     "accessor.TrapDoorBlockAccessor"
   ],
   "client": [
+    "NewYearStarterMixin",
+    "FireworkSparkParticleMixin",
     "CameraMixin",
     "EntityRendererLightMixin",
     "LightCoordsUtilLightMixin",
