@@ -40,6 +40,19 @@ repositories {
 	}
 }
 
+// Match the producer's current artifact, even when build/libs contains older releases.
+def localModJar(String mod) {
+    def base = findProperty(mod + "Dir") ?: "../../Kaleidoscope${mod.capitalize()}-Refabricated/${project.minecraft_version}-fabric"
+    def props = file("${base}/gradle.properties")
+    if (!props.isFile()) return null
+    def metadata = new Properties()
+    props.withInputStream { metadata.load(it) }
+    def jar = file("${base}/build/libs/${metadata.archives_base_name}-${metadata.mod_version}.jar")
+    if (!jar.isFile()) return null
+    logger.lifecycle("Using local ${mod}: ${jar}")
+    return jar
+}
+
 dependencies {
     modCompileOnly("curse.maven:create-fly-1346281:7658527") { transitive = false }
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
@@ -49,7 +62,8 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings loom.officialMojangMappings()
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}-fabric+mc${project.minecraft_version}"
+	def cookeryJar = localModJar("cookery")
+	modImplementation(cookeryJar ? files(cookeryJar) : "maven.modrinth:kaleidoscope-cookery-refabricated:${project.kaleidoscope_cookery_version}-fabric+mc${project.minecraft_version}")
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.11.1"
 
