@@ -22,6 +22,7 @@ public class ModRecipes {
     public static RecipeSerializer<FreezingRecipe> FREEZING_SERIALIZER;
 
     public static void register() {
+        registerSerializer("new_year_firework_star", com.bmt.kaleidoscope_chinesefood.crafting.NewYearFireworkStarRecipe.SERIALIZER);
         PICKLE_JAR_TYPE = registerType("pickle_jar");
         PICKLE_JAR_SERIALIZER = registerSerializer("pickle_jar", new PickleJarRecipe.Serializer());
         REFRIGERATING_TYPE = registerType("refrigerating");
