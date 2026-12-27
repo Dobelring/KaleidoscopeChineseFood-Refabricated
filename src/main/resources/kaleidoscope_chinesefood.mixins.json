@@ -32,11 +32,8 @@
     "NewYearRocketTooltipMixin",
     "CameraMixin",
     "EntityRendererLightMixin",
-    "GuiTooltipMixin",
     "LightCoordsUtilLightMixin",
     "LocalPlayerMixin",
-    "TooltipMixin",
-    "accessor.ClientTextTooltipAccessor",
     "accessor.RenderTypeInvoker"
   ],
   "injectors": {
