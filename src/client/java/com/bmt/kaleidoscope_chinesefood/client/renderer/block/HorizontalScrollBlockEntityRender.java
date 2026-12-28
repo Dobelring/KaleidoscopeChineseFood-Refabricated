@@ -2,6 +2,7 @@ package com.bmt.kaleidoscope_chinesefood.client.renderer.block;
 
 import com.bmt.kaleidoscope_chinesefood.block.HorizontalScrollBlock;
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
+import com.bmt.kaleidoscope_chinesefood.client.renderer.GlyphMetrics;
 import com.bmt.kaleidoscope_chinesefood.config.ClientConfig;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -49,15 +50,14 @@ public class HorizontalScrollBlockEntityRender implements BlockEntityRenderer<Ho
             float scale = ClientConfig.BANNER_TEXT_SCALE;
             poseStack.scale(scale, -scale, scale);
             float charWidth = ClientConfig.BANNER_CHAR_WIDTH;
-            float totalContentWidth = text.length() * charWidth;
-            float unitCenterOffset = (totalWidth - 1) * 8.0F;
-            float textCenterOffset = -totalContentWidth / 2.0F;
-            float extraOffset = switch (totalWidth) {
-               case 1 -> ClientConfig.BANNER_SINGLE_OFFSET;
-               case 2 -> ClientConfig.BANNER_DOUBLE_OFFSET;
-               default -> ClientConfig.BANNER_TRIPLE_OFFSET;
+            // 旧版水平偏移默认值包含拼接补偿，只保留玩家相对默认值的微调。
+            float offset = switch (totalWidth) {
+               case 1 -> ClientConfig.BANNER_SINGLE_OFFSET - ClientConfig._BANNER_SINGLE_OFFSET.getDefault().floatValue();
+               case 2 -> ClientConfig.BANNER_DOUBLE_OFFSET - ClientConfig._BANNER_DOUBLE_OFFSET.getDefault().floatValue();
+               default -> ClientConfig.BANNER_TRIPLE_OFFSET - ClientConfig._BANNER_TRIPLE_OFFSET.getDefault().floatValue();
             };
-            float baseX = unitCenterOffset + textCenterOffset + extraOffset;
+            float centerX = (totalWidth - 1) * 0.5F / scale + offset;
+            float firstCenterX = centerX - (text.length() - 1) * charWidth / 2.0F;
             float currentY = ClientConfig.BANNER_VERTICAL_OFFSET;
             Style style = Style.EMPTY.withFont(COUPLET_FONT);
             int color = glowing ? GLOW_COLOR : 0;
@@ -65,7 +65,8 @@ public class HorizontalScrollBlockEntityRender implements BlockEntityRenderer<Ho
 
             for (int i = 0; i < text.length(); i++) {
                FormattedCharSequence seq = Component.literal(String.valueOf(text.charAt(i))).withStyle(style).getVisualOrderText();
-               float x = baseX + i * charWidth;
+               GlyphMetrics.InkBox ink = GlyphMetrics.measure(this.font, COUPLET_FONT, text.charAt(i));
+               float x = firstCenterX + i * charWidth - (ink.left() + ink.right()) / 2.0F;
                Matrix4f pose = poseStack.last().pose();
                if (glowing) {
                   this.font.drawInBatch8xOutline(seq, x, currentY, color, 0, pose, bufferSource, light);
