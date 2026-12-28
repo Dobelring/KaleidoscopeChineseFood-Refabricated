@@ -74,19 +74,14 @@ public class HorizontalScrollBlockEntityRender implements BlockEntityRenderer<Ho
       float scale = ClientConfig.BANNER_TEXT_SCALE;
       poseStack.scale(scale, -scale, scale);
       float charWidth = ClientConfig.BANNER_CHAR_WIDTH;
-      float totalContentWidth = text.length() * charWidth;
-      float unitCenterOffset = (state.totalWidth - 1) * 8.0F;
-      float textCenterOffset = -totalContentWidth / 2.0F;
-      float extraOffset;
-      if (state.totalWidth == 1) {
-         extraOffset = ClientConfig.BANNER_SINGLE_OFFSET;
-      } else if (state.totalWidth == 2) {
-         extraOffset = ClientConfig.BANNER_DOUBLE_OFFSET;
-      } else {
-         extraOffset = ClientConfig.BANNER_TRIPLE_OFFSET;
-      }
-
-      float baseX = unitCenterOffset + textCenterOffset + extraOffset;
+      // 旧版水平偏移默认值包含拼接补偿，只保留玩家相对默认值的微调。
+      float offset = switch (state.totalWidth) {
+         case 1 -> ClientConfig.BANNER_SINGLE_OFFSET - ClientConfig._BANNER_SINGLE_OFFSET.getDefault().floatValue();
+         case 2 -> ClientConfig.BANNER_DOUBLE_OFFSET - ClientConfig._BANNER_DOUBLE_OFFSET.getDefault().floatValue();
+         default -> ClientConfig.BANNER_TRIPLE_OFFSET - ClientConfig._BANNER_TRIPLE_OFFSET.getDefault().floatValue();
+      };
+      float centerX = (state.totalWidth - 1) * 0.5F / scale + offset;
+      float firstCenterX = centerX - (text.length() - 1) * charWidth / 2.0F;
       float currentY = ClientConfig.BANNER_VERTICAL_OFFSET;
       Style coupletStyle = Style.EMPTY.withFont(new FontDescription.Resource(COUPLET_FONT));
       int color = state.glowing ? GLOW_COLOR : NORMAL_COLOR;
@@ -94,7 +89,8 @@ public class HorizontalScrollBlockEntityRender implements BlockEntityRenderer<Ho
 
       for (int i = 0; i < text.length(); i++) {
          FormattedCharSequence singleChar = Component.literal(String.valueOf(text.charAt(i))).withStyle(coupletStyle).getVisualOrderText();
-         float x = baseX + i * charWidth;
+         GlyphMetrics.InkBox ink = GlyphMetrics.measure(COUPLET_FONT, text.charAt(i));
+         float x = firstCenterX + i * charWidth - (ink.left() + ink.right()) / 2.0F;
          submitNodeCollector.submitText(poseStack, x, currentY, singleChar, false, DisplayMode.POLYGON_OFFSET, light, color, 0, 0);
       }
 
