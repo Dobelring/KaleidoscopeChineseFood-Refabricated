@@ -34,6 +34,9 @@
     "EntityRendererLightMixin",
     "LightCoordsUtilLightMixin",
     "LocalPlayerMixin",
+    "accessor.BakedSheetGlyphAccessor",
+    "accessor.FontManagerAccessor",
+    "accessor.MinecraftFontManagerAccessor",
     "accessor.RenderTypeInvoker"
   ],
   "injectors": {
