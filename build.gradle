@@ -68,7 +68,7 @@ dependencies {
 	modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.11.1"
 
 	// Optional compat integrations (compileOnly - not bundled)
-	modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
+	modCompileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}") { transitive = false }
 	modCompileOnly "maven.modrinth:jade:${project.jade_version}"
 	modCompileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${project.rrv_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
