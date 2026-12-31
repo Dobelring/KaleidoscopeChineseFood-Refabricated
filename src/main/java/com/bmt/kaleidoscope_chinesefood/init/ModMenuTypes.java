@@ -13,8 +13,7 @@ public class ModMenuTypes {
     public static MenuType<FreezerMenu> FREEZER_BOTTOM_MENU;
 
     public static void register() {
-        // Two menu types so the client receives the correct compartment size (36 vs 54)
-        // without needing a custom network sync payload.
+        // 用菜单类型区分 36 格和 54 格，无需额外同步容量。
         FREEZER_TOP_MENU = Registry.register(
                 BuiltInRegistries.MENU,
                 KaleidoscopeChineseFood.id("freezer_top_menu"),

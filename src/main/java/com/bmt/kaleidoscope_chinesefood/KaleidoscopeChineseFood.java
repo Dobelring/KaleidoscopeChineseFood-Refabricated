@@ -48,13 +48,8 @@ public class KaleidoscopeChineseFood implements ModInitializer {
     public void onInitialize() {
         ModConfig.init();
         ModEffects.register();
-        ModTea.init(); // 茶杯效果是懒加载 supplier，注册期不读取 cookery 的 Holder，可留在 main 阶段
-        // 1.2.0：即时熔炼预算制引擎（对齐官方 1.1.15/1.2.0 的 InstantSmeltingEventHandler）
+        ModTea.init(); // 茶饮效果在创建茶杯时才解析。
         com.bmt.kaleidoscope_chinesefood.event.InstantSmeltingEventHandler.register();
-        // 拼盘注册放在 runFoodPhase：必须晚于 cookery 的初始化，否则会被 cookery 用它自己的命名空间代注册
-
-        // 依赖 cookery 的注册（ModFoods / ModItems / ModFoodBiteRegistry / KTItems / DataMapsEvents）
-        // 统一推迟到 runFoodPhase（client/server 入口点阶段执行）
 
         ModBlocks.register();
         ModBlockEntities.register();
@@ -63,7 +58,6 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         ModSounds.register();
         ModRecipes.register();
         ModCreativeModeTabs.register();
-        // 对联/横批编辑界面的自定义网络包
         ModNetwork.register();
 
         KaleidoscopeDollIntegration.register();
@@ -71,13 +65,12 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         LavaSwimDamageEvents.register();
         ModTriggerEvents.register();
         YellowCroakerEvents.register();
-        // 往厨房的村庄隐藏箱/主厨礼物/钓鱼表里追加国味条目
+        // 向厨房的隐藏箱、主厨礼物和钓鱼战利品表追加物品。
         ModLootTableEvents.register();
-        // 刷怪蛋进原版页 + 摘掉厨房食物页里的国味条目
+        // 调整刷怪蛋和厨房食物页的归属。
         CreativeTabEvents.register();
         com.bmt.kaleidoscope_chinesefood.event.MidAutumnEventHandler.register();
 
-        // 黄花鱼海洋生成（官方用 neoforge biome_modifier json，Fabric 走 BiomeModifications）
         BiomeModifications.addSpawn(
                 context -> context.getBiomeKey().equals(Biomes.OCEAN)
                         || context.getBiomeKey().equals(Biomes.COLD_OCEAN)
@@ -89,20 +82,13 @@ public class KaleidoscopeChineseFood implements ModInitializer {
                 6
         );
 
-        // 发射器行为注册移至 runFoodPhase（ModItems 注册之后，BlockItem 已就绪）
 
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.PICKLE_JAR_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.FREEZING_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.REFRIGERATING_SERIALIZER);
     }
 
-    /**
-     * 依赖 cookery 的注册阶段（食物消耗品、碗装食物方块/物品、数据映射）。
-     * <p>
-     * 由 client 与 server 入口点调用：这两个阶段在所有 main 入口点之后运行，
-     * 此时 cookery 必然初始化完毕，效果 Holder 与 FOOD_DATA_MAP 均已就绪。
-     * 一次性守护确保只执行一遍。
-     */
+    /** 由客户端或服务端入口调用，确保厨房已注册效果和食物数据。 */
     public static void runFoodPhase() {
         if (foodPhaseDone) {
             return;
@@ -113,19 +99,15 @@ public class KaleidoscopeChineseFood implements ModInitializer {
             }
             ModFoodBiteRegistry.init();
             ModItems.register();
-            // 拼盘：自己注册方块/物品，并把数据登记进 cookery 的 PLATE_DATA_MAP（必须晚于 cookery 初始化）
+            // 在厨房初始化后注册，保留国味的拼盘命名空间。
             ModPlateRegistry.init();
-            // 附魔拼盘的方块实体：必须晚于 ModPlateRegistry.init()，此时才拿得到拼盘方块
             ModBlockEntities.registerEnchantedPlate();
-            // 竹躺椅/竹八仙桌：注册进 cookery 命名空间
+            // 竹家具沿用厨房的命名空间。
             ModCookeryBlocks.register();
-            // 黄花鱼桶作为高汤锅汤底（对应官方 CommonRegistry 里的 registerMobSoupBase）
             SoupBaseManager.registerMobSoupBase(KaleidoscopeChineseFood.id("yellow_croaker_bucket"), ModItems.YELLOW_CROAKER_BUCKET);
-            // TeacupItem 构造器急切解析效果 supplier，此处 cookery 效果已注册完毕
             ModTea.registerTeacupBlocksAndItems();
-            // BlockItem 已注册，此时 asItem() 能解析到真实物品
+            // 方块物品注册后才能通过 asItem() 获取。
             KongmingLanternBlock.registerDispenserBehavior(ModBlocks.KONGMING_LANTERN.asItem());
-            // 1.2.0：鞭炮与黄鱼桶的发射器行为（对齐官方 CommonRegistry）
             com.bmt.kaleidoscope_chinesefood.block.FirecrackerBlock.registerDispenserBehavior();
             com.bmt.kaleidoscope_chinesefood.init.registry.YellowCroakerBucketRegister.register();
             if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
@@ -135,20 +117,15 @@ public class KaleidoscopeChineseFood implements ModInitializer {
             ModStats.register();
             ModTriggers.register();
             StrawBedSleepEvents.register();
-            // Create 联动：冰箱上下半块互附 + 整体易碎（官方 compat/create/CreateMovementChecks）
             if (FabricLoader.getInstance().isModLoaded("create")) {
                 com.bmt.kaleidoscope_chinesefood.compat.create.CreateMovementChecks.register();
-                // 1.2.0：Create 机械上的冰箱/泡菜坛/碗架虚拟驱动与 6 个移动交互行为
                 com.bmt.kaleidoscope_chinesefood.compat.create.CreateCompat.register();
-                // 竹躺椅装置座位（官方 1.1.14 三行注册依赖 kaleidoscope_contraption，该模组无 Fabric 构建）：
-                // 其缺席时改走 create-fly 原生 Seat API，与下方 contraption 守卫里的反射路径互斥
+                // 未安装装置模组时，由 Create 提供竹躺椅座位。
                 if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_contraption")) {
                     com.bmt.kaleidoscope_chinesefood.compat.create.BenchSeatChecks.register();
                 }
             }
 
-            // 1.1.10 新增：放置菜品与 Kaleidoscope Contraption 兼容（反射软依赖，
-            // create 与 kaleidoscope_contraption 均加载时才注册食物位交互行为）
             if (FabricLoader.getInstance().isModLoaded("create")
                     && FabricLoader.getInstance().isModLoaded("kaleidoscope_contraption")) {
                 com.bmt.kaleidoscope_chinesefood.compat.kaleidoscope_contraption.KaleidoscopeContraptionCompat.register();

@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(FoodBiteBlock.class)
 public abstract class FoodBiteBlockMixin {
-    // Cookery 1.7.0.3 and 1.7.0.4 use the base effect duration when eating a placed dish.
+    // 厨房 1.7.0.3 和 1.7.0.4 未按品质调整已放置菜品的效果时长。
     @WrapOperation(
             method = "eat",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;addEffect(Lnet/minecraft/world/effect/MobEffectInstance;)Z"),

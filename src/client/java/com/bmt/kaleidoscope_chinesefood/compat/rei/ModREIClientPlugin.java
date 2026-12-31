@@ -110,7 +110,7 @@ public final class ModREIClientPlugin implements REIClientPlugin {
             return category;
         }
 
-        // These displays are built locally from recipes already synchronized by Fabric.
+        // 直接使用 Fabric 已同步的配方。
         @Override
         public DisplaySerializer<RecipeDisplay> getSerializer() {
             return null;

@@ -48,7 +48,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
             cached = new CachedRecipe(manager, stack.copy(), top, lookup.get());
             cachedRecipes[slot] = cached;
         }
-        // A slot always uses the same recipe type for a given half.
+        // 同一隔层的槽位共用配方类型。
         return (Optional<T>) cached.result();
     }
    private final SimpleContainer recipeContainer = new SimpleContainer(1);

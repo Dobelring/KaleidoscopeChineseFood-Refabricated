@@ -100,7 +100,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
                     || ItemUtils.getContainerItem(stack) != Items.AIR) {
                 return stack;
             }
-            // 官方 1.1.16：每槽上限从固定 4 改为 min(4, 物品最大堆叠)
+            // 每槽最多放四件，且不超过物品堆叠上限。
             int slotLimit = maxInSlot(stack);
             ItemStack targetSlot = this.getStackInSlot(slot);
             if (!targetSlot.isEmpty()) {
@@ -331,7 +331,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         this.setChanged();
     }
 
-    /** 官方 1.1.16：单槽容量 = min(4, 物品最大堆叠)。 */
+    /** 每槽最多放四件，且不超过物品堆叠上限。 */
     private static int maxInSlot(ItemStack stack) {
         return Math.min(4, stack.getMaxStackSize());
     }
@@ -549,7 +549,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         }
     }
 
-    // ---- Container (hopper support) ----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.inventory.getContainerSize();
