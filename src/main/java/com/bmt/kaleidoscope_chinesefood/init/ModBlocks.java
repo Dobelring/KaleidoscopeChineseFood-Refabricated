@@ -46,7 +46,6 @@ public class ModBlocks {
     public static EggplantCropBlock EGGPLANT_CROP;
 
     public static void register() {
-        // 外部化 Properties 显式指定 GRASS 音效等属性
         CORN_RISTRA = register(
                 "corn_ristra",
                 p -> new CornBlock(
@@ -90,7 +89,7 @@ public class ModBlocks {
         KONGMING_LANTERN = register(
                 "kongming_lantern", p -> new KongmingLanternBlock(p.instabreak().strength(0.1F).noOcclusion().sound(SoundType.WOOD))
         );
-        // 作物属性对齐 cookery：noCollision 保证作物非实心、可被耕地承接
+        // 作物不能阻挡下方的耕地。
         EGGPLANT_CROP = register(
                 "eggplant_crop",
                 p -> new EggplantCropBlock(

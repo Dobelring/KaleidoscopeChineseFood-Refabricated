@@ -107,7 +107,6 @@ public class ModItems {
         MOONCAKE_MOLD = register("mooncake_mold", p -> new MooncakeMoldItem(p.stacksTo(1)));
         FIRECRACKER = register("firecracker", p -> new FirecrackerItem(p));
 
-        // 注册方块物品（BlockItem 需在对应 Block 注册后单独注册）
         registerBlockItem("golden_apple_platter", ModBlocks.GOLDEN_APPLE_PLATTER);
         registerBlockItem("freezer", ModBlocks.FREEZER);
         registerBlockItem("freezer_green", ModBlocks.FREEZER_GREEN);
@@ -120,13 +119,12 @@ public class ModItems {
         registerBlockItem("fu_character", ModBlocks.FU_CHARACTER);
         registerBlockItem("couplet_block", ModBlocks.COUPLET_BLOCK);
         registerBlockItem("horizontal_banner", ModBlocks.HORIZONTAL_BANNER);
-        // MOONCAKE_BLOCK 不注册独立 BlockItem：原版仅 mooncake 一个物品（MooncakeItem 指向该方块），
-        // 多注册会让 pick-block 拿到不可食用的方块物品
+        // 月饼不另注册方块物品，确保选取方块时拿到可食用的月饼。
         registerBlockItem("kongming_lantern", ModBlocks.KONGMING_LANTERN);
     }
 
     private static Item registerBlockItem(String name, Block block) {
-        // BlockItem 使用 useBlockDescriptionPrefix() 以命中 block.<ns>.<path> 语言键
+        // 方块物品沿用方块的翻译键。
         return register(name, p -> new BlockItem(block, p.useBlockDescriptionPrefix()));
     }
 

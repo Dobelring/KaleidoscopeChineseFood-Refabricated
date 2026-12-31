@@ -13,12 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/**
- * Fabric replacement for NeoForge's ViewportEvent.ComputeFogColor / RenderFog:
- * 1.21.11 的雾改为 FogEnvironment 体系，原 FogRenderer.setupColor/setupFog 与
- * RenderSystem.setShaderFog* 均已移除，因此注入岩浆雾环境：
- * 拥有熔岩畅泳效果时把雾染成橙红色并大幅延长可视距离。
- */
+/** 熔岩畅泳时将岩浆雾染成橙红色并延长可视距离。 */
 @Mixin(LavaFogEnvironment.class)
 public abstract class FogRendererMixin {
     @Inject(method = "setupFog", at = @At("TAIL"))

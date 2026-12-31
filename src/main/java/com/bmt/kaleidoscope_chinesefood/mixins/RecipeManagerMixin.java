@@ -40,7 +40,7 @@ abstract class RecipeManagerMixin {
         }
     }
 
-    // 1.3 的厨房没有独立 flex 类型。精确配方优先，只有国味模糊配方允许重复原料。
+    // 精确配方优先，只有国味模糊配方允许重复原料。
     @Inject(method = "getRecipeFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;",
             at = @At("RETURN"), cancellable = true)
     private <I extends RecipeInput, T extends Recipe<I>> void kcf$flexCooking(

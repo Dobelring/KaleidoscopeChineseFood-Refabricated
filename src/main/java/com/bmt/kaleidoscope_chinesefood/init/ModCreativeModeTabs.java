@@ -91,7 +91,6 @@ public class ModCreativeModeTabs {
                             acceptValid(output, ModBlocks.HORIZONTAL_BANNER);
                             acceptValid(output, ModBlocks.KONGMING_LANTERN);
                             acceptValid(output, ModItems.EGGPLANT_SEED);
-                            // 贡献者玩偶（1.21.11 无 doll 模组，代注册进本模组物品栏）
                             KaleidoscopeDollIntegration.DOLL_BLOCKS.forEach(block -> acceptValid(output, block));
                             if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
                                 acceptValid(output, KTItems.FROZEN_BUN);

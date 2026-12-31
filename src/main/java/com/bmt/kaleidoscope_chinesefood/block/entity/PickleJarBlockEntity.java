@@ -88,8 +88,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     @Override
     public void clearRemoved() {
         super.clearRemoved();
-        // clearRemoved 在区块加载（setBlockEntity）期间被调用，此时对世界的任何同步 getChunk
-        // 都可能永久阻塞（watchdog 死锁崩溃），因此只打标记，延迟到下一个 tick 再查配方
+        // 推迟到下一刻检查配方，避免区块加载时同步访问区块导致死锁。
         if (this.level != null && !this.level.isClientSide()) {
             this.pendingRecipeCheck = true;
         }
@@ -327,7 +326,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         }
     }
 
-    // ---- Container (hopper support) ----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.inventory.getContainerSize();

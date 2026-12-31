@@ -36,10 +36,8 @@ public class KaleidoscopeChineseFood implements ModInitializer {
     public void onInitialize() {
         ModConfig.init();
         ModEffects.register();
-        ModTea.init(); // 茶杯效果是懒加载 supplier，注册期不读取 cookery 的 Holder，可留在 main 阶段
+        ModTea.init(); // 茶饮效果在创建茶杯时才解析。
 
-        // 依赖 cookery 的注册（ModFoods / ModItems / ModFoodBiteRegistry / KTItems / DataMapsEvents）
-        // 统一推迟到 runFoodPhase（client/server 入口点阶段执行）
 
         ModBlocks.register();
         ModBlockEntities.register();
@@ -55,20 +53,13 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         LavaSwimDamageEvents.register();
         CreativeTabEventHandler.register();
 
-        // 发射器行为注册移至 runFoodPhase（ModItems 注册之后，BlockItem 已就绪）
 
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.PICKLE_JAR_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.FREEZING_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.REFRIGERATING_SERIALIZER);
     }
 
-    /**
-     * 依赖 cookery 的注册阶段（食物消耗品、碗装食物方块/物品、数据映射）。
-     * <p>
-     * 由 client 与 server 入口点调用：这两个阶段在所有 main 入口点之后运行，
-     * 此时 cookery 必然初始化完毕，效果 Holder 与 FOOD_DATA_MAP 均已就绪。
-     * 一次性守护确保只执行一遍。
-     */
+    /** 由客户端或服务端入口调用，确保厨房已注册效果和食物数据。 */
     public static void runFoodPhase() {
         if (foodPhaseDone) {
             return;
@@ -79,9 +70,8 @@ public class KaleidoscopeChineseFood implements ModInitializer {
             }
             ModFoodBiteRegistry.init();
             ModItems.register();
-            // TeacupItem 构造器急切解析效果 supplier，此处 cookery 效果已注册完毕
             ModTea.registerTeacupBlocksAndItems();
-            // BlockItem 已注册，此时 asItem() 能解析到真实物品
+            // 方块物品注册后才能通过 asItem() 获取。
             KongmingLanternBlock.registerDispenserBehavior(ModBlocks.KONGMING_LANTERN.asItem());
             if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
                 KTItems.register();

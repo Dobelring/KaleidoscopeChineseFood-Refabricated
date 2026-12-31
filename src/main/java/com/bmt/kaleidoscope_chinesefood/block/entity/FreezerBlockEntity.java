@@ -130,7 +130,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
          ContainerHelper.saveAllItems(output, this.getItems());
       }
 
-      // A hopper or menu may replace the stack after the last processing tick.
+      // 上次处理后，漏斗或菜单可能已替换槽内物品。
       for (int slot = 0; slot < items.size(); slot++) {
          refreshInput(items.get(slot), slot);
       }
