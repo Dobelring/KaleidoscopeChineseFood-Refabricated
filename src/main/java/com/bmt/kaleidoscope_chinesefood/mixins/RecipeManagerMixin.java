@@ -33,7 +33,7 @@ public abstract class RecipeManagerMixin {
         if (additions.isEmpty()) {
             return;
         }
-        // RecipeMap.create initializes Fabric's recipe synchronization index.
+        // RecipeMap.create 同时初始化 Fabric 的配方同步索引。
         var combined = new MappedRegistry<Recipe<?>>(Registries.RECIPE, Lifecycle.stable());
         this.recipes.values().forEach(recipe -> Registry.register(combined, recipe.id(), recipe.value()));
         additions.forEach(recipe -> Registry.register(combined, recipe.id(), recipe.value()));

@@ -147,11 +147,7 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
       updateGroupParts(level, pos, facing);
    }
 
-   /**
-    * 原版没有 {@code Block#onDestroyedByPlayer}（那是 NeoForge 追加的钩子），玩家破坏的唯一入口就是
-    * playerWillDestroy。在这里就地拆掉整组并掉落；掉落由本方法负责，所以战利品表是空 pools，
-    * playerDestroy 保持空实现避免双掉。
-    */
+   /** 在方块实体移除前拆除横批并处理掉落，避免重复掉落。 */
    @NotNull
    public BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
       if (!level.isClientSide()) {
@@ -191,7 +187,7 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
          return false;
       }
 
-      // 三格横批只拆中间那格时保留分组
+      // 三格横批拆掉中间一格时，整组一起掉落。
       boolean destroyAll = size == 3 && index == 1;
       if (destroyAll) {
          for (BlockPos m : members) {

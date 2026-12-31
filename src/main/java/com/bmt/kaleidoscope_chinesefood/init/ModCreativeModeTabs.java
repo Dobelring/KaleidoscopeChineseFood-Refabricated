@@ -70,7 +70,7 @@ public class ModCreativeModeTabs {
                             acceptValid(output, ModItems.DRY_POT_SPARE_RIBS);
                             acceptValid(output, ModItems.YANGZHOU_FRIED_RICE);
                             acceptValid(output, ModItems.LAMB_PILAF);
-                            // 肠粉/四喜丸子已改为可放置菜品，由下方 FOOD_DATA_MAP 循环统一加入
+                            // 可放置的菜品统一从厨房的食物表中添加。
                             FoodBiteRegistry.FOOD_DATA_MAP.forEach((resourceLocation, foodData) -> {
                                 if (resourceLocation.getNamespace().equals("kaleidoscope_chinesefood")) {
                                     Item item = BuiltInRegistries.ITEM.getValue(resourceLocation);
@@ -101,11 +101,9 @@ public class ModCreativeModeTabs {
                             acceptValid(output, ModBlocks.COUPLET);
                             acceptValid(output, ModBlocks.HORIZONTAL_BANNER);
                             acceptValid(output, ModBlocks.KONGMING_LANTERN);
-                            // 竹家具注册在 cookery 命名空间（见 ModCookeryBlocks）
+                            // 竹家具沿用厨房的命名空间。
                             acceptValid(output, ModCookeryBlocks.STRIPPED_BAMBOO_EIGHT_IMMORTALS_TABLE_ITEM);
                             acceptValid(output, ModCookeryBlocks.STRIPPED_BAMBOO_BENCH_ITEM);
-                            // 黄鱼刷怪蛋进原版刷怪蛋页（见 CreativeTabEvents）
-                            // 贡献者玩偶（1.21.11 无 doll 模组，代注册进本模组物品栏）
                             KaleidoscopeDollIntegration.DOLL_BLOCKS.forEach(block -> acceptValid(output, block));
                             if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
                                 acceptValid(output, KTItems.FROZEN_BUN);

@@ -26,7 +26,6 @@ public class ModBlockEntities {
     public static BlockEntityType<EnchantedPlateBlockEntity> ENCHANTED_PLATE;
 
     public static void register() {
-        // 使用 Fabric API 的 FabricBlockEntityTypeBuilder 注册方块实体
         FREEZER = register("freezer", FabricBlockEntityTypeBuilder.create(FreezerBlockEntity::new, ModBlocks.FREEZER, ModBlocks.FREEZER_GREEN, ModBlocks.FREEZER_ORANGE, ModBlocks.FREEZER_PINK, ModBlocks.FREEZER_LIGHT_BLUE, ModBlocks.FREEZER_YELLOW));
         PICKLE_JAR = register("pickle_jar", FabricBlockEntityTypeBuilder.create(PickleJarBlockEntity::new, ModBlocks.PICKLE_JAR));
         BOWL_STACK = register("bowl_stack", FabricBlockEntityTypeBuilder.create(BowlStackBlockEntity::new, ModBlocks.BOWL_STACK));
@@ -37,13 +36,7 @@ public class ModBlockEntities {
         HORIZONTAL_BANNER = register("horizontal_scroll", FabricBlockEntityTypeBuilder.create(HorizontalScrollBlockEntity::new, ModBlocks.HORIZONTAL_BANNER));
     }
 
-    /**
-     * 附魔金苹果拼盘的方块实体。
-     * <p>
-     * 必须晚于 {@link ModPlateRegistry#init()} 调用：拼盘方块是本模组在 food phase 自己注册的，
-     * 此时才拿得到真实方块引用。26.1.2 的 BlockEntityType 构造器是 private，无法用
-     * "子类 + 覆写 isValid" 的方式绕开时序（1.21.1 的写法在此不适用）。
-     */
+    /** 须在 {@link ModPlateRegistry#init()} 注册拼盘方块后调用。 */
     public static void registerEnchantedPlate() {
         if (ENCHANTED_PLATE != null) {
             return;
