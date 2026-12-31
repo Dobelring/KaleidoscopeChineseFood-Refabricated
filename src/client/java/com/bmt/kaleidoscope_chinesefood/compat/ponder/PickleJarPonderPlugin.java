@@ -26,7 +26,7 @@ public final class PickleJarPonderPlugin implements PonderPlugin {
 
     @Override
     public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
-        // Older releases of the base mod have no Ponder categories.
+        // 仅在厨房提供 Ponder 插件时添加分类。
         ResourceLocation tag = ResourceLocation.fromNamespaceAndPath("kaleidoscope_cookery", "kitchen_blocks");
         if (PonderIndex.streamPlugins().anyMatch(plugin -> tag.getNamespace().equals(plugin.getModId()))) {
             helper.addToTag(tag).add(COMPONENT);

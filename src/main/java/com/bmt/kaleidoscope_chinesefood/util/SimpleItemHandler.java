@@ -15,10 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Minimal Fabric replacement for NeoForge's {@code ItemStackHandler}.
- * Implements {@link Container} so hoppers can interact with the owning block entity.
- */
+/** 实现 {@link Container}，支持漏斗存取。 */
 public class SimpleItemHandler implements Container {
     private final NonNullList<ItemStack> stacks;
     private final int size;
@@ -28,7 +25,6 @@ public class SimpleItemHandler implements Container {
         this.stacks = NonNullList.withSize(size, ItemStack.EMPTY);
     }
 
-    // ----- Container -----
     @Override
     public int getContainerSize() {
         return this.size;
@@ -90,7 +86,7 @@ public class SimpleItemHandler implements Container {
         }
     }
 
-    // ----- ItemStackHandler-like API -----
+    // 物品存取
     public int getSlots() {
         return this.getContainerSize();
     }
@@ -213,7 +209,7 @@ public class SimpleItemHandler implements Container {
         }
     }
 
-    // ----- NBT -----
+    // 数据读写
     // 采用密集格式序列化：每个槽位都写条目，加载前先全量清空，对旧存档的稀疏标签同样兼容。
     public CompoundTag serializeNBT(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
@@ -221,7 +217,7 @@ public class SimpleItemHandler implements Container {
         net.minecraft.nbt.ListTag items = new net.minecraft.nbt.ListTag();
         for (int i = 0; i < this.size; i++) {
             ItemStack stack = this.stacks.get(i);
-            // 空槽不落条目：只有 Slot 的条目在读取侧会让 ItemStack.parse 打 error 日志
+            // 跳过空槽，避免读取时解析失败。
             if (stack.isEmpty()) {
                 continue;
             }
@@ -241,7 +237,7 @@ public class SimpleItemHandler implements Container {
         net.minecraft.nbt.ListTag items = tag.getList("Items", net.minecraft.nbt.Tag.TAG_COMPOUND);
         for (int i = 0; i < items.size(); i++) {
             CompoundTag entry = items.getCompound(i);
-            // 兼容旧存档里"只有 Slot 的空槽条目"，ItemStack.parse 对其会打 error 日志
+            // 跳过旧存档中只有槽位编号的空条目。
             if (!entry.contains("id")) {
                 continue;
             }

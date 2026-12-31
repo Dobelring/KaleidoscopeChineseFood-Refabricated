@@ -21,13 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * 1.1.10 起:为 c:crops/corn 标签里的每个玉米作物动态生成"1 玉米串 → 6×该作物"的
- * 无序拆解配方(JSON 无法表达按输入变化产出)。
- * <p>
- * 1.2.0:注入方式从 TAIL 直塞配方对象改为 HEAD 注入 JSON——合成配方走原版解析,
- * 可进配方书、可被数据包覆盖(对齐官方)。
- */
+/** 为玉米标签中的每种作物生成玉米串拆解配方，允许数据包覆盖。 */
 @Mixin(RecipeManager.class)
 public abstract class RecipeManagerMixin {
     @Unique

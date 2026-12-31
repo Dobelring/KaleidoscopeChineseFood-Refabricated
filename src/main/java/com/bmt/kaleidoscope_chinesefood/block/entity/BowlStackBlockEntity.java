@@ -28,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class BowlStackBlockEntity extends BlockEntity implements Container {
     public static final int MAX_BOWL_COUNT = 3;
-    // 1.2.0:新增拉碗黑名单方块 tag(排除合成炉等),且任意容器(含漏斗)都可拉
+    // 允许容器拉取碗，黑名单中的方块除外。
     public static final TagKey<Block> PULL_BLACKLIST = TagKey.create(Registries.BLOCK, KaleidoscopeChineseFood.id("bowl_stack_pull_blacklist"));
     private static final int AUTO_PULL_INTERVAL = 10;
     private int pullCooldown = 0;
@@ -150,7 +150,7 @@ public class BowlStackBlockEntity extends BlockEntity implements Container {
         return this.itemHandler.extractItem(0, 1, false);
     }
 
-    // ----- Container delegation (enables hopper interaction) -----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.itemHandler.getContainerSize();

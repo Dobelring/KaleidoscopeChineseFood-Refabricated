@@ -37,11 +37,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * 1.2.0:存取逻辑重做——pickle_jar_blacklist tag、有容器剩余物的物品(碗装/瓶装)禁止放入、
- * 取出需手持对应容器(need_container 提示,取出量按手持容器数)、无容器产物须空手取、
- * 取出前检查背包空间、蜂蜜瓶等容器判定走 cookery ItemUtils.getContainerItem(无容器 = AIR)。
- */
+/** 漏斗不能存取带容器的物品。玩家取出产物时须手持对应容器或空手。 */
 public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Container {
     public static final int SLOT_LIMIT = 4;
     public static final int TOTAL_SLOTS = 4;
@@ -86,7 +82,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
             if (stack.isEmpty() || stack.is(PICKLE_JAR_BLACKLIST) || ItemUtils.getContainerItem(stack) != Items.AIR) {
                 return stack;
             }
-            // 官方 1.1.16:每槽上限从固定 4 改为 min(4, 物品最大堆叠)
+            // 每槽最多放四件，且不超过物品堆叠上限。
             int slotLimit = maxInSlot(stack);
             ItemStack targetSlot = this.getStackInSlot(slot);
             if (!targetSlot.isEmpty()) {
@@ -153,7 +149,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
                 if (stack.isEmpty()) {
                     return ItemStack.EMPTY;
                 } else {
-                    // 1.2.0:有容器剩余物的产物不允许漏斗抽走
+                    // 漏斗不能抽取带容器的产物。
                     if (ItemUtils.getContainerItem(stack) != Items.AIR) {
                         return ItemStack.EMPTY;
                     }
@@ -184,7 +180,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         super(ModBlockEntities.PICKLE_JAR, pos, state);
     }
 
-    /** 统一刷新入口:setChanged + 状态同步 + 向附近玩家显式推送 BE 数据包(渲染立即刷新)。 */
+    /** 同步方块状态和方块实体数据，刷新客户端渲染。 */
     public void refresh() {
         super.setChanged();
         if (this.level instanceof ServerLevel serverLevel) {
@@ -203,8 +199,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     @Override
     public void clearRemoved() {
         super.clearRemoved();
-        // clearRemoved 在区块加载(promotePendingBlockEntity)期间被调用,此时对世界的任何同步 getChunk
-        // 都可能 getChunkBlocking 永久阻塞(watchdog 死锁崩溃),因此只打标记,延迟到下一个 tick 再查配方
+        // 推迟到下一刻检查配方，避免区块加载时同步访问区块导致死锁。
         if (this.level != null && !this.level.isClientSide) {
             this.pendingRecipeCheck = true;
         }
@@ -339,7 +334,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         this.setChanged();
     }
 
-    /** 官方 1.1.16:单槽容量 = min(4, 物品最大堆叠)。 */
+    /** 每槽最多放四件，且不超过物品堆叠上限。 */
     private static int maxInSlot(ItemStack stack) {
         return Math.min(4, stack.getMaxStackSize());
     }
@@ -386,7 +381,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
             stack.shrink(totalInserted);
         }
 
-        // 1.2.0:有容器剩余物的物品,插入后把容器部分返还玩家(如蜂蜜瓶插入后返还玻璃瓶)
+        // 放入原料后将剩余容器返还给玩家。
         if (container != Items.AIR) {
             ItemUtils.getItemToLivingEntity((LivingEntity)player, container.getDefaultInstance().copyWithCount(totalInserted));
         }
@@ -571,7 +566,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         this.refresh();
     }
 
-    // ---- Container (hopper support) ----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.inventory.getContainerSize();

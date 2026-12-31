@@ -17,7 +17,7 @@ public abstract class FireworkSparkParticleMixin extends SimpleAnimatedParticle 
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void chinesefood$extendNewYearLifetime(CallbackInfo ci) {
-        // NewYearStarterMixin supplies the launch velocity. Keep vanilla spark physics.
+        // 初速度由 NewYearStarterMixin 设置，后续沿用原版运动逻辑。
         if (NewYearShape.creating) lifetime += 40;
     }
 }

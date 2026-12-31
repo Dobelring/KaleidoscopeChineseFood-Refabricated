@@ -46,9 +46,7 @@ public class KaleidoscopeChineseFood implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        // cookery 的效果 Holder 只在它自己的初始化阶段赋值，而 chinesefood 按 mod id 排在它之前；
-        // 下面 ModFoods 建 FoodProperties 时要用到这些 Holder，所以提前把它注册掉
-        // （CookeryModEffectsMixin 保证 cookery 之后那次调用变成空操作）
+        // 食物属性依赖厨房的效果，提前注册并由混入防止重复注册。
         com.github.ysbbbbbb.kaleidoscopecookery.init.ModEffects.registerEffects();
 
         ModConfig.init();
@@ -56,18 +54,17 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         ModTea.init();
         ModFoodBiteRegistry.init();
         ModPlateRegistry.init();
-        // 开发环境 loader 会随机打乱 mod 初始化顺序：cookery 若已先行完成三张表的遍历，
-        // 上面的条目不会再被代注册，需在此按 cookery 同款行为补注册（正常顺序下此调用为空操作）
+        // 若厨房已完成注册，补注册遗漏的条目。
         CookerySelfRegistration.registerBlocksIfCookeryAlreadyInitialized();
         if (!FabricLoader.getInstance().isModLoaded("kaleidoscope_twilight")) {
             KTItems.register();
         }
 
-        // 实体类型必须先于物品注册：黄花鱼桶 / 刷怪蛋在构造时就要拿到 EntityType
+        // 黄花鱼桶和刷怪蛋需要已注册的实体类型。
         ModEntities.register();
         ModBlocks.register();
         ModItems.register();
-        // 竹制家具注册在 cookery 命名空间下
+        // 竹家具沿用厨房的命名空间。
         ModCookeryBlocks.register();
         ModBlockEntities.register();
         ModMenuTypes.register();
@@ -89,24 +86,18 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         VillagerTradeEvents.register();
         CreativeTabEventHandler.register();
         MidAutumnEventHandler.register();
-        // 1.2.0:即时熔炼预算制 + instantSmeltingOnlyOres 配置
         com.bmt.kaleidoscope_chinesefood.event.InstantSmeltingEventHandler.register();
 
-        // 1.1.10 新增：放置菜品与 Kaleidoscope Contraption 兼容（反射软依赖，
-        // create 与 kaleidoscope_contraption 均加载时才注册食物位交互行为）
         if (FabricLoader.getInstance().isModLoaded("create")
                 && FabricLoader.getInstance().isModLoaded("kaleidoscope_contraption")) {
             com.bmt.kaleidoscope_chinesefood.compat.kaleidoscope_contraption.KaleidoscopeContraptionCompat.register();
         }
 
         KongmingLanternBlock.registerDispenserBehavior(ModBlocks.KONGMING_LANTERN.asItem());
-        // 1.2.0 新功能:鞭炮发射器行为 + 黄鱼桶发射器行为(像水桶一样倒水放鱼)
         com.bmt.kaleidoscope_chinesefood.block.FirecrackerBlock.registerDispenserBehavior();
         com.bmt.kaleidoscope_chinesefood.init.registry.YellowCroakerBucketRegister.register();
 
-        // 黄花鱼桶作为高汤锅汤底（1.1.11 新增，对应官方 CommonRegistry 里的 registerMobSoupBase）
         SoupBaseManager.registerMobSoupBase(KaleidoscopeChineseFood.id("yellow_croaker_bucket"), ModItems.YELLOW_CROAKER_BUCKET);
-        // 黄花鱼海洋生成（官方用 neoforge biome_modifier json，Fabric 走 BiomeModifications）
         BiomeModifications.addSpawn(
                 context -> context.getBiomeKey().equals(Biomes.OCEAN)
                         || context.getBiomeKey().equals(Biomes.COLD_OCEAN)

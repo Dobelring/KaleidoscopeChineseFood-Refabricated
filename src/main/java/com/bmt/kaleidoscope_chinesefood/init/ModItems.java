@@ -117,7 +117,6 @@ public class ModItems {
                 () -> new MobBucketItem(ModEntities.YELLOW_CROAKER, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1))
         );
         YELLOW_CROAKER_SPAWN_EGG = register(
-                // 1.21.1 官方 1.2.0:刷怪蛋颜色 15181583/9274720 → 15651692/11511423
                 "yellow_croaker_spawn_egg", () -> new SpawnEggItem(ModEntities.YELLOW_CROAKER, 15651692, 11511423, new Item.Properties())
         );
         GOLDEN_APPLE_SKEWER = register("golden_apple_skewer", () -> new FruitSkewerItem(ModFoods.GOLDEN_APPLE_SKEWER));
@@ -138,7 +137,7 @@ public class ModItems {
         DIANHONG_TEA_BAG = register("dianhong_tea_bag", () -> new Item(new Item.Properties()));
         STRAW_BED = register("straw_bed", () -> new BedItem(ModBlocks.STRAW_BED, new Item.Properties().stacksTo(16)));
 
-        // plain block items that were auto-registered alongside their blocks on NeoForge
+        // 普通方块物品
         registerBlockItem("freezer", ModBlocks.FREEZER);
         registerBlockItem("freezer_green", ModBlocks.FREEZER_GREEN);
         registerBlockItem("freezer_orange", ModBlocks.FREEZER_ORANGE);
@@ -150,7 +149,7 @@ public class ModItems {
         registerBlockItem("fu_character", ModBlocks.FU_CHARACTER);
         registerBlockItem("couplet", ModBlocks.COUPLET);
         registerBlockItem("horizontal_scroll", ModBlocks.HORIZONTAL_SCROLL);
-        // 注:1.2.0 官方无 "mooncake_block" 独立物品——月饼物品就是 "mooncake"(MooncakeItem);盐物品就是 "salt"(上方 SALT)
+        // 月饼和盐沿用已有物品。
         registerBlockItem("kongming_lantern", ModBlocks.KONGMING_LANTERN);
     }
 

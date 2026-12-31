@@ -64,7 +64,6 @@ public class ModBlocks {
                 "bowl_stack", () -> new BowlStackBlock(Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(SoundType.WOOD).noOcclusion())
         );
         SALT_BLOCK = register(
-                // 1.21.1 官方 1.2.0 改 id:salt_block→salt(物品 id "salt" 不变)
                 "salt", () -> new SaltBlock(Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.1F).noOcclusion().sound(SoundType.GLASS))
         );
         FIRECRACKER = register(
@@ -77,7 +76,6 @@ public class ModBlocks {
                 "couplet", () -> new CoupletBlock(Properties.of().mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(SoundType.WOOL))
         );
         HORIZONTAL_SCROLL = register(
-                // 1.21.1 官方 1.2.0 改 id:horizontal_banner→horizontal_scroll(物品 id 同步改名)
                 "horizontal_scroll", () -> new HorizontalScrollBlock(Properties.of().mapColor(MapColor.FIRE).strength(0.0F).noOcclusion().sound(SoundType.WOOL))
         );
         CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT = register(
@@ -89,11 +87,9 @@ public class ModBlocks {
                 () -> new CandiedSkewerBlock(4, () -> ModItems.CANDIED_GOLDEN_APPLE_SKEWER, 0, false)
         );
         MOONCAKE_BLOCK = register(
-                // 1.21.1 官方 1.2.0 改 id:mooncake_block→mooncake(物品 id "mooncake" 不变)
                 "mooncake", () -> new MooncakeBlock(Properties.of().mapColor(MapColor.WOOD).strength(0.1F).noOcclusion().sound(SoundType.WOOD))
         );
         KONGMING_LANTERN = register(
-                // 1.21.1 官方 1.2.0:孔明灯 lightLevel(14)
                 "kongming_lantern",
                 () -> new KongmingLanternBlock(
                         Properties.of().mapColor(MapColor.FIRE).strength(0.1F, 0.8F).noOcclusion().lightLevel(state -> 14).sound(SoundType.WOOL)
@@ -112,7 +108,7 @@ public class ModBlocks {
                         )
                         .build()
         );
-        // lazy suppliers break the crop-block <-> seed-item registration cycle
+        // 延迟获取种子，避免作物和种子循环依赖。
         EGGPLANT_CROP = register("eggplant_crop", () -> new EggplantCropBlock(() -> ModItems.EGGPLANT, () -> ModItems.EGGPLANT_SEED));
         STRAW_BED = register(
                 "straw_bed", () -> new StrawBedBlock(Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.2F).sound(SoundType.GRASS).noOcclusion().ignitedByLava())

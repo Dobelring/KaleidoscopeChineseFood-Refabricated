@@ -47,9 +47,8 @@ public class ModBlockEntities {
         ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), PICKLE_JAR);
         ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), BOWL_STACK);
         FIRECRACKER = register("firecracker", Builder.of(FirecrackerBlockEntity::new, new Block[]{ModBlocks.FIRECRACKER}).build(null));
-        // 1.21.1 官方 1.2.0 改 id:couplet_block_entity→couplet
         COUPLET = register("couplet", Builder.of(CoupletBlockEntity::new, new Block[]{ModBlocks.COUPLET}).build(null));
-        // 注:官方 1.21.1 的 1.2.0 中横批 BE id 仍为 "horizontal_banner"(1.2.0 只改了方块 id)
+        // 横批方块实体沿用 horizontal_banner 标识符。
         HORIZONTAL_SCROLL = register(
                 "horizontal_banner", Builder.of(HorizontalScrollBlockEntity::new, new Block[]{ModBlocks.HORIZONTAL_SCROLL}).build(null)
         );
