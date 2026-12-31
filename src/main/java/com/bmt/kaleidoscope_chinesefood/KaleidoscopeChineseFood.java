@@ -82,6 +82,7 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         );
 
 
+        RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.MORTAR_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.PICKLE_JAR_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.FREEZING_SERIALIZER);
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipes.REFRIGERATING_SERIALIZER);

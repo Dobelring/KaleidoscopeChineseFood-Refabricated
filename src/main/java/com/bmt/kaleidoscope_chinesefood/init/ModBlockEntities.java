@@ -8,6 +8,7 @@ import com.bmt.kaleidoscope_chinesefood.block.entity.FirecrackerBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.FreezerBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.PickleJarBlockEntity;
+import com.bmt.kaleidoscope_chinesefood.block.entity.MortarBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.Registry;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class ModBlockEntities {
     public static BlockEntityType<FreezerBlockEntity> FREEZER;
+    public static BlockEntityType<MortarBlockEntity> MORTAR;
     public static BlockEntityType<PickleJarBlockEntity> PICKLE_JAR;
     public static BlockEntityType<BowlStackBlockEntity> BOWL_STACK;
     public static BlockEntityType<FirecrackerBlockEntity> FIRECRACKER;
@@ -27,6 +29,7 @@ public class ModBlockEntities {
 
     public static void register() {
         FREEZER = register("freezer", FabricBlockEntityTypeBuilder.create(FreezerBlockEntity::new, ModBlocks.FREEZER, ModBlocks.FREEZER_GREEN, ModBlocks.FREEZER_ORANGE, ModBlocks.FREEZER_PINK, ModBlocks.FREEZER_LIGHT_BLUE, ModBlocks.FREEZER_YELLOW));
+        MORTAR = register("mortar", FabricBlockEntityTypeBuilder.create(MortarBlockEntity::new, ModBlocks.MORTAR));
         PICKLE_JAR = register("pickle_jar", FabricBlockEntityTypeBuilder.create(PickleJarBlockEntity::new, ModBlocks.PICKLE_JAR));
         BOWL_STACK = register("bowl_stack", FabricBlockEntityTypeBuilder.create(BowlStackBlockEntity::new, ModBlocks.BOWL_STACK));
         ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), PICKLE_JAR);

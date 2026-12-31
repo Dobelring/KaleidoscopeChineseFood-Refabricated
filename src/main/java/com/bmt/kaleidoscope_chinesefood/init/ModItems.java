@@ -25,6 +25,15 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModItems {
+    public static Item ROASTED_GREEN_CHILI;
+    public static Item STEAMED_EGGPLANT;
+    public static Item POUNDED_CHILI;
+    public static Item POUNDED_CHILI_EGG;
+    public static Item POUNDED_CHILI_AND_EGGPLANT;
+    public static Item POUNDED_CHILI_EGGPLANT;
+    public static Item POUNDED_CHILI_POTATO;
+    public static Item POUNDED_CHILI_BEEF;
+    public static Item POUNDED_CHILI_EGGPLANT_RICE;
     public static Item RAW_STEAMED_RICE_ROLLS;
     public static Item RAW_MOONCAKE;
     public static Item RAW_BAMBOO_STEAMED_EGG;
@@ -75,6 +84,15 @@ public class ModItems {
     public static Item DIANHONG_TEA_BAG;
 
     public static void register() {
+        ROASTED_GREEN_CHILI = register("roasted_green_chili", p -> new Item(p.food(ModFoods.MORTAR_VEGETABLE)));
+        STEAMED_EGGPLANT = register("steamed_eggplant", p -> new Item(p.food(ModFoods.MORTAR_VEGETABLE)));
+        POUNDED_CHILI = register("pounded_chili", p -> new BowlFoodOnlyItem(p, ModFoods.POUNDED_CHILI, ModFoods.POUNDED_CHILI_C));
+        POUNDED_CHILI_EGG = register("pounded_chili_egg", p -> new BowlFoodOnlyItem(p, ModFoods.MORTAR_SIDE, ModFoods.MORTAR_SIDE_C));
+        POUNDED_CHILI_AND_EGGPLANT = register("pounded_chili_and_eggplant", p -> new BowlFoodOnlyItem(p, ModFoods.MORTAR_SIDE, ModFoods.MORTAR_SIDE_C));
+        POUNDED_CHILI_EGGPLANT = register("pounded_chili_eggplant", p -> new BowlFoodOnlyItem(p, ModFoods.MORTAR_MEAL, ModFoods.MORTAR_MEAL_C));
+        POUNDED_CHILI_POTATO = register("pounded_chili_potato", p -> new BowlFoodOnlyItem(p, ModFoods.POUNDED_CHILI_POTATO, ModFoods.POUNDED_CHILI_POTATO_C));
+        POUNDED_CHILI_BEEF = register("pounded_chili_beef", p -> new BowlFoodOnlyItem(p, ModFoods.POUNDED_CHILI_BEEF, ModFoods.POUNDED_CHILI_BEEF_C));
+        POUNDED_CHILI_EGGPLANT_RICE = register("pounded_chili_eggplant_rice", p -> new BowlFoodOnlyItem(p, ModFoods.MORTAR_RICE, ModFoods.MORTAR_RICE_C));
         RAW_STEAMED_RICE_ROLLS = register("raw_steamed_rice_rolls", p -> new Item(p));
         RAW_MOONCAKE = register("raw_mooncake", p -> new Item(p));
         SALT_BUCKET = register("salt_bucket", p -> new Item(p.stacksTo(1).craftRemainder(Items.BUCKET)));
@@ -130,6 +148,7 @@ public class ModItems {
                         ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_UPRIGHT, ModBlocks.CANDIED_GOLDEN_APPLE_SKEWER_SIDE,
                         p, ModFoods.CANDIED_GOLDEN_APPLE_SKEWER, ModFoods.GOLDEN_APPLE_SKEWER_C)
         );
+        // 月饼不另注册方块物品，确保选取方块时拿到可食用的月饼。
         MOONCAKE = register("mooncake", p -> new MooncakeItem(ModBlocks.MOONCAKE_BLOCK, p.food(ModFoods.MOONCAKE, ModFoods.MOONCAKE_C)));
         CORN_RISTRA = register("corn_ristra", p -> new BlockItem(ModBlocks.CORN_RISTRA, p.useBlockDescriptionPrefix()));
         MOONCAKE_MOLD = register("mooncake_mold", p -> new MooncakeMoldItem(p.stacksTo(1)));
@@ -150,12 +169,12 @@ public class ModItems {
         registerBlockItem("freezer_pink", ModBlocks.FREEZER_PINK);
         registerBlockItem("freezer_light_blue", ModBlocks.FREEZER_LIGHT_BLUE);
         registerBlockItem("freezer_yellow", ModBlocks.FREEZER_YELLOW);
+        registerBlockItem("mortar", ModBlocks.MORTAR);
         registerBlockItem("pickle_jar", ModBlocks.PICKLE_JAR);
         registerBlockItem("bowl_stack", ModBlocks.BOWL_STACK);
         registerBlockItem("fu_character", ModBlocks.FU_CHARACTER);
         registerBlockItem("couplet", ModBlocks.COUPLET);
         registerBlockItem("horizontal_scroll", ModBlocks.HORIZONTAL_BANNER);
-        // 月饼不另注册方块物品，确保选取方块时拿到可食用的月饼。
         registerBlockItem("kongming_lantern", ModBlocks.KONGMING_LANTERN);
     }
 

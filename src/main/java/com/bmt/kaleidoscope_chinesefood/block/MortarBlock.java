@@ -1,0 +1,47 @@
+package com.bmt.kaleidoscope_chinesefood.block;
+
+import com.bmt.kaleidoscope_chinesefood.block.entity.MortarBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+public final class MortarBlock extends BaseEntityBlock {
+    private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 8, 15);
+
+    public MortarBlock(Properties properties) { super(properties); }
+
+    @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new MortarBlockEntity(pos, state); }
+    @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return SHAPE; }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                          Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return interact(level, pos, player);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        return interact(level, pos, player);
+    }
+
+    private InteractionResult interact(Level level, BlockPos pos, Player player) {
+        if (!(level.getBlockEntity(pos) instanceof MortarBlockEntity mortar)) return InteractionResult.PASS;
+        if (level instanceof ServerLevel server) mortar.interact(server, player);
+        return InteractionResult.SUCCESS;
+    }
+}

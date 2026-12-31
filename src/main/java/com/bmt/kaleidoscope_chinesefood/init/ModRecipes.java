@@ -4,6 +4,7 @@ import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.crafting.BaseProcessingRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.FreezingRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe;
+import com.bmt.kaleidoscope_chinesefood.crafting.MortarRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.RefrigeratingBrewLevelRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.RefrigeratingRecipe;
 import net.minecraft.core.NonNullList;
@@ -18,6 +19,9 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
 public class ModRecipes {
+    public static RecipeType<MortarRecipe> MORTAR_TYPE;
+    public static RecipeSerializer<MortarRecipe> MORTAR_SERIALIZER;
+    public static RecipeBookCategory MORTAR_CATEGORY;
     public static RecipeType<PickleJarRecipe> PICKLE_JAR_TYPE;
     public static RecipeSerializer<PickleJarRecipe> PICKLE_JAR_SERIALIZER;
     public static RecipeType<RefrigeratingRecipe> REFRIGERATING_TYPE;
@@ -31,6 +35,9 @@ public class ModRecipes {
 
     public static void register() {
         registerSerializer("new_year_firework_star", com.bmt.kaleidoscope_chinesefood.crafting.NewYearFireworkStarRecipe.SERIALIZER);
+        MORTAR_TYPE = registerType("mortar");
+        MORTAR_SERIALIZER = registerSerializer("mortar", new RecipeSerializer<>(MortarRecipe.CODEC, MortarRecipe.STREAM_CODEC));
+        MORTAR_CATEGORY = registerCategory("mortar");
         PICKLE_JAR_TYPE = registerType("pickle_jar");
         PICKLE_JAR_SERIALIZER = registerSerializer("pickle_jar",
                 new RecipeSerializer<>(PickleJarRecipe.CODEC, pickleJarStreamCodec()));

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "kaleidoscope_chinesefood_tests",
+  "version": "1.0.0",
+  "entrypoints": {
+    "fabric-client-gametest": ["com.bmt.kaleidoscope_chinesefood.MortarClientTest"],
+    "fabric-gametest": [
+      "com.bmt.kaleidoscope_chinesefood.MortarTests",
+      "com.bmt.kaleidoscope_chinesefood.MortarEffectTests"
+    ]
+  }
+}

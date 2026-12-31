@@ -21,6 +21,10 @@ public class ModRRVPlugin implements ReliableRecipeViewerClientPlugin {
     public void onIntegrationInitialize() {
         ItemView.addClientRecipeProvider(recipeList -> {
             ClientRecipeManager.INSTANCE
+                    .<com.bmt.kaleidoscope_chinesefood.crafting.MortarInput, com.bmt.kaleidoscope_chinesefood.crafting.MortarRecipe>getRecipesForType(ModRecipes.MORTAR_TYPE)
+                    .forEach(holder -> com.bmt.kaleidoscope_chinesefood.compat.MortarDisplay.of(holder)
+                            .forEach(display -> recipeList.add(new MortarViewRecipe(display))));
+            ClientRecipeManager.INSTANCE
                     .<com.bmt.kaleidoscope_chinesefood.crafting.PickleJarInput, com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe>getRecipesForType(ModRecipes.PICKLE_JAR_TYPE)
                     .forEach(holder -> recipeList.add(new PickleJarViewRecipe(holder.id().identifier(), holder.value())));
             ClientRecipeManager.INSTANCE
