@@ -35,7 +35,7 @@ public class MooncakeItem extends BlockItem {
         Level level = context.getLevel();
         BlockState clickedState = level.getBlockState(context.getClickedPos());
         if (clickedState.getBlock() instanceof MooncakeBlock) {
-            // 1.2.0：非顶面点击穿透
+            // 仅处理顶面点击。
             if (!MooncakeBlock.isClickOnCake(context.getClickedPos(), context.getClickLocation())) {
                 return InteractionResult.PASS;
             }

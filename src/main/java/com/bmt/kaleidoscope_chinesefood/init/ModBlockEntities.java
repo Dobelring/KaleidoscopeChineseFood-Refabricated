@@ -47,8 +47,7 @@ public class ModBlockEntities {
         HorizontalScrollBlockEntity::new, new Block[]{ModBlocks.HORIZONTAL_BANNER}
     ).build(null);
     public static final BlockEntityType<FirecrackerBlockEntity> FIRECRACKER = Builder.of(FirecrackerBlockEntity::new, new Block[]{ModBlocks.FIRECRACKER}).build(null);
-    // 注意：本字段在类初始化时就会从方块注册表里取「金苹果盘」方块，
-    // 因此主类必须先执行 ModPlateRegistry.init() 并让盘装方块完成注册，再触碰 ModBlockEntities
+    // 类初始化时读取金苹果拼盘，须先完成拼盘注册。
     public static final BlockEntityType<EnchantedPlateBlockEntity> ENCHANTED_PLATE = Builder.of(
         EnchantedPlateBlockEntity::new, new Block[]{BuiltInRegistries.BLOCK.get(ModPlateRegistry.ENCHANTED_GOLDEN_APPLE_PLATTER)}
     ).build(null);
@@ -65,17 +64,12 @@ public class ModBlockEntities {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "firecracker"), FIRECRACKER);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "enchanted_plate"), ENCHANTED_PLATE);
 
-        // Fabric：没有 Forge 能力系统，改用传输 API 暴露这两个方块实体的 ItemStackHandler，
-        // 使漏斗/物流模组仍能像 Forge 版一样与它们交互
+        // 通过传输 API 支持漏斗和物流模组存取。
         ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), PICKLE_JAR);
         ItemStorage.SIDED.registerForBlockEntity((be, side) -> be.getItemStorage(), BOWL_STACK);
     }
 
-    /**
-     * Fabric：把 {@link ItemStackHandler} 适配成传输 API 的 {@link Storage}。
-     * 每个槽位是一个 {@link SingleStackStorage}（自带事务快照与回滚），容器层把
-     * insert/extract 依次转发给各槽位。
-     */
+    /** 按槽位转发存取操作，由 {@link SingleStackStorage} 管理事务快照和回滚。 */
     public static Storage<ItemVariant> createItemStorage(ItemStackHandler handler) {
         return new ItemHandlerStorage(handler);
     }

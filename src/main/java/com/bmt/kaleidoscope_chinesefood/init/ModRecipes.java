@@ -12,9 +12,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/**
- * 1.2.0:合并原 ModRecipeTypes / ModRecipeSerializers / recipe.ModRecipes 三个类(对齐官方 init.ModRecipes)。
- */
 public class ModRecipes {
     public static final RecipeSerializer<PickleJarRecipe> PICKLE_JAR_SERIALIZER = new PickleJarRecipe.Serializer();
     public static final RecipeSerializer<FreezingRecipe> FREEZING_SERIALIZER = new FreezingRecipe.Serializer();
@@ -28,7 +25,6 @@ public class ModRecipes {
     public ModRecipes() {
     }
 
-    // Forge 补丁的 RecipeType.simple 在 Fabric 原版不存在，照抄厨艺 Fabric 版做法自建
     private static <T extends Recipe<?>> RecipeType<T> simple(final ResourceLocation id) {
         return new RecipeType<T>() {
             @Override

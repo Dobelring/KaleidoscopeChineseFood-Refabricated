@@ -124,9 +124,7 @@ public class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "eggplant_crop"), EGGPLANT_CROP);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "straw_bed"), STRAW_BED);
 
-        // 方块物品（原 Forge 的 registerBlock/registerFreezerItem 会顺带把方块物品注册进 ModItems.ITEMS，
-        // Fabric 侧统一在这里显式注册；mooncake / firecracker / bamboo_steamed_egg / eggplant_crop
-        // 的方块物品是自定义 Item，在 ModItems 里注册）
+        // 自定义方块物品在 ModItems 中注册。
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "corn_ristra"), new BlockItem(CORN_RISTRA, new Item.Properties()));
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "freezer"), FREEZER_ITEM);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "freezer_green"), FREEZER_GREEN_ITEM);

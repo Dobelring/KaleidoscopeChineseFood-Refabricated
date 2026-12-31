@@ -13,7 +13,7 @@ public final class NewYearFireworkStarRecipe extends CustomRecipe {
     public static final RecipeSerializer<NewYearFireworkStarRecipe> SERIALIZER =
             new SimpleCraftingRecipeSerializer<>(NewYearFireworkStarRecipe::new);
 
-    // Preserve the shape through vanilla rocket and fade recipes without extending the shape enum.
+    // 让原版火箭和淡化配方保留烟花形状，避免扩展枚举。
     public static final int MARKER = 0x5A000000;
 
     public NewYearFireworkStarRecipe(net.minecraft.resources.ResourceLocation id, CraftingBookCategory category) {

@@ -47,7 +47,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
             cached = new CachedRecipe(manager, stack.copy(), top, lookup.get());
             cachedRecipes[slot] = cached;
         }
-        // A slot always uses the same recipe type for a given half.
+        // 同一隔层的槽位共用配方类型。
         return (Optional<T>) cached.result();
     }
     private final SimpleContainer recipeInput = new SimpleContainer(1);
@@ -56,11 +56,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         super(ModBlockEntities.FREEZER, pos, state);
     }
 
-    /**
-     * 原 Forge 用 BlockEntity#onLoad 作为「实体被加入世界」的钩子，1.20.1 原版没有该方法。
-     * 这里用 setLevel 作等价时机：它在 load(NBT) 之后、方块实体进入世界时被调用，
-     * 对未经过 NBT 的新放置方块同样会触发。
-     */
+    /** 冰箱首次加载到服务端时初始化容量。 */
     @Override
     public void setLevel(Level level) {
         super.setLevel(level);
@@ -110,10 +106,7 @@ public class FreezerBlockEntity extends RandomizableContainerBlockEntity impleme
         return new FreezerMenu(pContainerId, pPlayerInventory, this);
     }
 
-    /**
-     * 原 Forge 用 NetworkHooks.openScreen(player, be, buf -> buf.writeInt(be.getContainerSize()))
-     * 传容器大小；Fabric 走 ExtendedScreenHandlerFactory，等价。
-     */
+    /** 打开冰箱时向客户端发送容器大小。 */
     @Override
     public void writeScreenOpeningData(ServerPlayer player, FriendlyByteBuf buf) {
         buf.writeInt(this.getContainerSize());

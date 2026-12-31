@@ -7,8 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 
 public class ModMenuTypes {
-    // Fabric：ExtendedScreenHandlerType 的工厂签名就是 (int, Inventory, FriendlyByteBuf)，
-    // 与 FreezerMenu 保留的构造器一致，并且它禁用了原版 (int, Inventory) 的打开路径
+    // 打开冰箱时从数据包读取容量。
     public static final ExtendedScreenHandlerType<FreezerMenu> FREEZER_MENU = new ExtendedScreenHandlerType<>(FreezerMenu::new);
 
     public ModMenuTypes() {

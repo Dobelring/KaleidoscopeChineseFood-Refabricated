@@ -61,8 +61,6 @@ public class ModItems {
     public static final Item EGGPLANT = new Item(new Properties().food(ModFoods.EGGPLANT));
     public static final Item EGGPLANT_SEED = new ItemNameBlockItem(ModBlocks.EGGPLANT_CROP, new Properties());
     public static final Item YELLOW_CROAKER = new Item(new Properties().food(ModFoods.YELLOW_CROAKER));
-    // 原 Forge 代码用的是 Forge 补丁新增的 Supplier 版构造器，原版（Fabric）1.20.1 只有
-    // (EntityType, Fluid, SoundEvent, Properties) 这一版，语义等价（Forge 那版也只是在构造时立即 get()）
     public static final Item YELLOW_CROAKER_BUCKET = new MobBucketItem(
         ModEntities.YELLOW_CROAKER, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, new Properties().stacksTo(1)
     );

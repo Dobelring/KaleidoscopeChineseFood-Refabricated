@@ -20,10 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * 1.2.0：玉米串反解配方从 TAIL 直塞对象改为 HEAD 注入 JSON——
- * 配方走原版解析（可进配方书、可被数据包覆盖）。
- */
+/** 在原版解析前添加玉米串拆解配方，允许数据包覆盖。 */
 @Mixin({RecipeManager.class})
 public abstract class RecipeManagerMixin {
     @Unique

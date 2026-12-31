@@ -41,16 +41,9 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.config.ModConfig.Type;
 
-/**
- * 主入口点。
- * <p>
- * 原 Forge 版在构造器里拿 mod 事件总线做全部注册；Fabric 拆成
- * {@link PreLaunchEntrypoint}（必须早于 cookery）+ {@link ModInitializer} 两段。
- */
 public class KaleidoscopeChineseFood implements ModInitializer {
     public static final String MODID = "kaleidoscope_chinesefood";
 
-    /** 别名，部分转换后的文件按此名引用。 */
     public static final String MOD_ID = MODID;
 
     @Override
@@ -59,11 +52,11 @@ public class KaleidoscopeChineseFood implements ModInitializer {
 
         ModBuiltInResourcePacks.register();
 
-        // ModItems 的静态字段直接读 ModBlocks 的字段，因此 ModBlocks 必须先行
+        // 物品初始化依赖已注册的方块。
         ModBlocks.registerBlocks();
         ModItems.registerItems();
         ModCookeryBlocks.registerCookeryBlocks();
-        // ModBlockEntities 在类初始化时会读盘装方块，依赖 onPreLaunch 里的 ModPlateRegistry
+        // 拼盘方块须先于方块实体注册。
         ModBlockEntities.registerBlockEntities();
         ModMenuTypes.registerMenuTypes();
         ModCreativeModeTabs.registerCreativeModeTabs();
@@ -78,9 +71,7 @@ public class KaleidoscopeChineseFood implements ModInitializer {
             KTItems.registerKTItems();
         }
 
-        // 原 mod 总线监听器 KongmingLanternBlock::onCommonSetup（发射器行为）
         KongmingLanternBlock.onCommonSetup();
-        // 1.2.0：鞭炮与黄鱼桶的发射器行为（对齐官方 CommonRegistry）
         FirecrackerBlock.registerDispenserBehavior();
         YellowCroakerBucketRegister.register();
 
@@ -101,7 +92,7 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         CarryOnCompat.registerBlacklist();
         if (FabricLoader.getInstance().isModLoaded("create")) {
             CreateMovementChecks.register();
-            // 1.2.0：Create 机械上的冰箱/泡菜坛/碗架虚拟驱动与移动交互
+            // 让装置上的冰箱、泡菜坛和碗架继续运作。
             com.bmt.kaleidoscope_chinesefood.compat.create.CreateCompat.register();
             if (FabricLoader.getInstance().isModLoaded("kaleidoscope_contraption")) {
                 KaleidoscopeContraptionCompat.register();
@@ -113,10 +104,6 @@ public class KaleidoscopeChineseFood implements ModInitializer {
         return new ResourceLocation(MODID, name);
     }
 
-    /**
-     * 原 Forge 版的同名便利方法（Forge 47.x 给 ResourceLocation 补了 fromNamespaceAndPath）。
-     * 1.20.1 原版没有该方法，这里保留同名包装以兼容既有调用点。
-     */
     public static ResourceLocation fromNamespaceAndPath(String namespace, String id) {
         return new ResourceLocation(namespace, id);
     }

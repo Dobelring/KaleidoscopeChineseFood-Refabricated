@@ -138,18 +138,7 @@ public class HorizontalScrollBlock extends HorizontalDirectionalBlock implements
         updateGroupParts(level, pos, facing);
     }
 
-    /**
-     * 原 Forge 版把整套拆除/掉落逻辑挂在 {@code onDestroyedByPlayer} 上——那是 Forge/NeoForge 专有钩子，
-     * 1.20.1 原版 {@code Block} 里没有该方法，所以转换后那段逻辑在 Fabric 上是死代码。
-     * <p>
-     * 这里挂到原版钩子 playerWillDestroy：它在原版移除方块**之前**、方块实体还在时调用，
-     * 这一点是必须的——performBreak 需要读 {@code CoupletBlockEntity#getOwnerPos()}；
-     * 放到 playerDestroy 会失败，因为那时方块实体已经被移除，performBreak 直接 return false。
-     * <p>
-     * eventAtClicked 传 true：让被点的那一格也由 destroyBlock 播放破坏音效与粒子，
-     * 其余成员同样逐个带音效拆除。掉落全部由 performBreak 的 popResource 提供，
-     * 因此 playerDestroy 保持空覆写以抑制原版战利品表掉落（避免双倍）。
-     */
+    /** 在方块实体移除前读取归属位置，统一拆除并掉落，避免重复掉落。 */
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide) {

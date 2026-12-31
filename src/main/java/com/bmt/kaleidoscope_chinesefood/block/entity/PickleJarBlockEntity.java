@@ -74,7 +74,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar {
             if (stack.isEmpty() || stack.is(PICKLE_JAR_BLACKLIST) || ItemUtils.getContainerItem(stack) != Items.AIR) {
                 return stack;
             }
-            // 1.1.16：每槽上限从固定 4 改为 min(4, 物品最大堆叠)
+            // 每槽最多放四件，且不超过物品堆叠上限。
             int slotLimit = maxInSlot(stack);
             ItemStack targetSlot = this.getStackInSlot(slot);
             if (!targetSlot.isEmpty()) {
@@ -173,12 +173,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar {
         }
     }
 
-    /**
-     * 原 Forge 用 BlockEntity#onLoad 作为「实体被加入世界」的钩子，1.20.1 原版没有该方法。
-     * 这里不能在 setLevel 里同步做配方检查：区块 postLoad 窗口内 setChanged→getChunk(pos)
-     * 会与区块加载任务互等死锁（实测旧存档卡 Preparing spawn area 0%），改为首个服务端 tick 补查，
-     * 仅晚 1 tick，玩家不可感知。
-     */
+    /** 首个服务端刻再检查配方，避免区块加载时同步访问区块导致死锁。 */
     private boolean needsInitialRecipeCheck = false;
 
     @Override
@@ -451,7 +446,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar {
         return count;
     }
 
-    /** 官方 1.1.16：单槽容量 = min(4, 物品最大堆叠)。 */
+    /** 每槽最多放四件，且不超过物品堆叠上限。 */
     private static int maxInSlot(ItemStack stack) {
         return Math.min(4, stack.getMaxStackSize());
     }
