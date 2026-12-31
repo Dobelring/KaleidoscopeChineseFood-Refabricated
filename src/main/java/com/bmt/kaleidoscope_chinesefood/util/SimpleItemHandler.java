@@ -15,10 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-/**
- * Minimal Fabric replacement for NeoForge's {@code ItemStackHandler}.
- * Implements {@link Container} so hoppers can interact with the owning block entity.
- */
+/** 实现 {@link Container}，支持漏斗存取。 */
 public class SimpleItemHandler implements Container {
     private final NonNullList<ItemStack> stacks;
     private final int size;
@@ -28,7 +25,6 @@ public class SimpleItemHandler implements Container {
         this.stacks = NonNullList.withSize(size, ItemStack.EMPTY);
     }
 
-    // ----- Container -----
     @Override
     public int getContainerSize() {
         return this.size;
@@ -90,7 +86,7 @@ public class SimpleItemHandler implements Container {
         }
     }
 
-    // ----- ItemStackHandler-like API -----
+    // 物品存取
     public int getSlots() {
         return this.getContainerSize();
     }
@@ -213,7 +209,7 @@ public class SimpleItemHandler implements Container {
         }
     }
 
-    // ----- NBT -----
+    // 数据读写
     // 采用密集格式序列化：每个槽位都写条目，加载前先全量清空，旧存档兼容。
     public void serializeNBT(net.minecraft.world.level.storage.ValueOutput output) {
         net.minecraft.world.level.storage.ValueOutput.ValueOutputList items = output.childrenList("Items");

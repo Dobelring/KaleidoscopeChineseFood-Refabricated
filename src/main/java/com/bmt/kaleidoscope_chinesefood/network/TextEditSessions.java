@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-/** Tracks the single wall-text editor opened by each player on the server. */
+/** 每名玩家只能同时编辑一处墙面文字。 */
 final class TextEditSessions {
     private static final int EDIT_TIMEOUT = 20 * 60 * 5;
     private static final Map<UUID, Session> SESSIONS = new HashMap<>();

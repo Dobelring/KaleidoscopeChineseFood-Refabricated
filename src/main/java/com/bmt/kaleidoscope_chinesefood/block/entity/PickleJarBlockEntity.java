@@ -551,7 +551,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         }
     }
 
-    // ---- Container (hopper support) ----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.inventory.getContainerSize();

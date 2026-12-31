@@ -15,7 +15,7 @@ public final class NewYearFireworkStarRecipe extends CustomRecipe {
             new RecipeSerializer<>(com.mojang.serialization.MapCodec.unit(NewYearFireworkStarRecipe::new),
                     net.minecraft.network.codec.StreamCodec.unit(new NewYearFireworkStarRecipe()));
 
-    // Preserve the shape through vanilla rocket and fade recipes without extending the shape enum.
+    // 让原版火箭和淡化配方保留烟花形状，避免扩展枚举。
     public static final int MARKER = 0x5A000000;
 
     @Override

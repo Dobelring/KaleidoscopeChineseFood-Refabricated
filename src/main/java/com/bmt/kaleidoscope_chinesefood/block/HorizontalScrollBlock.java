@@ -191,7 +191,7 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
          return false;
       }
 
-      // 三格横批只拆中间那格时保留分组
+      // 三格横批拆掉中间一格时，整组一起掉落。
       boolean destroyAll = size == 3 && index == 1;
       if (destroyAll) {
          for (BlockPos m : members) {
