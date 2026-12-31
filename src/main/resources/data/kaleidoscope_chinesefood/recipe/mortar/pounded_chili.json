@@ -1,0 +1,12 @@
+{
+  "type": "kaleidoscope_chinesefood:mortar",
+  "ingredients": [
+    "kaleidoscope_chinesefood:roasted_green_chili",
+    "#c:salt"
+  ],
+  "pound_count": 4,
+  "carrier": "minecraft:bowl",
+  "result": {
+    "id": "kaleidoscope_chinesefood:pounded_chili"
+  }
+}

@@ -10,6 +10,7 @@ import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
 public class ModRRVCommonPlugin implements cc.cassian.rrv.api.ReliableRecipeViewerPlugin {
     @Override
     public void onIntegrationInitialize() {
+        ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipes.MORTAR_SERIALIZER, ModRecipes.MORTAR_TYPE);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipes.PICKLE_JAR_SERIALIZER, ModRecipes.PICKLE_JAR_TYPE);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipes.FREEZING_SERIALIZER, ModRecipes.FREEZING_TYPE);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipes.REFRIGERATING_SERIALIZER, ModRecipes.REFRIGERATING_TYPE);

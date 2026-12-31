@@ -53,6 +53,13 @@ def localModJar(String mod) {
     return jar
 }
 
+def jeiDependency = "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
+
+configurations {
+    tavernCompat
+    compileOnly.extendsFrom(tavernCompat)
+}
+
 dependencies {
     compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${project.rei_version}") { transitive = false }
     compileOnly("dev.architectury:architectury-fabric:20.2.21") { transitive = false }
@@ -68,7 +75,7 @@ dependencies {
 	implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_version}"
 
 	// Optional compat integrations (compileOnly - not bundled)
-	compileOnly("mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}")
+	compileOnly(jeiDependency)
 	compileOnly "maven.modrinth:jade:${project.jade_version}"
 	compileOnly("maven.modrinth:rrv:${project.rrv_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
@@ -82,9 +89,9 @@ dependencies {
 	// mixin 由 TavernMixinConfigPlugin 守卫，未装 tavern 时整份配置不生效
 	def tavernJar = localModJar("tavern")
 	if (tavernJar) {
-		compileOnly files(tavernJar)
+		tavernCompat files(tavernJar)
 	} else {
-		compileOnly("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
+		tavernCompat("maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}") {
 			exclude(group: "net.fabricmc.fabric-api")
 		}
 	}
@@ -129,6 +136,21 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+}
+
+if (providers.gradleProperty("mortarTests").isPresent()) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = "kaleidoscope_chinesefood_tests"
+        enableClientGameTests = providers.gradleProperty("mortarClient").isPresent()
+    }
+    configurations.gametestCompileOnly.extendsFrom(configurations.tavernCompat)
+    if (providers.gradleProperty("mortarClient").isPresent()) {
+        dependencies.add("gametestRuntimeOnly", jeiDependency)
+    }
+    if (providers.gradleProperty("tavernTests").isPresent()) {
+        configurations.gametestRuntimeOnly.extendsFrom(configurations.tavernCompat)
+    }
 }
 
 // configure the maven publication

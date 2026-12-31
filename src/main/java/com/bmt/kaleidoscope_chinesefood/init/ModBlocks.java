@@ -10,6 +10,7 @@ import com.bmt.kaleidoscope_chinesefood.block.FuCharacterBlock;
 import com.bmt.kaleidoscope_chinesefood.block.HorizontalScrollBlock;
 import com.bmt.kaleidoscope_chinesefood.block.KongmingLanternBlock;
 import com.bmt.kaleidoscope_chinesefood.block.MooncakeBlock;
+import com.bmt.kaleidoscope_chinesefood.block.MortarBlock;
 import com.bmt.kaleidoscope_chinesefood.block.PickleJarBlock;
 import com.bmt.kaleidoscope_chinesefood.block.StrawBedBlock;
 import com.bmt.kaleidoscope_chinesefood.block.SaltBlock;
@@ -36,6 +37,7 @@ public class ModBlocks {
     public static FreezerBlock FREEZER_PINK;
     public static FreezerBlock FREEZER_LIGHT_BLUE;
     public static FreezerBlock FREEZER_YELLOW;
+    public static MortarBlock MORTAR;
     public static PickleJarBlock PICKLE_JAR;
     public static BowlStackBlock BOWL_STACK;
     public static SaltBlock SALT_BLOCK;
@@ -65,6 +67,8 @@ public class ModBlocks {
         FREEZER_PINK = registerFreezer("freezer_pink");
         FREEZER_LIGHT_BLUE = registerFreezer("freezer_light_blue");
         FREEZER_YELLOW = registerFreezer("freezer_yellow");
+        MORTAR = register("mortar", p -> new MortarBlock(p.mapColor(MapColor.TERRACOTTA_RED)
+                .strength(1.0F, 3.0F).sound(SoundType.DECORATED_POT).noOcclusion().pushReaction(PushReaction.BLOCK)));
         PICKLE_JAR = register(
                 "pickle_jar",
                 p -> new PickleJarBlock(p.mapColor(MapColor.TERRACOTTA_RED).strength(1.5F, 3.0F).sound(SoundType.DECORATED_POT).noOcclusion())

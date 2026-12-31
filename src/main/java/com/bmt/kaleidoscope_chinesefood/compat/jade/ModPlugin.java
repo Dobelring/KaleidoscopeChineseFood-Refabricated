@@ -19,6 +19,8 @@ public class ModPlugin implements IWailaPlugin {
       try {
          Object provider = Class.forName("com.bmt.kaleidoscope_chinesefood.compat.jade.block.PickleJarComponentProvider").getField("INSTANCE").get(null);
          registration.registerBlockComponent((IBlockComponentProvider)provider, PickleJarBlock.class);
+         Object mortar = Class.forName("com.bmt.kaleidoscope_chinesefood.compat.jade.block.MortarComponentProvider").getField("INSTANCE").get(null);
+         registration.registerBlockComponent((IBlockComponentProvider)mortar, com.bmt.kaleidoscope_chinesefood.block.MortarBlock.class);
       } catch (ReflectiveOperationException e) {
          // client 源集类仅客户端环境可载；本方法在服务端不会被 Jade 调用
       }

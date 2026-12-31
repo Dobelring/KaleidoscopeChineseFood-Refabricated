@@ -19,14 +19,15 @@ This mod brings a variety of Chinese cuisine and folk items to "Kaleidoscope: Co
 - A large collection of Chinese dishes: mooncake (月饼), wonton (抄手), wonton noodles, yangrou paomo (羊肉泡馍), sauerkraut beef noodles, maocai (冒菜), twice-cooked pork (回锅肉), big plate chicken (大盘鸡), Yangzhou fried rice (扬州炒饭), four-joy meatballs (四喜丸子), and many more.
 - Freezer (冰箱): a multi-slot storage block, available in 6 colors.
 - Pickle Jar (泡菜坛): pickles ingredients into preserved food.
+- Clay Mortar (陶擂钵) for pounding chilies and mixing rice.
 - Couplet (对联), Fu character (福字) and horizontal banner (横批): display player-written text.
 - Kongming lantern (孔明灯) and firecracker (鞭炮).
 - Eggplant crop (茄子).
-- Two unique status effects: Lava Swim (熔岩游泳) and Saturation Shield (饱食护盾).
+- Status effects include Lava Swim (熔岩游泳), Saturation Shield (饱食护盾), Fiery Kick (劲辣) and Bountiful Harvest (颗粒归仓).
 
 ## Compat
-- **JEI / EMI**: view pickling / refrigerating / freezing recipes, plus a virtual mooncake-mold entry (mold + stuffed dough → raw mooncake).
-- **Jade**: shows the pickle jar's progress.
+- **JEI / REI / RRV**: view pickling / refrigerating / freezing / mortar recipes, plus a virtual mooncake-mold entry (mold + stuffed dough → raw mooncake).
+- **Jade**: shows progress for the pickle jar and mortar.
 - **Create (机械动力)**: freezer / pickle jar / bowl stack keep running and stay interactive on moving contraptions (virtual block entities + moving-interaction behaviours); attached/brittle movement checks for the freezer.
 
 ## Build
