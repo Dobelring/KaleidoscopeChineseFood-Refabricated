@@ -52,7 +52,6 @@ public class ModBlocks {
     public static Block BAMBOO_STEAMED_EGG;
 
     public static void register() {
-        // 外部化 Properties 显式指定 GRASS 音效等属性
         CORN_RISTRA = register(
                 "corn_ristra",
                 p -> new CornBlock(
@@ -106,7 +105,7 @@ public class ModBlocks {
                 "straw_bed",
                 p -> new StrawBedBlock(p.mapColor(MapColor.COLOR_YELLOW).strength(0.2F).sound(SoundType.GRASS).noOcclusion().ignitedByLava())
         );
-        // 作物属性对齐 cookery：noCollision 保证作物非实心、可被耕地承接
+        // 作物不能阻挡下方的耕地。
         EGGPLANT_CROP = register(
                 "eggplant_crop",
                 p -> new EggplantCropBlock(
@@ -116,7 +115,7 @@ public class ModBlocks {
                         () -> ModItems.EGGPLANT_SEED
                 )
         );
-        // 竹筒蒸蛋：可堆叠菜品（最多 4 个），方块与物品由 cookery 的 StackableFoodBlock 代管
+        // 竹筒蒸蛋由厨房代为注册，最多堆叠四份。
         BAMBOO_STEAMED_EGG = register(
                 "bamboo_steamed_egg",
                 p -> StackableFoodBlock.create(p)

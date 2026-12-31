@@ -107,7 +107,7 @@ public class ModItems {
         YANGZHOU_FRIED_RICE = register("yangzhou_fried_rice", p -> new BowlFoodOnlyItem(p, ModFoods.YANGZHOU_FRIED_RICE, ModFoods.YANGZHOU_FRIED_RICE_C));
         LAMB_PILAF = register("lamb_pilaf", p -> new BowlFoodOnlyItem(p, ModFoods.LAMB_PILAF, ModFoods.LAMB_PILAF_C));
         SAUERKRAUT_BEEF_NOODLES = register("sauerkraut_beef_noodles", p -> new BowlFoodOnlyItem(p, ModFoods.SAUERKRAUT_BEEF_NOODLES, ModFoods.SAUERKRAUT_BEEF_NOODLES_C));
-        // 咸鸭蛋/皮蛋/酸菜走 cookery 的 FoodWithEffectsItem：带品质系统与 tooltip.<ns>.<path>.maxim 提示
+        // 沿用厨房的食物品质和提示语。
         SALTED_EGG = register("salted_egg", p -> new FoodWithEffectsItem(p, ModFoods.SALTED_EGG, ModFoods.SALTED_EGG_C));
         CENTURY_EGG = register("century_egg", p -> new FoodWithEffectsItem(p, ModFoods.CENTURY_EGG, ModFoods.CENTURY_EGG_C));
         CHINESE_SAUERKRAUT = register("chinese_sauerkraut", p -> new FoodWithEffectsItem(p, ModFoods.CHINESE_SAUERKRAUT, ModFoods.CHINESE_SAUERKRAUT_C));
@@ -144,7 +144,6 @@ public class ModItems {
                 )
         );
 
-        // 注册方块物品（BlockItem 需在对应 Block 注册后单独注册）
         registerBlockItem("freezer", ModBlocks.FREEZER);
         registerBlockItem("freezer_green", ModBlocks.FREEZER_GREEN);
         registerBlockItem("freezer_orange", ModBlocks.FREEZER_ORANGE);
@@ -156,13 +155,12 @@ public class ModItems {
         registerBlockItem("fu_character", ModBlocks.FU_CHARACTER);
         registerBlockItem("couplet", ModBlocks.COUPLET);
         registerBlockItem("horizontal_scroll", ModBlocks.HORIZONTAL_BANNER);
-        // MOONCAKE_BLOCK 不注册独立 BlockItem：原版仅 mooncake 一个物品（MooncakeItem 指向该方块），
-        // 多注册会让 pick-block 拿到不可食用的方块物品
+        // 月饼不另注册方块物品，确保选取方块时拿到可食用的月饼。
         registerBlockItem("kongming_lantern", ModBlocks.KONGMING_LANTERN);
     }
 
     private static Item registerBlockItem(String name, Block block) {
-        // BlockItem 使用 useBlockDescriptionPrefix() 以命中 block.<ns>.<path> 语言键
+        // 方块物品沿用方块的翻译键。
         return register(name, p -> new BlockItem(block, p.useBlockDescriptionPrefix()));
     }
 

@@ -102,7 +102,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
                     || ItemUtils.getContainerItem(stack) != Items.AIR) {
                 return stack;
             }
-            // 官方 1.1.16：每槽上限从固定 4 改为 min(4, 物品最大堆叠)
+            // 每槽最多放四件，且不超过物品堆叠上限。
             int slotLimit = maxInSlot(stack);
             ItemStack targetSlot = this.getStackInSlot(slot);
             if (!targetSlot.isEmpty()) {
@@ -203,8 +203,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
     public void clearRemoved() {
         super.clearRemoved();
         if (this.level != null && !this.level.isClientSide()) {
-            // clearRemoved 在区块加载（setBlockEntity→runPostLoad）期间被调用，此时对世界的任何同步 getChunk
-            // 都可能永久阻塞（watchdog 死锁崩溃），因此只打标记，延迟到下一个 tick 再查配方
+            // 推迟到下一刻检查配方，避免区块加载时同步访问区块导致死锁。
             this.pendingRecipeCheck = true;
         }
     }
@@ -331,7 +330,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         this.setChanged();
     }
 
-    /** 官方 1.1.16：单槽容量 = min(4, 物品最大堆叠)。 */
+    /** 每槽最多放四件，且不超过物品堆叠上限。 */
     private static int maxInSlot(ItemStack stack) {
         return Math.min(4, stack.getMaxStackSize());
     }
@@ -549,7 +548,7 @@ public class PickleJarBlockEntity extends BlockEntity implements IPickleJar, Con
         }
     }
 
-    // ---- Container (hopper support) ----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.inventory.getContainerSize();

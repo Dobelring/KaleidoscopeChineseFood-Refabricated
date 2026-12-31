@@ -45,13 +45,12 @@ public class ModRecipes {
         FREEZING_SERIALIZER = registerSerializer("freezing",
                 new RecipeSerializer<>(BaseProcessingRecipe.buildCodec(FreezingRecipe::new),
                         BaseProcessingRecipe.buildStreamCodec(FreezingRecipe::new)));
-        // Recipe 接口要求每个配方提供 recipeBookCategory
         PICKLE_JAR_CATEGORY = registerCategory("pickle_jar");
         REFRIGERATING_CATEGORY = registerCategory("refrigerating");
         FREEZING_CATEGORY = registerCategory("freezing");
     }
 
-    /** 26.1.2 RecipeSerializer 为 record；腌菜罐编解码列表与原 26.1.2 前版本字节流格式一致 */
+    /** 保持泡菜坛配方的网络编码顺序。 */
     private static StreamCodec<RegistryFriendlyByteBuf, PickleJarRecipe> pickleJarStreamCodec() {
         return new StreamCodec<RegistryFriendlyByteBuf, PickleJarRecipe>() {
             public PickleJarRecipe decode(RegistryFriendlyByteBuf buf) {

@@ -24,14 +24,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCon
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
-/**
- * Fabric replacements for the NeoForge data maps / global loot modifiers:
- * - compostables data map (eggplant, eggplant seeds)
- * - "add_grass_drops" loot modifier (eggplant seeds from short/tall grass)
- * <p>
- * 与原版行为对齐（NeoForge loot_modifiers/add_grass_drops + blocks/grass_extra_drops）：
- * 破坏草丛掉落茄子种子需要：非剪刀工具、头戴厨房乐事草帽、15% 概率。
- */
+/** 戴草帽且不用剪刀破坏草丛时，有 15% 的概率掉落茄子种子。 */
 public class DataMapsEvents {
     private static final Identifier SHORT_GRASS = Identifier.withDefaultNamespace("blocks/short_grass");
     private static final Identifier TALL_GRASS = Identifier.withDefaultNamespace("blocks/tall_grass");
@@ -40,7 +33,6 @@ public class DataMapsEvents {
         CompostableRegistry.INSTANCE.add(ModItems.EGGPLANT, 0.65F);
         CompostableRegistry.INSTANCE.add(ModItems.EGGPLANT_SEED, 0.3F);
         CompostableRegistry.INSTANCE.add(ModItems.STRAW_BED, 0.65F);
-        // 1.2.0：麦秆块可堆肥（对齐官方 cookery STRAW 0.85）
         CompostableRegistry.INSTANCE.add(com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems.STRAW_BLOCK, 0.85F);
 
         LootTableEvents.MODIFY.register((key, tableBuilder, source, conditions) -> {
@@ -49,9 +41,7 @@ public class DataMapsEvents {
                 if (SHORT_GRASS.equals(loc) || TALL_GRASS.equals(loc)) {
                     tableBuilder.withPool(LootPool.lootPool()
                             .setRolls(ConstantValue.exactly(1.0F))
-                            // 15% 概率
                             .when(LootItemRandomChanceCondition.randomChance(0.15F))
-                            // 剪刀剪下的草不掉种子（原版 inverted match_tool shears）
                             .when(InvertedLootItemCondition.invert(
                                     MatchTool.toolMatches(ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, Items.SHEARS))))
                             .when(wearingStrawHat(ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM,
@@ -59,7 +49,6 @@ public class DataMapsEvents {
                                     com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems.STRAW_HAT_FLOWER.get()).build()))
                             .when(ExplosionCondition.survivesExplosion())
                             .add(LootItem.lootTableItem(ModItems.EGGPLANT_SEED)
-                                    // 原版 apply_bonus fortune uniform_bonus_count bonusMultiplier 2
                                     .apply(ApplyBonusCount.addUniformBonusCount(
                                             conditions.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE), 2))));
                 }

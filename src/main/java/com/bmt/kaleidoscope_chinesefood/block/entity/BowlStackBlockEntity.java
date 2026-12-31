@@ -150,7 +150,7 @@ public class BowlStackBlockEntity extends BlockEntity implements Container {
         return this.itemHandler.extractItem(0, 1, false);
     }
 
-    // ----- Container delegation (enables hopper interaction) -----
+    // 漏斗存取
     @Override
     public int getContainerSize() {
         return this.itemHandler.getContainerSize();
