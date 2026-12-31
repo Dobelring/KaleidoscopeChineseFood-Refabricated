@@ -1,0 +1,6 @@
+{
+  "parent": "kaleidoscope_chinesefood:block/mortar/contents",
+  "textures": {
+    "food": "kaleidoscope_chinesefood:block/mortar/pounded_chili_potato"
+  }
+}

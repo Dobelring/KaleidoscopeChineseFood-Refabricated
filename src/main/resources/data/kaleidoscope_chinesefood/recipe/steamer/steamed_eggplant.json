@@ -1,0 +1,8 @@
+{
+  "type": "kaleidoscope_cookery:steamer",
+  "cook_tick": 600,
+  "ingredient": "#c:crops/eggplant",
+  "result": {
+    "id": "kaleidoscope_chinesefood:steamed_eggplant"
+  }
+}

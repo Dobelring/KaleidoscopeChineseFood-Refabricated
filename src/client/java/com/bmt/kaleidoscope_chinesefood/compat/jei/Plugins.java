@@ -36,6 +36,7 @@ public class Plugins implements IModPlugin {
 
    @Override
    public void registerCategories(@NonNull IRecipeCategoryRegistration registration) {
+      registration.addRecipeCategories(new MortarRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
       registration.addRecipeCategories(new PicklingJarRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
       registration.addRecipeCategories(new FreezingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
       registration.addRecipeCategories(new RefrigeratingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
@@ -47,6 +48,8 @@ public class Plugins implements IModPlugin {
       ClientLevel level = Minecraft.getInstance().level;
       if (level != null) {
          SynchronizedRecipes recipes = level.recipeAccess().getSynchronizedRecipes();
+         registration.addRecipes(MortarRecipeCategory.TYPE, recipes.getAllOfType(ModRecipes.MORTAR_TYPE).stream()
+                 .flatMap(com.bmt.kaleidoscope_chinesefood.compat.MortarDisplay::of).toList());
          registration.addRecipes(PicklingJarRecipeCategory.TYPE, List.copyOf(recipes.getAllOfType(ModRecipes.PICKLE_JAR_TYPE)));
          registration.addRecipes(FreezingRecipeCategory.TYPE, List.copyOf(recipes.getAllOfType(ModRecipes.FREEZING_TYPE)));
          registration.addRecipes(RefrigeratingRecipeCategory.TYPE, List.copyOf(recipes.getAllOfType(ModRecipes.REFRIGERATING_TYPE)));
@@ -65,6 +68,7 @@ public class Plugins implements IModPlugin {
 
    @Override
    public void registerRecipeCatalysts(@NonNull IRecipeCatalystRegistration registration) {
+      registration.addCraftingStation(MortarRecipeCategory.TYPE, new ItemStack(ModBlocks.MORTAR));
       registration.addCraftingStation(PicklingJarRecipeCategory.TYPE, new ItemStack(ModBlocks.PICKLE_JAR));
       registration.addCraftingStation(MooncakeMoldRecipeCategory.TYPE, new ItemStack(ModItems.MOONCAKE_MOLD));
       registration.addCraftingStation(FreezingRecipeCategory.TYPE, new ItemStack(ModBlocks.FREEZER));

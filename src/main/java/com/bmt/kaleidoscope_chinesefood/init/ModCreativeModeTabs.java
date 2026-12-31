@@ -38,11 +38,20 @@ public class ModCreativeModeTabs {
                             acceptValid(output, ModItems.CENTURY_EGG);
                             acceptValid(output, ModItems.CHINESE_SAUERKRAUT);
                             acceptValid(output, ModItems.EGGPLANT);
+                            acceptValid(output, ModItems.ROASTED_GREEN_CHILI);
+                            acceptValid(output, ModItems.STEAMED_EGGPLANT);
                             acceptValid(output, ModItems.YELLOW_CROAKER);
                             acceptValid(output, ModItems.MOONCAKE);
                             acceptValid(output, ModItems.BAMBOO_STEAMED_EGG);
                             acceptValid(output, ModItems.GOLDEN_APPLE_SKEWER);
                             acceptValid(output, ModItems.CANDIED_GOLDEN_APPLE_SKEWER);
+                            acceptValid(output, ModItems.POUNDED_CHILI);
+                            acceptValid(output, ModItems.POUNDED_CHILI_EGG);
+                            acceptValid(output, ModItems.POUNDED_CHILI_AND_EGGPLANT);
+                            acceptValid(output, ModItems.POUNDED_CHILI_EGGPLANT);
+                            acceptValid(output, ModItems.POUNDED_CHILI_POTATO);
+                            acceptValid(output, ModItems.POUNDED_CHILI_BEEF);
+                            acceptValid(output, ModItems.POUNDED_CHILI_EGGPLANT_RICE);
                             acceptValid(output, ModItems.SICHUAN_WONTON);
                             acceptValid(output, ModItems.WONTON_NOODLES);
                             acceptValid(output, ModItems.YANGROU_PAOMO);
@@ -87,6 +96,7 @@ public class ModCreativeModeTabs {
                             });
                             acceptValid(output, ModBlocks.BOWL_STACK);
                             acceptValid(output, ModBlocks.PICKLE_JAR);
+                            acceptValid(output, ModBlocks.MORTAR);
                             acceptValid(output, ModBlocks.FREEZER);
                             acceptValid(output, ModBlocks.FREEZER_GREEN);
                             acceptValid(output, ModBlocks.FREEZER_ORANGE);
