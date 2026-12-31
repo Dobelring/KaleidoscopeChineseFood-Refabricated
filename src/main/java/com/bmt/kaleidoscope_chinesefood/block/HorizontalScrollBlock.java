@@ -1,6 +1,7 @@
 package com.bmt.kaleidoscope_chinesefood.block;
 
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
+import com.bmt.kaleidoscope_chinesefood.effect.HarvestEffect;
 import com.bmt.kaleidoscope_chinesefood.network.ModNetwork;
 import com.bmt.kaleidoscope_chinesefood.network.TextEditOpenS2CPayload;
 import java.util.ArrayList;
@@ -147,30 +148,26 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
       updateGroupParts(level, pos, facing);
    }
 
-   /**
-    * 原版没有 {@code Block#onDestroyedByPlayer}（那是 NeoForge 追加的钩子），玩家破坏的唯一入口就是
-    * playerWillDestroy。在这里就地拆掉整组并掉落；掉落由本方法负责，所以战利品表是空 pools，
-    * playerDestroy 保持空实现避免双掉。
-    */
+   // 按整组计算掉落数量，战利品表留空以免重复。
+   @Override
    @NotNull
    public BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
       if (!level.isClientSide()) {
-         this.performBreak(level, pos, state, !player.isCreative(), false);
+         this.performBreak(level, pos, state, player);
       }
 
       return super.playerWillDestroy(level, pos, state, player);
    }
 
-   public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity be, ItemStack tool) {
-   }
-
    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
       if (!this.canSurvive(state, level, pos)) {
-         this.performBreak(level, pos, state, true, true);
+         this.performBreak(level, pos, state, null);
       }
    }
 
-   private boolean performBreak(Level level, BlockPos pos, BlockState state, boolean dropItems, boolean eventAtClicked) {
+   private boolean performBreak(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
+      boolean eventAtClicked = player == null;
+      boolean dropItems = player == null || !player.preventsBlockDrops();
       if (!(level.getBlockEntity(pos) instanceof HorizontalScrollBlockEntity be)) {
          return false;
       }
@@ -201,7 +198,7 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
 
          if (dropItems) {
             for (int k = 0; k < size; k++) {
-               popResource(level, pos, new ItemStack(this.asItem()));
+               HarvestEffect.dropOrCollect(level, pos, player, new ItemStack(this.asItem()));
             }
          }
       } else {
@@ -213,7 +210,7 @@ public class HorizontalScrollBlock extends BaseEntityBlock implements SimpleWate
 
          this.removeBlock(level, pos, eventAtClicked);
          if (dropItems) {
-            popResource(level, pos, new ItemStack(this.asItem()));
+            HarvestEffect.dropOrCollect(level, pos, player, new ItemStack(this.asItem()));
          }
 
          updateGroupParts(level, size > 1 ? members.get(1) : pos, facing);
