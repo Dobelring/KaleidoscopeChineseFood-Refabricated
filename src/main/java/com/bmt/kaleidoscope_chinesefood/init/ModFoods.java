@@ -6,6 +6,22 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.FoodProperties.Builder;
 
 public class ModFoods {
+    public static final FoodProperties MORTAR_VEGETABLE = new Builder().nutrition(4).saturationMod(0.4F).build();
+    public static final FoodProperties POUNDED_CHILI = new Builder().nutrition(6).saturationMod(0.5F)
+        .effect(new MobEffectInstance(ModEffects.SPICY, 3 * 1200), 1.0F).build();
+    public static final FoodProperties MORTAR_SIDE = new Builder().nutrition(9).saturationMod(0.5F)
+        .effect(new MobEffectInstance(ModEffects.SPICY, 5 * 1200), 1.0F).build();
+    public static final FoodProperties POUNDED_CHILI_POTATO = new Builder().nutrition(10).saturationMod(0.55F)
+        .effect(new MobEffectInstance(ModEffects.HARVEST, 6 * 1200), 1.0F).build();
+    public static final FoodProperties POUNDED_CHILI_BEEF = new Builder().nutrition(13).saturationMod(0.65F).alwaysEat()
+        .effect(new MobEffectInstance(ModEffects.SPICY, 6 * 1200, 1), 1.0F)
+        .effect(new MobEffectInstance(ModEffects.HARVEST, 6 * 1200), 1.0F).build();
+    public static final FoodProperties MORTAR_MEAL = new Builder().nutrition(13).saturationMod(0.55F).alwaysEat()
+        .effect(new MobEffectInstance(ModEffects.SPICY, 8 * 1200, 1), 1.0F).build();
+    public static final FoodProperties MORTAR_RICE = new Builder().nutrition(19).saturationMod(0.7F).alwaysEat()
+        .effect(new MobEffectInstance(ModEffects.SPICY, 8 * 1200, 1), 1.0F)
+        .effect(new MobEffectInstance(ModEffects.HARVEST, 8 * 1200), 1.0F).build();
+
     public static final FoodProperties SICHUAN_WONTON = new Builder()
         .nutrition(14)
         .saturationMod(0.643F)

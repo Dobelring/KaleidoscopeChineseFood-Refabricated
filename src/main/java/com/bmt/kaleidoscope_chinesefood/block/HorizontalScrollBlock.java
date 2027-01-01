@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.block;
 
+import com.bmt.kaleidoscope_chinesefood.effect.HarvestEffect;
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.network.ModNetwork;
 import com.bmt.kaleidoscope_chinesefood.network.TextEditOpenS2CPacket;
@@ -142,7 +143,7 @@ public class HorizontalScrollBlock extends HorizontalDirectionalBlock implements
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide) {
-            boolean handled = this.performBreak(level, pos, state, !player.isCreative(), true);
+            boolean handled = this.performBreak(level, pos, state, player, true);
             if (!handled) {
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 35);
             }
@@ -156,11 +157,12 @@ public class HorizontalScrollBlock extends HorizontalDirectionalBlock implements
 
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!this.canSurvive(state, level, pos)) {
-            this.performBreak(level, pos, state, true, true);
+            this.performBreak(level, pos, state, null, true);
         }
     }
 
-    private boolean performBreak(Level level, BlockPos pos, BlockState state, boolean dropItems, boolean eventAtClicked) {
+    private boolean performBreak(Level level, BlockPos pos, BlockState state, @Nullable Player player, boolean eventAtClicked) {
+        boolean dropItems = player == null || !player.isCreative();
         if (!(level.getBlockEntity(pos) instanceof HorizontalScrollBlockEntity be)) {
             return false;
         } else {
@@ -188,7 +190,7 @@ public class HorizontalScrollBlock extends HorizontalDirectionalBlock implements
 
                     if (dropItems) {
                         for (int k = 0; k < size; k++) {
-                            popResource(level, pos, new ItemStack(this.asItem()));
+                            HarvestEffect.dropOrCollect(level, pos, player, new ItemStack(this.asItem()));
                         }
                     }
                 } else {
@@ -200,7 +202,7 @@ public class HorizontalScrollBlock extends HorizontalDirectionalBlock implements
 
                     this.removeBlock(level, pos, eventAtClicked);
                     if (dropItems) {
-                        popResource(level, pos, new ItemStack(this.asItem()));
+                        HarvestEffect.dropOrCollect(level, pos, player, new ItemStack(this.asItem()));
                     }
 
                     updateGroupParts(level, size > 1 ? (BlockPos)members.get(1) : pos, var17);

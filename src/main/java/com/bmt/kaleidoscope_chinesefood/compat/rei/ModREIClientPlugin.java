@@ -1,5 +1,7 @@
 package com.bmt.kaleidoscope_chinesefood.compat.rei;
 
+import com.bmt.kaleidoscope_chinesefood.compat.MortarDisplay;
+import com.bmt.kaleidoscope_chinesefood.compat.MortarLayout;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlocks;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
@@ -25,6 +27,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
 public final class ModREIClientPlugin implements REIClientPlugin {
+    private static final CategoryIdentifier<RecipeDisplay> MORTAR =
+            CategoryIdentifier.of("kaleidoscope_chinesefood", "mortar");
     private static final CategoryIdentifier<RecipeDisplay> PICKLE_JAR =
             CategoryIdentifier.of("kaleidoscope_chinesefood", "pickle_jar");
     private static final CategoryIdentifier<RecipeDisplay> FREEZING =
@@ -36,6 +40,8 @@ public final class ModREIClientPlugin implements REIClientPlugin {
 
     @Override
     public void registerCategories(CategoryRegistry registry) {
+        registry.add(new Category(MORTAR, ModBlocks.MORTAR, MortarDisplay.TITLE));
+        registry.addWorkstations(MORTAR, EntryStacks.of(ModBlocks.MORTAR));
         registry.add(new Category(PICKLE_JAR, ModBlocks.PICKLE_JAR,
                 Component.translatable("jei.kaleidoscope_chinesefood.pickle_jar")));
         registry.add(new Category(FREEZING, ModBlocks.FREEZER,
@@ -59,6 +65,8 @@ public final class ModREIClientPlugin implements REIClientPlugin {
                 List.of(EntryIngredients.of(com.github.ysbbbbbb.kaleidoscopecookery.init.ModItems.STUFFED_DOUGH_FOOD)),
                 EntryIngredients.of(ModItems.RAW_MOONCAKE), null));
         var recipes = registry.getRecipeManager();
+        recipes.getAllRecipesFor(ModRecipes.MORTAR_TYPE).stream().flatMap(MortarDisplay::of)
+                .forEach(d -> registry.add(new RecipeDisplay(d)));
         for (var recipe : recipes.getAllRecipesFor(ModRecipes.PICKLE_JAR_TYPE)) {
             var inputs = recipe.getIngredients().stream()
                     .filter(ingredient -> !ingredient.isEmpty())
@@ -88,12 +96,21 @@ public final class ModREIClientPlugin implements REIClientPlugin {
     private static final class RecipeDisplay extends BasicDisplay {
         private final CategoryIdentifier<RecipeDisplay> category;
         private final Component duration;
+        private final int ingredientCount;
+
+        RecipeDisplay(MortarDisplay mortar) {
+            super(EntryIngredients.ofIngredients(mortar.inputs()), List.of(EntryIngredients.of(mortar.output())), Optional.of(mortar.id()));
+            category = MORTAR;
+            duration = mortar.steps();
+            ingredientCount = mortar.ingredientCount();
+        }
 
         RecipeDisplay(CategoryIdentifier<RecipeDisplay> category, ResourceLocation id, List<EntryIngredient> inputs,
                       EntryIngredient output, Component duration) {
             super(inputs, List.of(output), Optional.of(id));
             this.category = category;
             this.duration = duration;
+            this.ingredientCount = inputs.size();
         }
 
         @Override
@@ -121,18 +138,36 @@ public final class ModREIClientPlugin implements REIClientPlugin {
 
         @Override
         public int getDisplayWidth(RecipeDisplay display) {
-            return 150;
+            return category == MORTAR ? MortarLayout.WIDTH + 10 : 150;
         }
 
         @Override
         public int getDisplayHeight() {
-            return 70;
+            return category == MORTAR ? MortarLayout.HEIGHT + 10 : 70;
         }
 
         @Override
         public List<Widget> setupDisplay(RecipeDisplay display, Rectangle bounds) {
             var widgets = new ArrayList<Widget>();
             widgets.add(Widgets.createRecipeBase(bounds));
+            if (category == MORTAR) {
+                int left = bounds.getCenterX() - MortarLayout.WIDTH / 2;
+                int top = bounds.getCenterY() - MortarLayout.HEIGHT / 2;
+                widgets.add(Widgets.createDrawableWidget((gui, mouseX, mouseY, delta) -> {
+                    gui.pose().pushPose();
+                    gui.pose().translate(left, top, 0);
+                    MortarLayout.draw(gui, display.duration);
+                    gui.pose().popPose();
+                }));
+                var inputs = display.getInputEntries();
+                for (int i = 0; i < inputs.size(); i++) {
+                    var point = new Point(left + MortarLayout.x(i, display.ingredientCount), top + MortarLayout.y(i, display.ingredientCount));
+                    widgets.add(Widgets.createSlot(point).entries(inputs.get(i)).disableBackground().markInput());
+                }
+                widgets.add(Widgets.createSlot(new Point(left + MortarLayout.OUTPUT_X, top + MortarLayout.OUTPUT_Y))
+                        .entries(display.getOutputEntries().get(0)).disableBackground().markOutput());
+                return widgets;
+            }
             int x = bounds.getCenterX();
             int y = bounds.getCenterY() - (display.duration == null ? 8 : 15);
             var inputs = display.getInputEntries();

@@ -7,6 +7,7 @@ import com.bmt.kaleidoscope_chinesefood.client.renderer.block.CoupletBlockEntity
 import com.bmt.kaleidoscope_chinesefood.client.renderer.CustomRenderType;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.EnchantedPlateBlockEntityRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.HorizontalScrollBlockEntityRender;
+import com.bmt.kaleidoscope_chinesefood.client.renderer.MortarRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.PickleJarBlockEntityRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.entity.KongmingLanternRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.entity.YellowCroakerRender;
@@ -48,6 +49,8 @@ public class KaleidoscopeChineseFoodClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         // 方块实体渲染器（原 RegisterRenderers 事件）
+        MortarRender.registerModels();
+        BlockEntityRenderers.register(ModBlockEntities.MORTAR, MortarRender::new);
         BlockEntityRenderers.register(ModBlockEntities.PICKLE_JAR, PickleJarBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlockEntities.COUPLET_BLOCK_ENTITY, CoupletBlockEntityRender::new);
         BlockEntityRenderers.register(ModBlockEntities.HORIZONTAL_BANNER, HorizontalScrollBlockEntityRender::new);

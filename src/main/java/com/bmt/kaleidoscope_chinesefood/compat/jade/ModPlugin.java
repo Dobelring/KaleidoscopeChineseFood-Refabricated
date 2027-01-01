@@ -1,7 +1,9 @@
 package com.bmt.kaleidoscope_chinesefood.compat.jade;
 
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
+import com.bmt.kaleidoscope_chinesefood.block.MortarBlock;
 import com.bmt.kaleidoscope_chinesefood.block.PickleJarBlock;
+import com.bmt.kaleidoscope_chinesefood.compat.jade.block.MortarComponentProvider;
 import com.bmt.kaleidoscope_chinesefood.compat.jade.block.PickleJarComponentProvider;
 import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.IWailaClientRegistration;
@@ -16,6 +18,7 @@ public class ModPlugin implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        registration.registerBlockComponent(MortarComponentProvider.INSTANCE, MortarBlock.class);
         registration.registerBlockComponent(PickleJarComponentProvider.INSTANCE, PickleJarBlock.class);
     }
 }

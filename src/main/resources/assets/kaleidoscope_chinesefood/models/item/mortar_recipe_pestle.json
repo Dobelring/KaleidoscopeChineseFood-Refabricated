@@ -1,0 +1,10 @@
+{
+  "parent": "kaleidoscope_chinesefood:item/mortar_pestle",
+  "display": {
+    "gui": {
+      "rotation": [30, 225, 35],
+      "translation": [0, -2, -1.6],
+      "scale": [0.8, 0.8, 0.8]
+    }
+  }
+}

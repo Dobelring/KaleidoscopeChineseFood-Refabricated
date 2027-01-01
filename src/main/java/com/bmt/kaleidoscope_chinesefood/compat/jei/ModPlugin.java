@@ -1,6 +1,7 @@
 package com.bmt.kaleidoscope_chinesefood.compat.jei;
 
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
+import com.bmt.kaleidoscope_chinesefood.compat.MortarDisplay;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlocks;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
@@ -31,6 +32,7 @@ public class ModPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
+        registration.addRecipeCategories(new MortarRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new PicklingJarRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new FreezingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
         registration.addRecipeCategories(new RefrigeratingRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
@@ -40,6 +42,8 @@ public class ModPlugin implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         RecipeManager recipeManager = Minecraft.getInstance().level.getRecipeManager();
+        registration.addRecipes(MortarRecipeCategory.TYPE, recipeManager.getAllRecipesFor(ModRecipes.MORTAR_TYPE)
+                .stream().flatMap(MortarDisplay::of).toList());
         registration.addRecipes(PicklingJarRecipeCategory.TYPE, recipeManager.getAllRecipesFor(ModRecipes.PICKLE_JAR_TYPE));
         registration.addRecipes(FreezingRecipeCategory.TYPE, recipeManager.getAllRecipesFor(ModRecipes.FREEZING));
         registration.addRecipes(RefrigeratingRecipeCategory.TYPE, recipeManager.getAllRecipesFor(ModRecipes.REFRIGERATING));
@@ -54,6 +58,7 @@ public class ModPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.MORTAR), MortarRecipeCategory.TYPE);
         registration.addRecipeCatalyst(ModBlocks.PICKLE_JAR, PicklingJarRecipeCategory.TYPE);
         ItemStack[] freezers = new ItemStack[]{
             new ItemStack(ModBlocks.FREEZER),

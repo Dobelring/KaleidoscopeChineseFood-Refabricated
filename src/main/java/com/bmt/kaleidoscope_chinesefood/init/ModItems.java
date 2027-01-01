@@ -23,6 +23,15 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.material.Fluids;
 
 public class ModItems {
+    public static final Item ROASTED_GREEN_CHILI = new Item(new Item.Properties().food(ModFoods.MORTAR_VEGETABLE));
+    public static final Item STEAMED_EGGPLANT = new Item(new Item.Properties().food(ModFoods.MORTAR_VEGETABLE));
+    public static final Item POUNDED_CHILI = new BowlFoodOnlyItem(ModFoods.POUNDED_CHILI);
+    public static final Item POUNDED_CHILI_EGG = new BowlFoodOnlyItem(ModFoods.MORTAR_SIDE);
+    public static final Item POUNDED_CHILI_AND_EGGPLANT = new BowlFoodOnlyItem(ModFoods.MORTAR_SIDE);
+    public static final Item POUNDED_CHILI_EGGPLANT = new BowlFoodOnlyItem(ModFoods.MORTAR_MEAL);
+    public static final Item POUNDED_CHILI_POTATO = new BowlFoodOnlyItem(ModFoods.POUNDED_CHILI_POTATO);
+    public static final Item POUNDED_CHILI_BEEF = new BowlFoodOnlyItem(ModFoods.POUNDED_CHILI_BEEF);
+    public static final Item POUNDED_CHILI_EGGPLANT_RICE = new BowlFoodOnlyItem(ModFoods.MORTAR_RICE);
     public static final Item RAW_STEAMED_RICE_ROLLS = new Item(new Properties());
     public static final Item RAW_MOONCAKE = new Item(new Properties());
     public static final Item RAW_BAMBOO_STEAMED_EGG = new Item(new Properties());
@@ -82,6 +91,15 @@ public class ModItems {
     }
 
     public static void registerItems() {
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "roasted_green_chili"), ROASTED_GREEN_CHILI);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "steamed_eggplant"), STEAMED_EGGPLANT);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili"), POUNDED_CHILI);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili_egg"), POUNDED_CHILI_EGG);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili_and_eggplant"), POUNDED_CHILI_AND_EGGPLANT);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili_eggplant"), POUNDED_CHILI_EGGPLANT);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili_potato"), POUNDED_CHILI_POTATO);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili_beef"), POUNDED_CHILI_BEEF);
+        Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "pounded_chili_eggplant_rice"), POUNDED_CHILI_EGGPLANT_RICE);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "raw_steamed_rice_rolls"), RAW_STEAMED_RICE_ROLLS);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "raw_mooncake"), RAW_MOONCAKE);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "raw_bamboo_steamed_egg"), RAW_BAMBOO_STEAMED_EGG);

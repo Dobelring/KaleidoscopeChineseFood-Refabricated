@@ -37,12 +37,21 @@ public class ModCreativeModeTabs {
             acceptValid(pOutput, ModItems.SALTED_EGG);
             acceptValid(pOutput, ModItems.CENTURY_EGG);
             acceptValid(pOutput, ModItems.CHINESE_SAUERKRAUT);
+            acceptValid(pOutput, ModItems.ROASTED_GREEN_CHILI);
+            acceptValid(pOutput, ModItems.STEAMED_EGGPLANT);
             acceptValid(pOutput, ModItems.EGGPLANT);
             acceptValid(pOutput, ModItems.YELLOW_CROAKER);
             acceptValid(pOutput, ModItems.MOONCAKE);
             acceptValid(pOutput, ModItems.BAMBOO_STEAMED_EGG);
             acceptValid(pOutput, ModItems.GOLDEN_APPLE_SKEWER);
             acceptValid(pOutput, ModItems.CANDIED_GOLDEN_APPLE_SKEWER);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI_EGG);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI_AND_EGGPLANT);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI_EGGPLANT);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI_POTATO);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI_BEEF);
+            acceptValid(pOutput, ModItems.POUNDED_CHILI_EGGPLANT_RICE);
             acceptValid(pOutput, ModItems.SICHUAN_WONTON);
             acceptValid(pOutput, ModItems.WONTON_NOODLES);
             acceptValid(pOutput, ModItems.YANGROU_PAOMO);
@@ -85,6 +94,7 @@ public class ModCreativeModeTabs {
                 }
             });
             acceptValid(pOutput, ModBlocks.BOWL_STACK);
+            acceptValid(pOutput, ModBlocks.MORTAR);
             acceptValid(pOutput, ModBlocks.PICKLE_JAR);
             acceptValid(pOutput, ModBlocks.FREEZER);
             acceptValid(pOutput, ModBlocks.FREEZER_GREEN);

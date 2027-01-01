@@ -10,6 +10,7 @@ import com.bmt.kaleidoscope_chinesefood.block.FuCharacterBlock;
 import com.bmt.kaleidoscope_chinesefood.block.HorizontalScrollBlock;
 import com.bmt.kaleidoscope_chinesefood.block.KongmingLanternBlock;
 import com.bmt.kaleidoscope_chinesefood.block.MooncakeBlock;
+import com.bmt.kaleidoscope_chinesefood.block.MortarBlock;
 import com.bmt.kaleidoscope_chinesefood.block.PickleJarBlock;
 import com.bmt.kaleidoscope_chinesefood.block.SaltBlock;
 import com.bmt.kaleidoscope_chinesefood.block.StrawBedBlock;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -45,6 +47,8 @@ public class ModBlocks {
     public static final Block BOWL_STACK = new BowlStackBlock(
         Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()
     );
+    public static final Block MORTAR = new MortarBlock(Properties.of().mapColor(MapColor.TERRACOTTA_RED)
+                .strength(1.0F, 3.0F).sound(SoundType.DECORATED_POT).noOcclusion().pushReaction(PushReaction.BLOCK));
     public static final Block PICKLE_JAR = new PickleJarBlock(
         Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(1.5F, 3.0F).sound(SoundType.DECORATED_POT).noOcclusion()
     );
@@ -110,6 +114,7 @@ public class ModBlocks {
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "freezer_light_blue"), FREEZER_LIGHT_BLUE);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "freezer_yellow"), FREEZER_YELLOW);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "bowl_stack"), BOWL_STACK);
+        Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "mortar"), MORTAR);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "pickle_jar"), PICKLE_JAR);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "couplet"), COUPLET);
         Registry.register(BuiltInRegistries.BLOCK, new ResourceLocation("kaleidoscope_chinesefood", "horizontal_scroll"), HORIZONTAL_BANNER);
@@ -133,6 +138,7 @@ public class ModBlocks {
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "freezer_light_blue"), FREEZER_LIGHT_BLUE_ITEM);
         Registry.register(BuiltInRegistries.ITEM, new ResourceLocation("kaleidoscope_chinesefood", "freezer_yellow"), FREEZER_YELLOW_ITEM);
         registerBlockItem("bowl_stack", BOWL_STACK);
+        registerBlockItem("mortar", MORTAR);
         registerBlockItem("pickle_jar", PICKLE_JAR);
         registerBlockItem("couplet", COUPLET);
         registerBlockItem("horizontal_scroll", HORIZONTAL_BANNER);

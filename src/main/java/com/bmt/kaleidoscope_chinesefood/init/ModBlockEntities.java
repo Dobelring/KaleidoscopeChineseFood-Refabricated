@@ -6,6 +6,7 @@ import com.bmt.kaleidoscope_chinesefood.block.entity.EnchantedPlateBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.FirecrackerBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.FreezerBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.HorizontalScrollBlockEntity;
+import com.bmt.kaleidoscope_chinesefood.block.entity.MortarBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.block.entity.PickleJarBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.util.forge.ItemStackHandler;
 import java.util.ArrayList;
@@ -40,6 +41,7 @@ public class ModBlockEntities {
             }
         )
         .build(null);
+    public static final BlockEntityType<MortarBlockEntity> MORTAR = Builder.of(MortarBlockEntity::new, new Block[]{ModBlocks.MORTAR}).build(null);
     public static final BlockEntityType<PickleJarBlockEntity> PICKLE_JAR = Builder.of(PickleJarBlockEntity::new, new Block[]{ModBlocks.PICKLE_JAR}).build(null);
     public static final BlockEntityType<BowlStackBlockEntity> BOWL_STACK = Builder.of(BowlStackBlockEntity::new, new Block[]{ModBlocks.BOWL_STACK}).build(null);
     public static final BlockEntityType<CoupletBlockEntity> COUPLET_BLOCK_ENTITY = Builder.of(CoupletBlockEntity::new, new Block[]{ModBlocks.COUPLET}).build(null);
@@ -57,6 +59,7 @@ public class ModBlockEntities {
 
     public static void registerBlockEntities() {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "freezer"), FREEZER);
+        Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "mortar"), MORTAR);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "pickle_jar"), PICKLE_JAR);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "bowl_stack"), BOWL_STACK);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, new ResourceLocation("kaleidoscope_chinesefood", "couplet"), COUPLET_BLOCK_ENTITY);
