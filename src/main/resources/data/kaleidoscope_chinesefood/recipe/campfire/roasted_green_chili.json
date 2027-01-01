@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "kaleidoscope_cookery:green_chili"
+  },
+  "result": {
+    "id": "kaleidoscope_chinesefood:roasted_green_chili"
+  },
+  "cookingtime": 300,
+  "experience": 0.2,
+  "category": "food"
+}

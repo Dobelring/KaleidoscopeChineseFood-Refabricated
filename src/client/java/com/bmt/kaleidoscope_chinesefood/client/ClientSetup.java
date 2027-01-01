@@ -5,6 +5,7 @@ import com.bmt.kaleidoscope_chinesefood.client.gui.FreezerScreen;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.CoupletBlockEntityRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.EnchantedPlateBlockEntityRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.HorizontalScrollBlockEntityRender;
+import com.bmt.kaleidoscope_chinesefood.client.renderer.MortarRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.block.PickleJarBlockEntityRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.entity.KongmingLanternRender;
 import com.bmt.kaleidoscope_chinesefood.client.renderer.entity.YellowCroakerRender;
@@ -33,6 +34,8 @@ public class ClientSetup {
     public static void init() {
         MenuScreens.register(ModMenuTypes.FREEZER_TOP_MENU, FreezerScreen::new);
         MenuScreens.register(ModMenuTypes.FREEZER_BOTTOM_MENU, FreezerScreen::new);
+        MortarRender.registerModels();
+        BlockEntityRenderers.register(ModBlockEntities.MORTAR, MortarRender::new);
         BlockEntityRenderers.register(ModBlockEntities.PICKLE_JAR, PickleJarBlockEntityRender::new);
         EntityRendererRegistry.register(ModEntities.FIRECRACKER, ThrownItemRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.COUPLET, CoupletBlockEntityRender::new);

@@ -4,6 +4,7 @@ import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.crafting.FreezingRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.RefrigeratingRecipe;
+import com.bmt.kaleidoscope_chinesefood.compat.MortarDisplay;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlocks;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
@@ -34,6 +35,7 @@ public class Plugins implements IModPlugin {
    }
 
    public void registerCategories(IRecipeCategoryRegistration registration) {
+      registration.addRecipeCategories(new MortarRecipeCategory(registration.getJeiHelpers().getGuiHelper()));
       registration.addRecipeCategories(new IRecipeCategory[]{new PicklingJarRecipeCategory(registration.getJeiHelpers().getGuiHelper())});
       registration.addRecipeCategories(new IRecipeCategory[]{new FreezingRecipeCategory(registration.getJeiHelpers().getGuiHelper())});
       registration.addRecipeCategories(new IRecipeCategory[]{new RefrigeratingRecipeCategory(registration.getJeiHelpers().getGuiHelper())});
@@ -44,6 +46,8 @@ public class Plugins implements IModPlugin {
       ClientLevel level = Minecraft.getInstance().level;
       if (level != null) {
          RecipeManager recipeManager = level.getRecipeManager();
+         registration.addRecipes(MortarRecipeCategory.TYPE, recipeManager.getAllRecipesFor(ModRecipes.MORTAR_TYPE)
+                 .stream().flatMap(MortarDisplay::of).toList());
          List<RecipeHolder<PickleJarRecipe>> pickleRecipes = recipeManager.getAllRecipesFor(ModRecipes.PICKLE_JAR_TYPE).stream().toList();
          registration.addRecipes(PicklingJarRecipeCategory.TYPE, pickleRecipes);
          List<RecipeHolder<FreezingRecipe>> freezingRecipes = recipeManager.getAllRecipesFor(ModRecipes.FREEZING_TYPE).stream().toList();
@@ -66,6 +70,7 @@ public class Plugins implements IModPlugin {
    }
 
    public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+      registration.addRecipeCatalyst(new ItemStack(ModBlocks.MORTAR), MortarRecipeCategory.TYPE);
       registration.addRecipeCatalyst(new ItemStack((ItemLike)ModBlocks.PICKLE_JAR), new mezz.jei.api.recipe.RecipeType[]{PicklingJarRecipeCategory.TYPE});
       registration.addRecipeCatalyst(new ItemStack((ItemLike)ModItems.MOONCAKE_MOLD), new mezz.jei.api.recipe.RecipeType[]{MooncakeMoldRecipeCategory.TYPE});
       registration.addRecipeCatalyst(new ItemStack((ItemLike)ModBlocks.FREEZER), new mezz.jei.api.recipe.RecipeType[]{FreezingRecipeCategory.TYPE});

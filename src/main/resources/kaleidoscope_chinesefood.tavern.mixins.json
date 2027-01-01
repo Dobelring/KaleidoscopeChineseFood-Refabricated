@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "com.bmt.kaleidoscope_chinesefood.mixins.tavern.TavernMixinConfigPlugin",
   "mixins": [
+    "BarrelBlockMixin",
     "TapBehaviorManagerMixin",
     "StockpotBlockEntityAccessor",
     "TeapotBlockEntityAccessor"

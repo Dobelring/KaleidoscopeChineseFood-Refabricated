@@ -2,6 +2,8 @@ package com.bmt.kaleidoscope_chinesefood.init;
 
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.effect.LavaSwimEffect;
+import com.bmt.kaleidoscope_chinesefood.effect.SpicyEffect;
+import com.bmt.kaleidoscope_chinesefood.effect.HarvestEffect;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -10,9 +12,13 @@ import net.minecraft.world.effect.MobEffect;
 
 public class ModEffects {
     public static Holder<MobEffect> LAVA_SWIM;
+    public static Holder<MobEffect> SPICY;
+    public static Holder<MobEffect> HARVEST;
 
     public static void register() {
         LAVA_SWIM = register("lava_swim", LavaSwimEffect::new);
+        SPICY = register("spicy", SpicyEffect::new);
+        HARVEST = register("harvest", HarvestEffect::new);
     }
 
     private static Holder<MobEffect> register(String name, Supplier<MobEffect> supplier) {

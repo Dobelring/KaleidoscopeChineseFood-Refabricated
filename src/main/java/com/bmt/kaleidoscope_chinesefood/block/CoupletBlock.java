@@ -1,5 +1,6 @@
 package com.bmt.kaleidoscope_chinesefood.block;
 
+import com.bmt.kaleidoscope_chinesefood.effect.HarvestEffect;
 import com.bmt.kaleidoscope_chinesefood.block.entity.CoupletBlockEntity;
 import com.bmt.kaleidoscope_chinesefood.network.TextEditOpenS2CPayload;
 import com.mojang.serialization.MapCodec;
@@ -175,7 +176,7 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
    @NotNull
    public BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
       if (!level.isClientSide) {
-         this.performBreak(level, pos, state, !player.isCreative(), false);
+         this.performBreak(level, pos, state, player, false);
       }
 
       return super.playerWillDestroy(level, pos, state, player);
@@ -186,11 +187,12 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
       if (!this.canSurvive(state, level, pos)) {
-         this.performBreak(level, pos, state, true, true);
+         this.performBreak(level, pos, state, null, true);
       }
    }
 
-   private boolean performBreak(Level level, BlockPos pos, BlockState state, boolean dropItems, boolean eventAtClicked) {
+   private boolean performBreak(Level level, BlockPos pos, BlockState state, @Nullable Player player, boolean eventAtClicked) {
+      boolean dropItems = player == null || !player.isCreative();
       if (!(level.getBlockEntity(pos) instanceof CoupletBlockEntity be)) {
          return false;
       } else {
@@ -220,7 +222,7 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
                   int drops = Math.max(1, size - 1);
 
                   for (int k = 0; k < drops; k++) {
-                     popResource(level, pos, new ItemStack(this.asItem()));
+                     HarvestEffect.dropOrCollect(level, pos, player, new ItemStack(this.asItem()));
                   }
                }
             } else {
@@ -232,7 +234,7 @@ public class CoupletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
                this.removeBlock(level, pos, eventAtClicked);
                if (dropItems) {
-                  popResource(level, pos, new ItemStack(this.asItem()));
+                  HarvestEffect.dropOrCollect(level, pos, player, new ItemStack(this.asItem()));
                }
 
                updateGroupParts(level, members.get(Math.min(index == 0 ? 1 : 0, size - 1)), facing);

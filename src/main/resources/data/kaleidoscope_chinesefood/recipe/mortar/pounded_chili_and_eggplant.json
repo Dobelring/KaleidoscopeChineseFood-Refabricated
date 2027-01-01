@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_chinesefood:mortar",
+  "ingredients": [
+    {
+      "item": "kaleidoscope_chinesefood:roasted_green_chili"
+    },
+    {
+      "item": "kaleidoscope_chinesefood:steamed_eggplant"
+    }
+  ],
+  "pound_count": 4,
+  "carrier": {
+    "item": "minecraft:bowl"
+  },
+  "result": {
+    "id": "kaleidoscope_chinesefood:pounded_chili_and_eggplant"
+  }
+}

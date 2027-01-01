@@ -3,6 +3,8 @@ package com.bmt.kaleidoscope_chinesefood.compat.emi;
 import com.bmt.kaleidoscope_chinesefood.KaleidoscopeChineseFood;
 import com.bmt.kaleidoscope_chinesefood.crafting.BaseProcessingRecipe;
 import com.bmt.kaleidoscope_chinesefood.crafting.PickleJarRecipe;
+import com.bmt.kaleidoscope_chinesefood.compat.MortarDisplay;
+import com.bmt.kaleidoscope_chinesefood.compat.MortarLayout;
 import com.bmt.kaleidoscope_chinesefood.init.ModBlocks;
 import com.bmt.kaleidoscope_chinesefood.init.ModItems;
 import com.bmt.kaleidoscope_chinesefood.init.ModRecipes;
@@ -35,6 +37,7 @@ import java.util.List;
  * EMI 的 jemi 桥会跳过已带原生 EMI 插件的模组的 JEI 插件，因此 JEI+EMI 双装不会重复显示。
  */
 public class EmiPlugins implements EmiPlugin {
+    public static final EmiRecipeCategory MORTAR = category("mortar", ModBlocks.MORTAR, "jei.kaleidoscope_chinesefood.mortar");
     public static final EmiRecipeCategory PICKLE_JAR = category("pickle_jar", ModBlocks.PICKLE_JAR,
             "jei.kaleidoscope_chinesefood.pickle_jar");
     public static final EmiRecipeCategory FREEZING = category("freezing", ModBlocks.FREEZER,
@@ -63,6 +66,8 @@ public class EmiPlugins implements EmiPlugin {
 
     @Override
     public void register(EmiRegistry registry) {
+        registry.addCategory(MORTAR);
+        registry.addWorkstation(MORTAR, EmiStack.of(ModBlocks.MORTAR));
         registry.addCategory(PICKLE_JAR);
         registry.addCategory(FREEZING);
         registry.addCategory(REFRIGERATING);
@@ -77,6 +82,8 @@ public class EmiPlugins implements EmiPlugin {
         }
 
         var manager = registry.getRecipeManager();
+        manager.getAllRecipesFor(ModRecipes.MORTAR_TYPE).stream().flatMap(MortarDisplay::of)
+                .forEach(d -> registry.addRecipe(new MortarEmiRecipe(d)));
         for (RecipeHolder<PickleJarRecipe> holder : manager.getAllRecipesFor(ModRecipes.PICKLE_JAR_TYPE)) {
             PickleJarRecipe recipe = holder.value();
             registry.addRecipe(new ProcessingEmiRecipe(PICKLE_JAR, holder.id(),
@@ -96,6 +103,29 @@ public class EmiPlugins implements EmiPlugin {
 
         // 月饼模具是纯代码交互（非配方系统），提供静态虚拟展示条目
         registry.addRecipe(new MoldEmiRecipe());
+    }
+
+    private static final class MortarEmiRecipe extends BasicEmiRecipe {
+        private final MortarDisplay display;
+
+        MortarEmiRecipe(MortarDisplay display) {
+            super(MORTAR, display.id(), MortarLayout.WIDTH, MortarLayout.HEIGHT);
+            this.display = display;
+            for (Ingredient input : display.inputs()) inputs.add(EmiIngredient.of(input));
+            outputs.add(EmiStack.of(display.output()));
+        }
+
+        @Override
+        public void addWidgets(WidgetHolder widgets) {
+            widgets.addDrawable(0, 0, MortarLayout.WIDTH, MortarLayout.HEIGHT,
+                    (gui, mouseX, mouseY, delta) -> MortarLayout.draw(gui, display.steps()));
+            for (int i = 0; i < inputs.size(); i++) {
+                widgets.addSlot(inputs.get(i), MortarLayout.x(i, display.ingredientCount()) - 1,
+                        MortarLayout.y(i, display.ingredientCount()) - 1).drawBack(false);
+            }
+            widgets.addSlot(outputs.get(0), MortarLayout.OUTPUT_X - 1, MortarLayout.OUTPUT_Y - 1)
+                    .drawBack(false).recipeContext(this);
+        }
     }
 
     private static class ProcessingEmiRecipe extends BasicEmiRecipe {

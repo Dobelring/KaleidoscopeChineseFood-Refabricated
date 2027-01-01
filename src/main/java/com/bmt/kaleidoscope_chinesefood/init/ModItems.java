@@ -24,6 +24,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
 
 public class ModItems {
+    public static Item ROASTED_GREEN_CHILI;
+    public static Item STEAMED_EGGPLANT;
+    public static Item POUNDED_CHILI;
+    public static Item POUNDED_CHILI_EGG;
+    public static Item POUNDED_CHILI_AND_EGGPLANT;
+    public static Item POUNDED_CHILI_EGGPLANT;
+    public static Item POUNDED_CHILI_POTATO;
+    public static Item POUNDED_CHILI_BEEF;
+    public static Item POUNDED_CHILI_EGGPLANT_RICE;
     public static Item RAW_STEAMED_RICE_ROLLS;
     public static Item RAW_MOONCAKE;
     public static Item SALT_BUCKET;
@@ -75,6 +84,15 @@ public class ModItems {
     public static Item STRAW_BED;
 
     public static void register() {
+        ROASTED_GREEN_CHILI = register("roasted_green_chili", () -> new Item(new Item.Properties().food(ModFoods.MORTAR_VEGETABLE)));
+        STEAMED_EGGPLANT = register("steamed_eggplant", () -> new Item(new Item.Properties().food(ModFoods.MORTAR_VEGETABLE)));
+        POUNDED_CHILI = register("pounded_chili", () -> new BowlFoodOnlyItem(ModFoods.POUNDED_CHILI));
+        POUNDED_CHILI_EGG = register("pounded_chili_egg", () -> new BowlFoodOnlyItem(ModFoods.MORTAR_SIDE));
+        POUNDED_CHILI_AND_EGGPLANT = register("pounded_chili_and_eggplant", () -> new BowlFoodOnlyItem(ModFoods.MORTAR_SIDE));
+        POUNDED_CHILI_EGGPLANT = register("pounded_chili_eggplant", () -> new BowlFoodOnlyItem(ModFoods.MORTAR_MEAL));
+        POUNDED_CHILI_POTATO = register("pounded_chili_potato", () -> new BowlFoodOnlyItem(ModFoods.POUNDED_CHILI_POTATO));
+        POUNDED_CHILI_BEEF = register("pounded_chili_beef", () -> new BowlFoodOnlyItem(ModFoods.POUNDED_CHILI_BEEF));
+        POUNDED_CHILI_EGGPLANT_RICE = register("pounded_chili_eggplant_rice", () -> new BowlFoodOnlyItem(ModFoods.MORTAR_RICE));
         RAW_STEAMED_RICE_ROLLS = register("raw_steamed_rice_rolls", () -> new Item(new Item.Properties()));
         RAW_MOONCAKE = register("raw_mooncake", () -> new Item(new Item.Properties()));
         SALT_BUCKET = register("salt_bucket", () -> new Item(new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET)));
@@ -144,6 +162,7 @@ public class ModItems {
         registerBlockItem("freezer_pink", ModBlocks.FREEZER_PINK);
         registerBlockItem("freezer_light_blue", ModBlocks.FREEZER_LIGHT_BLUE);
         registerBlockItem("freezer_yellow", ModBlocks.FREEZER_YELLOW);
+        registerBlockItem("mortar", ModBlocks.MORTAR);
         registerBlockItem("pickle_jar", ModBlocks.PICKLE_JAR);
         registerBlockItem("bowl_stack", ModBlocks.BOWL_STACK);
         registerBlockItem("fu_character", ModBlocks.FU_CHARACTER);

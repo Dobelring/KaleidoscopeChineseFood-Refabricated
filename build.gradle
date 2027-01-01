@@ -172,3 +172,17 @@ java {
     }
     withSourcesJar()
 }
+
+if (providers.gradleProperty("mortarTests").isPresent()) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        modId = "kaleidoscope_chinesefood_tests"
+        enableClientGameTests = false
+    }
+    sourceSets.gametest.compileClasspath += sourceSets.main.compileClasspath
+    if (providers.gradleProperty("tavernTests").isPresent()) {
+        def tavern = localModJar("tavern")
+        dependencies.add("modRuntimeOnly", tavern ? files(tavern) :
+                "maven.modrinth:kaleidoscope-tavern-refabricated:${project.kaleidoscope_tavern_version}")
+    }
+}
